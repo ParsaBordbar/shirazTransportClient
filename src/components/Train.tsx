@@ -1,6 +1,12 @@
 import { motion } from "framer-motion";
 
-export const Train = ({ from, to }: { from: {x: number, y: number}, to: {x: number, y: number} }) => {
+export const Train = ({
+  from,
+  to,
+}: {
+  from: { x: number; y: number };
+  to: { x: number; y: number };
+}) => {
   return (
     <motion.circle
       r={8}

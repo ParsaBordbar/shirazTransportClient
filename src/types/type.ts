@@ -1,4 +1,3 @@
-
 export type StationPropsT = {
   x: number;
   y: number;
@@ -22,6 +21,6 @@ export type selectorPropsT = {
 };
 
 export interface sugraphT {
-  from: string,
-  to: string
+  from: string;
+  to: string;
 }

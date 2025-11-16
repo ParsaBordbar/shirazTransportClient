@@ -22,12 +22,13 @@ export const GraphDrawer = ({ from, to }: sugraphT) => {
       {/* Stations */}
       {stations.map((station: StationPropsT, idx: number) => (
         <Station
-              key={idx}
-              isStart={station.name === from}
-              isDestination={station.name === to}
-              x={station.x}
-              y={station.y}
-              name={station.name} />
+          key={idx}
+          isStart={station.name === from}
+          isDestination={station.name === to}
+          x={station.x}
+          y={station.y}
+          name={station.name}
+        />
       ))}
 
       {/* {from && to && (

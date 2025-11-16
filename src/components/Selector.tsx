@@ -10,9 +10,7 @@ export const Selector = ({ title, options, onChange, bg }: selectorPropsT) => {
       <div className="liquidGlass-shine"></div>
 
       <div className="relative z-10 flex flex-row items-center gap-2 w-full">
-        <select
-          onChange={(e) => onChange?.(e.target.value)}
-        >
+        <select onChange={(e) => onChange?.(e.target.value)}>
           {options.map((option: any, idx: any) => (
             <option key={idx} value={option} className="text-black">
               {option}
