@@ -1,0 +1,26 @@
+echo "\n┌── ⚜️  Building the app ... "
+npm run build
+if [ $? -ne 0 ]; then
+    echo "├── Build Failed fix the errors first."
+    exit 1
+fi
+
+if [ ! -f .gitignore ]; then
+    echo "├── ⚠️ Warning: .gitignore file is missing."
+fi
+
+if [ -d node_modules ]; then
+    if ! git check-ignore -q node_modules/; then
+        echo "└── ❌ Error: node_modules directory exists and is NOT ignored by Git."
+        exit 1
+    fi
+fi
+
+if [ -f .env ]; then
+    if ! git check-ignore -q .env; then
+        echo "└── ❌ Error: .env file exists and is NOT ignored by Git."
+        exit 1
+    fi
+fi
+
+echo "\n └── ✨ Build Successfully! \n"
