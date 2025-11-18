@@ -8,10 +8,12 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "prepare": "husky"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.11",
+    "husky": "^9.1.7",
     "motion": "^12.23.6",
     "prettier": "^3.6.2",
     "react": "^19.1.0",
