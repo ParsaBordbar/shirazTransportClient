@@ -4,6 +4,7 @@ export type StationPropsT = {
   name: string;
   isStart?: boolean;
   isDestination?: boolean;
+  url?: string;
 };
 
 export type LinePropsT = {
