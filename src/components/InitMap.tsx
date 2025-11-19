@@ -28,6 +28,7 @@ export const InitMap = () => {
           x={station.x}
           y={station.y}
           name={station.name}
+          url={station.url}
         />
       ))}
       <Train from={stations[0]} to={stations[1]} />

@@ -6,11 +6,13 @@ export const stations: StationPropsT[] = [
     x: 50,
     y: 200,
     name: "احسان",
+    url: "pb",
   },
   {
     x: 100,
     y: 150,
     name: "شریعتی",
+    url: "https://www.figma.com/design/QCzzAtoyY2C52T50nvpuf0/Brain-Storm?node-id=0-1&p=f&t=9Z1fVVMcswqh6M2b-0",
   },
   {
     x: 200,

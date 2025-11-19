@@ -1,5 +1,5 @@
 import "./App.css";
-import { SubwayMap } from "./components/trainTest";
+import { SubwayMap } from "./components/SubwayMap";
 // import { MainPage } from './pages/MainPage'
 
 function App() {
