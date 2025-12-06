@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from "react";
-import { CornerDownLeft, LogOutIcon } from "lucide-react";
-import type { Station } from "../types/type";
+import { useState, type ReactNode, useRef, useEffect } from "react";
+import { CornerDownLeft } from "lucide-react";
+import type { ScheduleResponse } from "../types/type";
 import {
   Button,
   Dialog,
@@ -18,24 +18,51 @@ const Modal = {
     className,
   }: {
     children: ReactNode;
-    // startIndex: number;
-    // endIndex: number;
-    data: Station[];
+    data: ScheduleResponse;
     className?: string;
-    // onConfirm?: () => void;
   }) => {
     const [open, setOpen] = useState(false);
+    const containerRef = useRef<HTMLDivElement | null>(null);
+
     const handleClickOpen = () => setOpen(true);
     const handleClose = () => setOpen(false);
 
+    const parseTime = (t: string) => {
+      const [h, m] = t.split(":").map(Number);
+      const now = new Date();
+      const d = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        h,
+        m,
+        0,
+      );
+      return d.getTime();
+    };
+
+    const nextIndex = data.schedule.findIndex((s) => {
+      return parseTime(s.departure) > Date.now();
+    });
+
+    useEffect(() => {
+      if (open && nextIndex !== -1 && containerRef.current) {
+        const el = containerRef.current.querySelector(
+          `[data-idx="${nextIndex}"]`,
+        );
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }, [open, nextIndex]);
+
     return (
       <>
-        <div
+        <a
+          href="#currentSchedule"
           onClick={handleClickOpen}
           className={`${className} cursor-pointer backdrop-blur-xl rounded-xl p-3`}
         >
           {children}
-        </div>
+        </a>
 
         <Dialog
           open={open}
@@ -46,7 +73,7 @@ const Modal = {
               padding: "8px",
               width: "100%",
               backdropFilter: "blur(24px)",
-              backgroundColor: "rgba(255, 255, 255, 0.6)",
+              backgroundColor: "rgba(255, 255, 255, 0.5)",
               p: "12px",
               borderRadius: "12px",
             },
@@ -57,36 +84,48 @@ const Modal = {
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              color: "#D32F2F",
+              color: "black",
               fontWeight: 700,
+              justifyContent: "center",
             }}
           >
-            <LogOutIcon color="error" />
-            Log Out
+            برنامه زمانی ایستگاه‌ها
           </DialogTitle>
 
-          <DialogContent>
+          <DialogContent
+            dividers
+            sx={{ maxHeight: "350px", overflowY: "auto", outline: "none" }}
+            ref={containerRef}
+          >
             <DialogContentText
               sx={{
                 fontSize: "16px",
                 color: "text.secondary",
                 fontWeight: 500,
               }}
-              className="flex flex-col gap-2 mt-3"
+              className="flex flex-col gap-3 mt-3"
             >
-              {data.map((st, idx) => {
-                // const isStart = idx === 0;
-                const isEnd = idx === data.length - 1;
+              {data.schedule.map((item, idx) => {
                 return (
-                  <li key={idx} className="flex items-center gap-2">
+                  <li
+                    key={idx}
+                    data-idx={idx}
+                    id={idx === nextIndex ? "currentSchedule" : ""}
+                    className="flex items-center gap-2"
+                  >
                     <Typography
-                      className={`flex-1 p-2.5 text-right rounded-xl text-sm font-semibold text-black bg-white/60`}
+                      className={`flex-1 p-2.5 text-right rounded-xl text-sm font-semibold text-black ${
+                        idx === nextIndex ? "bg-green-500" : "bg-white/60"
+                      }`}
                     >
-                      {st.title}
+                      حرکت: {item.departure} — رسیدن: {item.arrival}
                     </Typography>
+
                     {idx !== 0 && (
                       <CornerDownLeft
-                        className={`${isEnd && "!text-red-500"} text-black/40 w-4 h-4`}
+                        className={`${
+                          idx === nextIndex ? "text-green-500" : "text-black/40"
+                        } w-4 h-4`}
                       />
                     )}
                   </li>
@@ -104,7 +143,7 @@ const Modal = {
                 color: "text.primary",
               }}
             >
-              Cancel
+              بستن
             </Button>
           </DialogActions>
         </Dialog>
@@ -114,35 +153,3 @@ const Modal = {
 };
 
 export default Modal;
-
-{
-  /* <div className="w-2/3 mx-auto bg-white/20 backdrop-blur-xl p-4 rounded-2xl mt-3 shadow-lg text-black flex flex-col gap-3 max-h-96 overflow-y-auto">
-  <h3 className="font-bold text-lg text-center">مرور مسیر ایستگاه‌ها</h3>
-
-  <p className="text-center text-sm">
-    از <strong>{ApiStation[startIndex].title}</strong> تا{" "}
-    <strong>{ApiStation[endIndex].title}</strong>
-  </p>
-
-  <ul className="flex flex-col gap-2 mt-3">
-    {segment.map((st, idx) => {
-      const isStart = idx === 0;
-      const isEnd = idx === segment.length - 1;
-      return (
-        <li key={idx} className="flex items-center gap-2">
-          <div
-            className={`flex-1 p-2.5 text-right rounded-xl text-sm font-semibold text-black bg-white/60`}
-          >
-            {st.title}
-          </div>
-          {idx !== 0 && (
-            <CornerDownLeft
-              className={`${isEnd && "!text-red-500"} text-black/40 w-4 h-4`}
-            />
-          )}
-        </li>
-      );
-    })}
-  </ul>
-</div>; */
-}
