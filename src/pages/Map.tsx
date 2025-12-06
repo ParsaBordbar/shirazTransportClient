@@ -295,8 +295,8 @@ const RouteReview = ({
     <>
       <ModalTheme.ReviewPath
         data={segment}
-        endIndex={endIndex}
-        startIndex={startIndex}
+        // endIndex={endIndex}
+        // startIndex={startIndex}
       >
         <Navigation2 className="text-black" />
       </ModalTheme.ReviewPath>
