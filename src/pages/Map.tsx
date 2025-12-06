@@ -14,12 +14,10 @@ import useGetStations from "../hooks/useGetStations";
 import Loading from "../components/Loading";
 import Selector from "../components/Selector";
 import { ApiStation } from "../data/apiStations";
-import useGetDistance from "../hooks/useGetDistance";
 import { CarFront, Clock, Navigation2 } from "lucide-react";
-import getSegmentStations from "../utils/getSegmentStations";
 import ModalTheme from "../components/Modal";
 import type { ScheduleResponse } from "../types/type";
-import { data } from "react-router-dom";
+import useGetSchedule from "../hooks/useGetSchedule";
 
 const defaultIcon = new Icon({
   iconUrl: "/svgs/blue-mark.svg",
@@ -92,9 +90,9 @@ export default function MetroMap() {
   const { data: stations, fetchStations, error, loading } = useGetStations();
   const {
     data: scheduleData,
-    fetchDistance,
+    fetchSchedule,
     loading: scheduleLoading,
-  } = useGetDistance();
+  } = useGetSchedule();
   const [routes, setRoutes] = useState<LatLngExpression[][]>([]);
   const [startIndex, setStartIndex] = useState<number | null>(null);
   const [endIndex, setEndIndex] = useState<number | null>(null);
@@ -105,7 +103,7 @@ export default function MetroMap() {
 
   useEffect(() => {
     if (startIndex == null || endIndex == null) return;
-    fetchDistance(
+    fetchSchedule(
       ApiStation[startIndex].title,
       ApiStation[endIndex].title,
       false,
