@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from "react";
-import { ApiStation } from "../data/apiStations";
 import { CornerDownLeft, LogOutIcon } from "lucide-react";
 import type { Station } from "../types/type";
 import {
@@ -15,18 +14,15 @@ import {
 const Modal = {
   ReviewPath: ({
     children,
-    endIndex,
-    startIndex,
     data,
     className,
-    onConfirm,
   }: {
     children: ReactNode;
-    startIndex: number;
-    endIndex: number;
+    // startIndex: number;
+    // endIndex: number;
     data: Station[];
     className?: string;
-    onConfirm?: () => void;
+    // onConfirm?: () => void;
   }) => {
     const [open, setOpen] = useState(false);
     const handleClickOpen = () => setOpen(true);
@@ -79,7 +75,7 @@ const Modal = {
               className="flex flex-col gap-2 mt-3"
             >
               {data.map((st, idx) => {
-                const isStart = idx === 0;
+                // const isStart = idx === 0;
                 const isEnd = idx === data.length - 1;
                 return (
                   <li key={idx} className="flex items-center gap-2">

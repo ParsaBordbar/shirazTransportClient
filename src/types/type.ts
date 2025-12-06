@@ -1,4 +1,3 @@
-import type { LatLngExpression } from "leaflet";
 
 export type StationPropsT = {
   x: number;

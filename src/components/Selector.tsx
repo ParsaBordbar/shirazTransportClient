@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ApiStation } from "../data/apiStations";
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown } from "lucide-react";
@@ -7,7 +7,7 @@ const Selector = {
   Stations: ({ label, onChange, initialSelect, selected }: SelectorProps) => {
     const [open, setOpen] = useState(false);
     const [internalSelected, setInternalSelected] = useState(
-      initialSelect ?? ""
+      initialSelect ?? "",
     );
     const value = selected !== undefined ? selected : internalSelected;
 

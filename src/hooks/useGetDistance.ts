@@ -8,12 +8,12 @@ const useGetDistance = () => {
 
   const fetchDistance = async (
     startLoc: { lat: number; lon: number },
-    endLoc: { lat: number; lon: number }
+    endLoc: { lat: number; lon: number },
   ) => {
     setLoading(true);
     try {
       const res = await fetch(
-        `https://router.project-osrm.org/route/v1/driving/${startLoc.lat},${startLoc.lon};${endLoc.lat},${endLoc.lon}?overview=false`
+        `https://router.project-osrm.org/route/v1/driving/${startLoc.lat},${startLoc.lon};${endLoc.lat},${endLoc.lon}?overview=false`,
       );
       const result = await res.json();
       setData(result);

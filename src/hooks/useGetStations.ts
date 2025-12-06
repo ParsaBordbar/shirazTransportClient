@@ -16,7 +16,7 @@ const useGetStations = () => {
         `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=200&bounded=1&viewbox=52.30,29.85,52.70,29.45&amenity=station`,
         {
           headers: { "Accept-Language": "en" },
-        }
+        },
       );
 
       if (!res.ok) {
@@ -29,21 +29,23 @@ const useGetStations = () => {
           s.extratags &&
           ((s.extratags.subway === "yes" &&
             s.extratags.station?.toLowerCase().includes("subway")) ||
-            s.extratags.light_rail === "yes")
+            s.extratags.light_rail === "yes"),
       );
       const matchedStations = subwayStations.filter((station) =>
         ApiStation.some(
           (apiStation) =>
-            station.name.toLowerCase() === apiStation.name.toLowerCase()
-        )
+            station.name.toLowerCase() === apiStation.name.toLowerCase(),
+        ),
       );
 
       matchedStations.sort((a, b) => {
         const indexA = ApiStation.findIndex(
-          (apiStation) => apiStation.name.toLowerCase() === a.name.toLowerCase()
+          (apiStation) =>
+            apiStation.name.toLowerCase() === a.name.toLowerCase(),
         );
         const indexB = ApiStation.findIndex(
-          (apiStation) => apiStation.name.toLowerCase() === b.name.toLowerCase()
+          (apiStation) =>
+            apiStation.name.toLowerCase() === b.name.toLowerCase(),
         );
         return indexA - indexB;
       });

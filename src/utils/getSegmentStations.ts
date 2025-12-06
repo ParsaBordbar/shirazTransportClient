@@ -7,4 +7,4 @@ const getSegmentStations = (startIndex: number, endIndex: number) => {
   return ApiStation.slice(from, to + 1);
 };
 
-export default getSegmentStations
+export default getSegmentStations;

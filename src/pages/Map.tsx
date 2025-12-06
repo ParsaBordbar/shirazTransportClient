@@ -17,7 +17,7 @@ import { ApiStation } from "../data/apiStations";
 import useGetDistance from "../hooks/useGetDistance";
 import { formatDistance } from "../utils/formatDistantce";
 import { formatDuration } from "../utils/formatDuration";
-import { CarFront, Clock, CornerDownLeft, Navigation2 } from "lucide-react";
+import { CarFront, Clock, Navigation2 } from "lucide-react";
 import getSegmentStations from "../utils/getSegmentStations";
 import ModalTheme from "../components/Modal";
 
@@ -122,7 +122,7 @@ export default function MetroMap() {
   useEffect(() => {
     if (stations.length != 0) {
       const fullRoute = stations.map(
-        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression
+        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression,
       );
       setRoutes([fullRoute]);
     }
