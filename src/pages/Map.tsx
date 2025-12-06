@@ -90,10 +90,7 @@ function BoundaryRestrictor() {
     if (!map) return;
 
     // Shiraz boundaries
-    const shirazBounds = L.latLngBounds(
-      [29.50, 52.40],
-      [29.75, 52.70]
-    );
+    const shirazBounds = L.latLngBounds([29.5, 52.4], [29.75, 52.7]);
 
     map.setMinZoom(12.42);
     map.setMaxZoom(18);
@@ -223,9 +220,9 @@ export default function MetroMap() {
       </div>
 
       <div className="w-full -z-10 absolute h-screen">
-        <MapContainer 
-          center={shirazPos} 
-          zoom={13} 
+        <MapContainer
+          center={shirazPos}
+          zoom={13}
           className="h-full w-full"
           minZoom={11}
           maxZoom={18}
