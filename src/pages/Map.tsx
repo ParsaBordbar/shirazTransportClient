@@ -1,0 +1,305 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  Tooltip,
+  useMap,
+} from "react-leaflet";
+import L, { Icon, type LatLngExpression } from "leaflet";
+import "leaflet/dist/leaflet.css";
+import useGetStations from "../hooks/useGetStations";
+import Loading from "../components/Loading";
+import Selector from "../components/Selector";
+import { ApiStation } from "../data/apiStations";
+import useGetDistance from "../hooks/useGetDistance";
+import { formatDistance } from "../utils/formatDistantce";
+import { formatDuration } from "../utils/formatDuration";
+import { CarFront, Clock, CornerDownLeft, Navigation2 } from "lucide-react";
+import getSegmentStations from "../utils/getSegmentStations";
+import ModalTheme from "../components/Modal";
+
+const defaultIcon = new Icon({
+  iconUrl: "/svgs/blue-mark.svg",
+  iconSize: [40, 40],
+  iconAnchor: [12, 40],
+});
+
+const startIcon = new Icon({
+  iconUrl: "/svgs/green-mark.svg",
+  iconSize: [40, 40],
+  iconAnchor: [12, 40],
+});
+
+const endIcon = new Icon({
+  iconUrl: "/svgs/red-mark.svg",
+  iconSize: [40, 40],
+  iconAnchor: [12, 40],
+});
+
+function PathLine({
+  coords,
+  color = "red",
+  weight = 8,
+}: {
+  coords: LatLngExpression[];
+  color?: string;
+  weight?: number;
+}) {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map || coords.length === 0) return;
+
+    const path = L.polyline(coords, {
+      color,
+      weight,
+      opacity: 1,
+      lineJoin: "round",
+      lineCap: "round",
+    }).addTo(map);
+
+    return () => {
+      map.removeLayer(path);
+    };
+  }, [coords, map, color, weight]);
+
+  return null;
+}
+
+export default function MetroMap() {
+  const shirazPos: LatLngExpression = [29.5918, 52.5837];
+  const { data: stations, fetchStations, error, loading } = useGetStations();
+  const {
+    data: distance,
+    fetchDistance,
+    loading: distanceLoading,
+  } = useGetDistance();
+  const [routes, setRoutes] = useState<LatLngExpression[][]>([]);
+  const [startIndex, setStartIndex] = useState<number | null>(null);
+  const [endIndex, setEndIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    fetchStations();
+  }, []);
+
+  useEffect(() => {
+    if (startIndex == null || endIndex == null) return;
+    const startLoc = {
+      lat: ApiStation[startIndex].lat,
+      lon: ApiStation[startIndex].lon,
+    };
+    const endLoc = {
+      lat: ApiStation[endIndex].lat,
+      lon: ApiStation[endIndex].lon,
+    };
+    fetchDistance(startLoc, endLoc);
+  }, [startIndex, endIndex]);
+
+  const DistanceInfo = useMemo(() => {
+    if (!distance || startIndex == null || endIndex == null) return;
+    if (distanceLoading) return <Loading.Spinner />;
+    return (
+      <ul className="p-3 flex items-center mx-auto gap-4 w-fit rounded-xl bg-white/10 backdrop-blur-xl">
+        <li className="flex items-center gap-1.5">
+          <CarFront color="black" />
+          <p className="font-semibold text-black">
+            {formatDistance(distance.routes[0].distance)}
+          </p>
+        </li>
+        <li className="flex items-center gap-1.5">
+          <Clock color="black" />
+          <p className="font-semibold text-black">
+            {formatDuration(distance.routes[0].duration)}
+          </p>
+        </li>
+      </ul>
+    );
+  }, [distance, startIndex, endIndex]);
+
+  useEffect(() => {
+    if (stations.length != 0) {
+      const fullRoute = stations.map(
+        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression
+      );
+      setRoutes([fullRoute]);
+    }
+  }, [stations]);
+
+  useEffect(() => {
+    if (
+      startIndex !== null &&
+      endIndex !== null &&
+      startIndex !== endIndex &&
+      stations.length > 0
+    ) {
+      const from = Math.min(startIndex, endIndex);
+      const to = Math.max(startIndex, endIndex);
+
+      const segment = stations
+        .slice(from, to + 1)
+        .map((s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression);
+
+      setRoutes((prev) => [prev[0], segment]);
+    }
+  }, [startIndex, endIndex, stations]);
+
+  const StationSelectBar = useMemo(() => {
+    return (
+      <StationPicker
+        startIndex={startIndex}
+        endIndex={endIndex}
+        onStartChange={setStartIndex}
+        onEndChange={setEndIndex}
+      />
+    );
+  }, [startIndex, endIndex]);
+
+  if (loading) return <Loading.Spinner />;
+  if (error) return <p className="text-red text-center">Error: {error}</p>;
+
+  return (
+    <>
+      <div className="absolute flex flex-col gap-2 top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] sm:w-8/12 md:w-6/12 lg:w-5/12">
+        {StationSelectBar}
+        <div className="flex w-fit mx-auto items-center gap-4">
+          {DistanceInfo}
+          {startIndex !== null && endIndex !== null && (
+            <RouteReview startIndex={startIndex} endIndex={endIndex} />
+          )}
+        </div>
+      </div>
+
+      <div className="w-full -z-10 absolute h-screen">
+        <MapContainer center={shirazPos} zoom={13} className="h-full w-full">
+          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+
+          {stations.map((station, i) => (
+            <Marker
+              key={i}
+              position={[parseFloat(station.lat), parseFloat(station.lon)]}
+              icon={
+                i === startIndex
+                  ? startIcon
+                  : i === endIndex
+                    ? endIcon
+                    : defaultIcon
+              }
+              eventHandlers={{
+                click: () => {
+                  if (startIndex === null) {
+                    setStartIndex(i);
+                  } else if (i != startIndex && endIndex === null) {
+                    setEndIndex(i);
+                  } else {
+                    setStartIndex(i);
+                    setEndIndex(null);
+                    setRoutes((prev) => [prev[0]]);
+                  }
+                },
+              }}
+            >
+              <Tooltip>
+                {station.address.railway}
+                {i === startIndex && <strong>Start</strong>}
+                {i === endIndex && <strong>End</strong>}
+              </Tooltip>
+            </Marker>
+          ))}
+
+          {routes.map((coords, i) => (
+            <PathLine
+              key={i}
+              coords={coords}
+              color={i === 0 ? "blue" : "green"}
+              weight={i === 0 ? 4 : 6}
+            />
+          ))}
+        </MapContainer>
+      </div>
+    </>
+  );
+}
+
+const StationPicker = ({
+  startIndex,
+  endIndex,
+  onStartChange,
+  onEndChange,
+}: {
+  startIndex: number | null;
+  endIndex: number | null;
+  onStartChange: (index: number | null) => void;
+  onEndChange: (index: number | null) => void;
+}) => {
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+
+  useEffect(() => {
+    if (startIndex !== null) {
+      setStart(ApiStation[startIndex].title);
+    } else {
+      setStart("");
+    }
+  }, [startIndex]);
+
+  useEffect(() => {
+    if (endIndex !== null) {
+      setEnd(ApiStation[endIndex].title);
+    } else {
+      setEnd("");
+    }
+  }, [endIndex]);
+
+  const handleStartSelect = (title: string) => {
+    setStart(title);
+
+    const index = ApiStation.findIndex((s) => s.title === title);
+    onStartChange(index >= 0 ? index : null);
+  };
+
+  const handleEndSelect = (title: string) => {
+    setEnd(title);
+
+    const index = ApiStation.findIndex((s) => s.title === title);
+    onEndChange(index >= 0 ? index : null);
+  };
+
+  return (
+    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-col sm:flex-row items-center gap-3">
+      <Selector.Stations
+        label="مقصد"
+        selected={end}
+        onChange={handleEndSelect}
+      />
+      <Selector.Stations
+        label="مبدا"
+        selected={start}
+        onChange={handleStartSelect}
+      />
+    </div>
+  );
+};
+
+const RouteReview = ({
+  startIndex,
+  endIndex,
+}: {
+  startIndex: number;
+  endIndex: number;
+}) => {
+  const segment = getSegmentStations(startIndex, endIndex);
+  return (
+    <>
+      <ModalTheme.ReviewPath
+        data={segment}
+        endIndex={endIndex}
+        startIndex={startIndex}
+      >
+        <Navigation2 className="text-black" />
+      </ModalTheme.ReviewPath>
+    </>
+  );
+};

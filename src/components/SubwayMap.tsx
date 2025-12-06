@@ -1,8 +1,7 @@
-import { Selector } from "./Selector";
 import { useState } from "react";
-import { getStationsNames } from "../helper/stations.helper";
 import { InitMap } from "./InitMap";
 import { GraphDrawer } from "./GraphDrawer";
+import Selector from "./Selector";
 
 export const SubwayMap = () => {
   const [from, setFrom] = useState<string | null>(null);
@@ -11,12 +10,8 @@ export const SubwayMap = () => {
   return (
     <section className="bg-[#191818]">
       <div className="flex flex-row justify-center gap-2">
-        <Selector
-          title="مبدا"
-          options={getStationsNames()}
-          onChange={setFrom}
-        />
-        <Selector title="مقصد" options={getStationsNames()} onChange={setTo} />
+        <Selector.Stations title="مبدا" onChange={setFrom} />
+        <Selector.Stations title="مقصد" onChange={setTo} />
       </div>
       {from && to && (
         <>

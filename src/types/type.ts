@@ -1,3 +1,5 @@
+import type { LatLngExpression } from "leaflet";
+
 export type StationPropsT = {
   x: number;
   y: number;
@@ -24,4 +26,80 @@ export type selectorPropsT = {
 export interface sugraphT {
   from: string;
   to: string;
+}
+
+export interface NominatimSubwayEntrance {
+  place_id: number;
+  licence: string;
+  osm_type: string;
+  osm_id: number;
+  boundingbox: [string, string, string, string];
+  lat: string;
+  lon: string;
+  display_name: string;
+  class: string;
+  type: string;
+  importance: number;
+  extratags: Record<string, string> | null;
+  name: string;
+  address: {
+    city?: string;
+    state?: string;
+    postcode?: string;
+    country?: string;
+    country_code?: string;
+    county?: string;
+    district?: string;
+    suburb?: string;
+    neighbourhood?: string;
+    road?: string;
+    railway?: string;
+    [key: string]: any;
+  };
+
+  addresstype: string;
+}
+
+export interface Station {
+  name: string;
+  title: string;
+  lat: number;
+  lon: number;
+}
+
+export interface SelectorProps {
+  label: string;
+  onChange: (value: string) => void;
+  from?: boolean;
+  to?: boolean;
+  initialSelect?: string;
+  selected?: string;
+}
+
+export interface RouteResponse {
+  code: string;
+  routes: RouteInfo[];
+  waypoints: WaypointInfo[];
+}
+
+export interface RouteInfo {
+  legs: LegInfo[];
+  weightName: string;
+  weight: number;
+  duration: number;
+  distance: number;
+}
+
+export interface LegInfo {
+  weight: number;
+  summary: string;
+  duration: number;
+  distance: number;
+}
+
+export interface WaypointInfo {
+  hint: string;
+  location: [number, number];
+  name: string;
+  distance: number;
 }
