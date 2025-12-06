@@ -74,30 +74,42 @@ export interface SelectorProps {
   selected?: string;
 }
 
-export interface RouteResponse {
-  code: string;
-  routes: RouteInfo[];
-  waypoints: WaypointInfo[];
+// export interface RouteResponse {
+//   code: string;
+//   routes: RouteInfo[];
+//   waypoints: WaypointInfo[];
+// }
+
+// export interface RouteInfo {
+//   legs: LegInfo[];
+//   weightName: string;
+//   weight: number;
+//   duration: number;
+//   distance: number;
+// }
+
+// export interface LegInfo {
+//   weight: number;
+//   summary: string;
+//   duration: number;
+//   distance: number;
+// }
+
+// export interface WaypointInfo {
+//   hint: string;
+//   location: [number, number];
+//   name: string;
+//   distance: number;
+// }
+
+export interface ScheduleResponse {
+  destinationStation: string;
+  startStation: string;
+  schedule: ScheduleItem[];
+  tripDuration: number;
 }
 
-export interface RouteInfo {
-  legs: LegInfo[];
-  weightName: string;
-  weight: number;
-  duration: number;
-  distance: number;
-}
-
-export interface LegInfo {
-  weight: number;
-  summary: string;
-  duration: number;
-  distance: number;
-}
-
-export interface WaypointInfo {
-  hint: string;
-  location: [number, number];
-  name: string;
-  distance: number;
+export interface ScheduleItem {
+  departure: string;
+  arrival: string;
 }
