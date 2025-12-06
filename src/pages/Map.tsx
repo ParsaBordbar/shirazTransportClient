@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useMemo, useState } from "react";
 import {
   MapContainer,
@@ -14,7 +12,7 @@ import useGetStations from "../hooks/useGetStations";
 import Loading from "../components/Loading";
 import Selector from "../components/Selector";
 import { ApiStation } from "../data/apiStations";
-import { CarFront, Clock, Navigation2 } from "lucide-react";
+import { TrainFront, Clock, Navigation2 } from "lucide-react";
 import ModalTheme from "../components/Modal";
 import type { ScheduleResponse } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
@@ -85,6 +83,37 @@ function PathLine({
   return null;
 }
 
+function BoundaryRestrictor() {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!map) return;
+
+    // Shiraz boundaries
+    const shirazBounds = L.latLngBounds(
+      [29.50, 52.40],
+      [29.75, 52.70]
+    );
+
+    map.setMinZoom(12.42);
+    map.setMaxZoom(18);
+
+    map.setMaxBounds(shirazBounds);
+
+    map.on("drag", function () {
+      map.panInsideBounds(shirazBounds, { animate: false });
+    });
+
+    map.fitBounds(shirazBounds, { padding: [50, 50] });
+
+    return () => {
+      map.off("drag");
+    };
+  }, [map]);
+
+  return null;
+}
+
 export default function MetroMap() {
   const shirazPos: LatLngExpression = [29.5918, 52.5837];
   const { data: stations, fetchStations, error, loading } = useGetStations();
@@ -129,7 +158,7 @@ export default function MetroMap() {
           <p className="font-semibold text-black">
             زمان سفر: {scheduleData.tripDuration} دقیقه
           </p>
-          <CarFront color="black" />
+          <TrainFront color="black" />
         </li>
 
         <li className="flex flex-col items-center sm:flex-row gap-1.5">
@@ -194,8 +223,15 @@ export default function MetroMap() {
       </div>
 
       <div className="w-full -z-10 absolute h-screen">
-        <MapContainer center={shirazPos} zoom={13} className="h-full w-full">
+        <MapContainer 
+          center={shirazPos} 
+          zoom={13} 
+          className="h-full w-full"
+          minZoom={11}
+          maxZoom={18}
+        >
           <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+          <BoundaryRestrictor />
 
           {stations.map((station, i) => (
             <Marker
