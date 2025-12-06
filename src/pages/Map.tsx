@@ -15,11 +15,11 @@ import Loading from "../components/Loading";
 import Selector from "../components/Selector";
 import { ApiStation } from "../data/apiStations";
 import useGetDistance from "../hooks/useGetDistance";
-import { formatDistance } from "../utils/formatDistantce";
-import { formatDuration } from "../utils/formatDuration";
 import { CarFront, Clock, Navigation2 } from "lucide-react";
 import getSegmentStations from "../utils/getSegmentStations";
 import ModalTheme from "../components/Modal";
+import type { ScheduleResponse } from "../types/type";
+import { data } from "react-router-dom";
 
 const defaultIcon = new Icon({
   iconUrl: "/svgs/blue-mark.svg",
@@ -38,6 +38,24 @@ const endIcon = new Icon({
   iconSize: [40, 40],
   iconAnchor: [12, 40],
 });
+
+function getNextDepartures(schedule: { departure: string }[]) {
+  const now = new Date();
+  const format = (t: string) => {
+    const [h, m] = t.split(":").map(Number);
+    const d = new Date();
+    d.setHours(h, m, 0, 0);
+    return d;
+  };
+  const upcoming = schedule
+    .map((item) => ({ ...item, time: format(item.departure) }))
+    .filter((item) => item.time > now);
+
+  const next = upcoming[0] || null;
+  const next2 = upcoming[1] || null;
+
+  return { next, next2 };
+}
 
 function PathLine({
   coords,
@@ -73,9 +91,9 @@ export default function MetroMap() {
   const shirazPos: LatLngExpression = [29.5918, 52.5837];
   const { data: stations, fetchStations, error, loading } = useGetStations();
   const {
-    data: distance,
+    data: scheduleData,
     fetchDistance,
-    loading: distanceLoading,
+    loading: scheduleLoading,
   } = useGetDistance();
   const [routes, setRoutes] = useState<LatLngExpression[][]>([]);
   const [startIndex, setStartIndex] = useState<number | null>(null);
@@ -87,37 +105,44 @@ export default function MetroMap() {
 
   useEffect(() => {
     if (startIndex == null || endIndex == null) return;
-    const startLoc = {
-      lat: ApiStation[startIndex].lat,
-      lon: ApiStation[startIndex].lon,
-    };
-    const endLoc = {
-      lat: ApiStation[endIndex].lat,
-      lon: ApiStation[endIndex].lon,
-    };
-    fetchDistance(startLoc, endLoc);
+    fetchDistance(
+      ApiStation[startIndex].title,
+      ApiStation[endIndex].title,
+      false,
+    );
   }, [startIndex, endIndex]);
 
   const DistanceInfo = useMemo(() => {
-    if (!distance || startIndex == null || endIndex == null) return;
-    if (distanceLoading) return <Loading.Spinner />;
+    if (!scheduleData || startIndex == null || endIndex == null) return;
+    if (scheduleLoading) return <Loading.Spinner />;
+
+    const { next, next2 } = getNextDepartures(scheduleData.schedule);
+
     return (
-      <ul className="p-3 flex items-center mx-auto gap-4 w-fit rounded-xl bg-white/10 backdrop-blur-xl">
-        <li className="flex items-center gap-1.5">
-          <CarFront color="black" />
+      <ul className="p-3 flex flex-col sm:flex-row justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
+        <li className="flex flex-col items-center sm:flex-row gap-1.5">
           <p className="font-semibold text-black">
-            {formatDistance(distance.routes[0].distance)}
+            {next ? `حرکت : ${next.departure}` : "امروز حرکت دیگری نیست"}
           </p>
-        </li>
-        <li className="flex items-center gap-1.5">
           <Clock color="black" />
+        </li>
+
+        <li className="flex flex-col items-center sm:flex-row gap-1.5">
           <p className="font-semibold text-black">
-            {formatDuration(distance.routes[0].duration)}
+            زمان سفر: {scheduleData.tripDuration} دقیقه
           </p>
+          <CarFront color="black" />
+        </li>
+
+        <li className="flex flex-col items-center sm:flex-row gap-1.5">
+          <p className="font-semibold text-black">
+            {next2 ? `حرکت بعدی : ${next2.departure}` : ""}
+          </p>
+          <Clock color="black" />
         </li>
       </ul>
     );
-  }, [distance, startIndex, endIndex]);
+  }, [scheduleData, startIndex, endIndex, scheduleLoading]);
 
   useEffect(() => {
     if (stations.length != 0) {
@@ -164,11 +189,9 @@ export default function MetroMap() {
     <>
       <div className="absolute flex flex-col gap-2 top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] sm:w-8/12 md:w-6/12 lg:w-5/12">
         {StationSelectBar}
-        <div className="flex w-fit mx-auto items-center gap-4">
+        <div className="flex w-full mx-auto items-center gap-4">
           {DistanceInfo}
-          {startIndex !== null && endIndex !== null && (
-            <RouteReview startIndex={startIndex} endIndex={endIndex} />
-          )}
+          {scheduleData && <RouteReview data={scheduleData} />}
         </div>
       </div>
 
@@ -238,31 +261,23 @@ const StationPicker = ({
   const [end, setEnd] = useState("");
 
   useEffect(() => {
-    if (startIndex !== null) {
-      setStart(ApiStation[startIndex].title);
-    } else {
-      setStart("");
-    }
+    if (startIndex !== null) setStart(ApiStation[startIndex].title);
+    else setStart("");
   }, [startIndex]);
 
   useEffect(() => {
-    if (endIndex !== null) {
-      setEnd(ApiStation[endIndex].title);
-    } else {
-      setEnd("");
-    }
+    if (endIndex !== null) setEnd(ApiStation[endIndex].title);
+    else setEnd("");
   }, [endIndex]);
 
   const handleStartSelect = (title: string) => {
     setStart(title);
-
     const index = ApiStation.findIndex((s) => s.title === title);
     onStartChange(index >= 0 ? index : null);
   };
 
   const handleEndSelect = (title: string) => {
     setEnd(title);
-
     const index = ApiStation.findIndex((s) => s.title === title);
     onEndChange(index >= 0 ? index : null);
   };
@@ -283,23 +298,10 @@ const StationPicker = ({
   );
 };
 
-const RouteReview = ({
-  startIndex,
-  endIndex,
-}: {
-  startIndex: number;
-  endIndex: number;
-}) => {
-  const segment = getSegmentStations(startIndex, endIndex);
+const RouteReview = ({ data }: { data: ScheduleResponse }) => {
   return (
-    <>
-      <ModalTheme.ReviewPath
-        data={segment}
-        // endIndex={endIndex}
-        // startIndex={startIndex}
-      >
-        <Navigation2 className="text-black" />
-      </ModalTheme.ReviewPath>
-    </>
+    <ModalTheme.ReviewPath data={data}>
+      <Navigation2 className="text-black" />
+    </ModalTheme.ReviewPath>
   );
 };
