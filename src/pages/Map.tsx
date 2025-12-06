@@ -18,6 +18,7 @@ import { CarFront, Clock, Navigation2 } from "lucide-react";
 import ModalTheme from "../components/Modal";
 import type { ScheduleResponse } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
+import { Typography, useMediaQuery, useTheme } from "@mui/material";
 
 const defaultIcon = new Icon({
   iconUrl: "/svgs/blue-mark.svg",
@@ -97,6 +98,9 @@ export default function MetroMap() {
   const [startIndex, setStartIndex] = useState<number | null>(null);
   const [endIndex, setEndIndex] = useState<number | null>(null);
 
+  const theme = useTheme();
+  const isOverMd = useMediaQuery(theme.breakpoints.up("md"));
+
   useEffect(() => {
     fetchStations();
   }, []);
@@ -106,13 +110,18 @@ export default function MetroMap() {
     fetchSchedule(
       ApiStation[startIndex].title,
       ApiStation[endIndex].title,
-      false,
+      false
     );
   }, [startIndex, endIndex]);
 
   const DistanceInfo = useMemo(() => {
     if (!scheduleData || startIndex == null || endIndex == null) return;
-    if (scheduleLoading) return <Loading.Spinner />;
+    if (scheduleLoading)
+      return (
+        <div className=" w-full rounded-xl bg-white/10 backdrop-blur-xl">
+          <Loading.Spinner />
+        </div>
+      );
 
     const { next, next2 } = getNextDepartures(scheduleData.schedule);
 
@@ -145,7 +154,7 @@ export default function MetroMap() {
   useEffect(() => {
     if (stations.length != 0) {
       const fullRoute = stations.map(
-        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression,
+        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression
       );
       setRoutes([fullRoute]);
     }
@@ -189,7 +198,9 @@ export default function MetroMap() {
         {StationSelectBar}
         <div className="flex w-full mx-auto items-center gap-4">
           {DistanceInfo}
-          {scheduleData && <RouteReview data={scheduleData} />}
+          {scheduleData && startIndex !== null && endIndex !== null && (
+            <RouteReview data={scheduleData} />
+          )}
         </div>
       </div>
 
@@ -222,10 +233,14 @@ export default function MetroMap() {
                 },
               }}
             >
-              <Tooltip>
-                {station.address.railway}
-                {i === startIndex && <strong>Start</strong>}
-                {i === endIndex && <strong>End</strong>}
+              <Tooltip permanent={isOverMd ? false : true}>
+                <Typography className="!text-sm">{ApiStation[i].title}</Typography>
+                {i === startIndex && (
+                  <Typography className="!text-sm">مبدا</Typography>
+                )}
+                {i === endIndex && (
+                  <Typography className="!text-sm">مقصد</Typography>
+                )}
               </Tooltip>
             </Marker>
           ))}
@@ -281,16 +296,16 @@ const StationPicker = ({
   };
 
   return (
-    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-col sm:flex-row items-center gap-3">
-      <Selector.Stations
-        label="مقصد"
-        selected={end}
-        onChange={handleEndSelect}
-      />
+    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-col sm:flex-row-reverse items-center gap-3">
       <Selector.Stations
         label="مبدا"
         selected={start}
         onChange={handleStartSelect}
+      />
+      <Selector.Stations
+        label="مقصد"
+        selected={end}
+        onChange={handleEndSelect}
       />
     </div>
   );
