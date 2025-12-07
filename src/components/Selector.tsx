@@ -1,20 +1,16 @@
 import { useState } from "react";
-import { ApiStation } from "../data/apiStations";
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown } from "lucide-react";
 
 const Selector = {
-  Stations: ({ label, onChange, initialSelect, selected }: SelectorProps) => {
+  Stations: ({ label, onChange, selected, stations }: SelectorProps) => {
     const [open, setOpen] = useState(false);
-    const [internalSelected, setInternalSelected] = useState(
-      initialSelect ?? "",
-    );
-    const value = selected !== undefined ? selected : internalSelected;
+    const value = selected !== undefined ? selected : "";
 
     const handleSelect = (value: string) => {
-      if (selected === undefined) {
-        setInternalSelected(value);
-      }
+      // if (selected === undefined) {
+      //   setInternalSelected(value);
+      // }
       onChange?.(value);
       setOpen(false);
     };
@@ -46,7 +42,7 @@ const Selector = {
             className="absolute left-0 mt-2 w-full z-50 bg-white/80 backdrop-blur-xl 
                        border border-white/40 rounded-xl shadow-xl max-h-60 overflow-y-auto animate-fadeIn"
           >
-            {ApiStation.map((option: Station, idx: number) => (
+            {stations.map((option: Station, idx: number) => (
               <div
                 key={idx}
                 onClick={() => handleSelect(option.title)}
