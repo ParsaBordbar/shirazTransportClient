@@ -14,7 +14,7 @@ import Selector from "../components/Selector";
 import { ApiStation } from "../data/apiStations";
 import { TrainFront, Clock, Navigation2, ArrowLeftRight } from "lucide-react";
 import ModalTheme from "../components/Modal";
-import type { ScheduleResponse, Station } from "../types/type";
+import type { ScheduleResponse } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
 import { Typography, useMediaQuery, useTheme } from "@mui/material";
 import Tooltips from "../components/Tooltips";
