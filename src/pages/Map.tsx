@@ -12,11 +12,12 @@ import useGetStations from "../hooks/useGetStations";
 import Loading from "../components/Loading";
 import Selector from "../components/Selector";
 import { ApiStation } from "../data/apiStations";
-import { TrainFront, Clock, Navigation2 } from "lucide-react";
+import { TrainFront, Clock, Navigation2, ArrowLeftRight } from "lucide-react";
 import ModalTheme from "../components/Modal";
-import type { ScheduleResponse } from "../types/type";
+import type { ScheduleResponse, Station } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
 import { Typography, useMediaQuery, useTheme } from "@mui/material";
+import Tooltips from "../components/Tooltips";
 
 const defaultIcon = new Icon({
   iconUrl: "/svgs/blue-mark.svg",
@@ -136,7 +137,7 @@ export default function MetroMap() {
     fetchSchedule(
       ApiStation[startIndex].title,
       ApiStation[endIndex].title,
-      false
+      false,
     );
   }, [startIndex, endIndex]);
 
@@ -144,7 +145,7 @@ export default function MetroMap() {
     if (!scheduleData || startIndex == null || endIndex == null) return;
     if (scheduleLoading)
       return (
-        <div className=" w-full rounded-xl bg-white/10 backdrop-blur-xl">
+        <div className=" w-full rounded-xl h-12 bg-white/10 backdrop-blur-xl">
           <Loading.Spinner />
         </div>
       );
@@ -152,35 +153,40 @@ export default function MetroMap() {
     const { next, next2 } = getNextDepartures(scheduleData.schedule);
 
     return (
-      <ul className="p-3 flex flex-col sm:flex-row justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
-        <li className="flex flex-col items-center sm:flex-row gap-1.5">
-          <p className="font-semibold text-black">
-            {next ? `حرکت : ${next.departure}` : "امروز حرکت دیگری نیست"}
-          </p>
-          <Clock color="black" />
-        </li>
+      <>
+        <ul className="p-3 flex flex-col sm:flex-row justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
+          <li className="flex flex-col items-center sm:flex-row gap-1.5">
+            <p className="font-semibold text-black">
+              {next ? `حرکت : ${next.departure}` : "امروز حرکت دیگری نیست"}
+            </p>
+            <Clock color="black" />
+          </li>
 
-        <li className="flex flex-col items-center sm:flex-row gap-1.5">
-          <p className="font-semibold text-black">
-            زمان سفر: {scheduleData.tripDuration} دقیقه
-          </p>
-          <TrainFront color="black" />
-        </li>
+          <li className="flex flex-col items-center sm:flex-row gap-1.5">
+            <p className="font-semibold text-black">
+              زمان سفر: {scheduleData.tripDuration} دقیقه
+            </p>
+            <TrainFront color="black" />
+          </li>
 
-        <li className="flex flex-col items-center sm:flex-row gap-1.5">
-          <p className="font-semibold text-black">
-            {next2 ? `حرکت بعدی : ${next2.departure}` : ""}
-          </p>
-          <Clock color="black" />
-        </li>
-      </ul>
+          <li className="flex flex-col items-center sm:flex-row gap-1.5">
+            <p className="font-semibold text-black">
+              {next2 ? `حرکت بعدی : ${next2.departure}` : ""}
+            </p>
+            <Clock color="black" />
+          </li>
+        </ul>
+        {scheduleData && startIndex !== null && endIndex !== null && (
+          <RouteReview data={scheduleData} />
+        )}
+      </>
     );
   }, [scheduleData, startIndex, endIndex, scheduleLoading]);
 
   useEffect(() => {
     if (stations.length != 0) {
       const fullRoute = stations.map(
-        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression
+        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression,
       );
       setRoutes([fullRoute]);
     }
@@ -221,13 +227,10 @@ export default function MetroMap() {
   return (
     <>
       <div className="absolute flex flex-col gap-2 top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] sm:w-8/12 md:w-6/12 lg:w-5/12">
-        {StationSelectBar}
         <div className="flex w-full mx-auto items-center gap-4">
           {DistanceInfo}
-          {scheduleData && startIndex !== null && endIndex !== null && (
-            <RouteReview data={scheduleData} />
-          )}
         </div>
+        {StationSelectBar}
       </div>
 
       <div className="w-full -z-10 absolute h-screen">
@@ -256,7 +259,7 @@ export default function MetroMap() {
                 click: () => {
                   if (startIndex === null) {
                     setStartIndex(i);
-                  } else if (i != startIndex && endIndex === null) {
+                  } else if (i !== startIndex && endIndex === null) {
                     setEndIndex(i);
                   } else {
                     setStartIndex(i);
@@ -266,8 +269,13 @@ export default function MetroMap() {
                 },
               }}
             >
-              <Tooltip permanent={isOverMd ? false : true}>
-                <Typography className="!text-sm">{ApiStation[i].title}</Typography>
+              <Tooltip
+                className="flex items-center gap-1"
+                permanent={isOverMd ? false : true}
+              >
+                <Typography className="!text-sm !font-semibold">
+                  {ApiStation[i].title}
+                </Typography>
                 {i === startIndex && (
                   <Typography className="!text-sm">مبدا</Typography>
                 )}
@@ -307,35 +315,55 @@ const StationPicker = ({
   const [end, setEnd] = useState("");
 
   useEffect(() => {
-    if (startIndex !== null) setStart(ApiStation[startIndex].title);
-    else setStart("");
+    startIndex !== null ? setStart(ApiStation[startIndex].title) : setStart("");
   }, [startIndex]);
 
   useEffect(() => {
-    if (endIndex !== null) setEnd(ApiStation[endIndex].title);
-    else setEnd("");
+    endIndex !== null ? setEnd(ApiStation[endIndex].title) : setEnd("");
   }, [endIndex]);
 
+  const startStations = ApiStation;
+  const endStations = ApiStation.filter((_, i) => i !== startIndex);
+
   const handleStartSelect = (title: string) => {
-    setStart(title);
     const index = ApiStation.findIndex((s) => s.title === title);
-    onStartChange(index >= 0 ? index : null);
+    onStartChange(index);
   };
 
   const handleEndSelect = (title: string) => {
-    setEnd(title);
     const index = ApiStation.findIndex((s) => s.title === title);
-    onEndChange(index >= 0 ? index : null);
+
+    if (index === startIndex) return;
+
+    onEndChange(index);
+  };
+
+  const handleSwap = () => {
+    if (startIndex === null || endIndex === null) return;
+
+    onStartChange(endIndex);
+    onEndChange(startIndex);
   };
 
   return (
-    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-col sm:flex-row-reverse items-center gap-3">
+    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-col sm:flex-row-reverse items-center gap-4">
+      {" "}
       <Selector.Stations
+        stations={startStations}
         label="مبدا"
         selected={start}
         onChange={handleStartSelect}
       />
+      <Tooltips.Glass title="تعویض مبدا و مقصد">
+        <button
+          onClick={handleSwap}
+          className="rounded-full cursor-pointer bg-white/40 backdrop-blur-xl p-2"
+        >
+          <ArrowLeftRight className="size-4 !text-black" />
+        </button>
+      </Tooltips.Glass>
       <Selector.Stations
+        stations={endStations}
         label="مقصد"
         selected={end}
         onChange={handleEndSelect}
