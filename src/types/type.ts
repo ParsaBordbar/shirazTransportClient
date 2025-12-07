@@ -72,6 +72,7 @@ export interface SelectorProps {
   to?: boolean;
   initialSelect?: string;
   selected?: string;
+  stations: Station[];
 }
 
 // export interface RouteResponse {
