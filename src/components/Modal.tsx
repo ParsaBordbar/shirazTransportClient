@@ -58,15 +58,14 @@ const Modal = {
     return (
       <>
         <Tooltips.Glass title="برنامه زمانی ایستگاه‌ها">
-                  <a
-          href="#currentSchedule"
-          onClick={handleClickOpen}
-          className={`${className} cursor-pointer backdrop-blur-xl rounded-xl p-3`}
-        >
-          {children}
-        </a>
+          <a
+            href="#currentSchedule"
+            onClick={handleClickOpen}
+            className={`${className} cursor-pointer backdrop-blur-xl rounded-xl p-3`}
+          >
+            {children}
+          </a>
         </Tooltips.Glass>
-
 
         <Dialog
           open={open}
@@ -127,7 +126,7 @@ const Modal = {
 
                     {idx !== 0 && (
                       <CornerDownLeft
-                          aria-label=" برنامه زمانی ایستگاه‌ها"
+                        aria-label=" برنامه زمانی ایستگاه‌ها"
                         className={`${
                           idx === nextIndex ? "text-green-500" : "text-black/40"
                         } w-4 h-4`}
