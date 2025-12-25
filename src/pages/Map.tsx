@@ -18,58 +18,103 @@ import type { ScheduleResponse } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
 import { Typography, useMediaQuery, useTheme } from "@mui/material";
 import Tooltips from "../components/Tooltips";
+import {
+  getActiveSchedule,
+  getNextSchedule,
+  getScheduleProgress,
+} from "../utils/schedule";
+import { getPointAtProgress } from "../utils/geometry";
 
-const defaultIcon = new Icon({
-  iconUrl: "/svgs/blue-mark.svg",
-  iconSize: [40, 40],
-  iconAnchor: [12, 40],
-});
+const createIcon = (
+  url: string,
+  size: [number, number],
+  anchor: [number, number],
+) => new Icon({ iconUrl: url, iconSize: size, iconAnchor: anchor });
 
-const startIcon = new Icon({
-  iconUrl: "/svgs/green-mark.svg",
-  iconSize: [40, 40],
-  iconAnchor: [12, 40],
-});
+const icons = {
+  default: createIcon("/svgs/blue-mark.svg", [40, 40], [12, 40]),
+  start: createIcon("/svgs/green-mark.svg", [40, 40], [12, 40]),
+  end: createIcon("/svgs/red-mark.svg", [40, 40], [12, 40]),
+  bus: createIcon("/svgs/bus.svg", [40, 40], [20, 20]),
+};
 
-const endIcon = new Icon({
-  iconUrl: "/svgs/red-mark.svg",
-  iconSize: [40, 40],
-  iconAnchor: [12, 40],
-});
-
-function getNextDepartures(schedule: { departure: string }[]) {
-  const now = new Date();
-  const format = (t: string) => {
-    const [h, m] = t.split(":").map(Number);
-    const d = new Date();
-    d.setHours(h, m, 0, 0);
-    return d;
-  };
-  const upcoming = schedule
-    .map((item) => ({ ...item, time: format(item.departure) }))
-    .filter((item) => item.time > now);
-
-  const next = upcoming[0] || null;
-  const next2 = upcoming[1] || null;
-
-  return { next, next2 };
+interface BusOnRouteProps {
+  path: LatLngExpression[];
+  schedule: { departure: string; arrival: string }[];
+  isReversed: boolean;
 }
 
-function PathLine({
-  coords,
-  color = "red",
-  weight = 8,
-}: {
+function BusOnRoute({ path, schedule, isReversed }: BusOnRouteProps) {
+  const [position, setPosition] = useState<LatLngExpression | null>(null);
+
+  useEffect(() => {
+    if (!path || path.length < 2 || schedule.length === 0) return;
+
+    const updatePosition = () => {
+      const activeSchedule = getActiveSchedule(schedule);
+      const nextSchedule = getNextSchedule(schedule);
+
+      const correctPath = isReversed ? [...path].reverse() : path;
+
+      if (!activeSchedule) {
+        if (nextSchedule) {
+          setPosition(correctPath[0]);
+        } else {
+          setPosition(correctPath[correctPath.length - 1]);
+        }
+        return;
+      }
+
+      const progress = getScheduleProgress(activeSchedule);
+
+      if (progress !== null && progress >= 0 && progress <= 100) {
+        const point = getPointAtProgress(correctPath, progress / 100);
+        if (point) {
+          setPosition(point);
+          console.log("Bus updated:", {
+            progress: `${progress.toFixed(1)}%`,
+            point,
+          });
+        }
+      } else {
+        setPosition(correctPath[0]);
+      }
+    };
+    updatePosition();
+
+    const now = new Date();
+    const secondsUntilNextMinute = 60 - now.getSeconds();
+    const msUntilNextMinute =
+      secondsUntilNextMinute * 1000 - now.getMilliseconds();
+
+    const syncTimeout = setTimeout(() => {
+      updatePosition();
+      const interval = setInterval(updatePosition, 60000);
+
+      return () => clearInterval(interval);
+    }, msUntilNextMinute);
+
+    return () => {
+      clearTimeout(syncTimeout);
+    };
+  }, [path, schedule, isReversed]);
+
+  return position ? <Marker position={position} icon={icons.bus} /> : null;
+}
+
+interface PathLineProps {
   coords: LatLngExpression[];
   color?: string;
   weight?: number;
-}) {
+}
+
+function PathLine({ coords, color = "red", weight = 8 }: PathLineProps) {
   const map = useMap();
 
   useEffect(() => {
     if (!map || coords.length === 0) return;
 
-    const path = L.polyline(coords, {
+    const polyline = L.polyline(coords, {
       color,
       weight,
       opacity: 1,
@@ -78,7 +123,7 @@ function PathLine({
     }).addTo(map);
 
     return () => {
-      map.removeLayer(path);
+      map.removeLayer(polyline);
     };
   }, [coords, map, color, weight]);
 
@@ -91,26 +136,162 @@ function BoundaryRestrictor() {
   useEffect(() => {
     if (!map) return;
 
-    // Shiraz boundaries
     const shirazBounds = L.latLngBounds([29.5, 52.4], [29.75, 52.7]);
 
     map.setMinZoom(12.42);
     map.setMaxZoom(18);
-
     map.setMaxBounds(shirazBounds);
-
-    map.on("drag", function () {
-      map.panInsideBounds(shirazBounds, { animate: false });
-    });
-
     map.fitBounds(shirazBounds, { padding: [50, 50] });
 
+    const handleDrag = () =>
+      map.panInsideBounds(shirazBounds, { animate: false });
+    map.on("drag", handleDrag);
+
     return () => {
-      map.off("drag");
+      map.off("drag", handleDrag);
     };
   }, [map]);
 
   return null;
+}
+
+interface DistanceInfoProps {
+  scheduleData: ScheduleResponse | null;
+  scheduleLoading: boolean;
+  startIndex: number | null;
+  endIndex: number | null;
+}
+
+function DistanceInfo({
+  scheduleData,
+  scheduleLoading,
+  startIndex,
+  endIndex,
+}: DistanceInfoProps) {
+  if (!scheduleData || startIndex == null || endIndex == null) return null;
+
+  if (scheduleLoading) {
+    return (
+      <div className="w-full rounded-xl h-12 bg-white/10 backdrop-blur-xl flex items-center justify-center">
+        <Loading.Spinner />
+      </div>
+    );
+  }
+
+  const activeSchedule = getActiveSchedule(scheduleData.schedule);
+  const nextSchedule = getNextSchedule(scheduleData.schedule);
+
+  return (
+    <div className="flex  items-center gap-2 w-full">
+      <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
+        <li className="flex items-center flex-row gap-1.5">
+          <p className="font-semibold text-black">
+            {activeSchedule
+              ? `${activeSchedule.departure} → ${activeSchedule.arrival}`
+              : nextSchedule
+                ? `حرکت بعدی: ${nextSchedule.departure}`
+                : "امروز حرکت دیگری نیست"}
+          </p>
+          <Clock color="black" />
+        </li>
+
+        <li className="flex items-center flex-row gap-1.5">
+          <section className="flex items-center gap-1">
+            <p className="font-semibold flex flex-row-reverse text-black">
+              دقیقه
+            </p>
+            <p className="font-semibold flex flex-row-reverse text-black">
+              {scheduleData.tripDuration}
+            </p>
+          </section>
+          <TrainFront color="black" />
+        </li>
+      </ul>
+
+      <RouteReview data={scheduleData} />
+    </div>
+  );
+}
+
+interface StationPickerProps {
+  startIndex: number | null;
+  endIndex: number | null;
+  onStartChange: (index: number | null) => void;
+  onEndChange: (index: number | null) => void;
+}
+
+function StationPicker({
+  startIndex,
+  endIndex,
+  onStartChange,
+  onEndChange,
+}: StationPickerProps) {
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+
+  useEffect(() => {
+    setStart(startIndex !== null ? ApiStation[startIndex].title : "");
+  }, [startIndex]);
+
+  useEffect(() => {
+    setEnd(endIndex !== null ? ApiStation[endIndex].title : "");
+  }, [endIndex]);
+
+  const handleStartSelect = (title: string) => {
+    const index = ApiStation.findIndex((s) => s.title === title);
+    onStartChange(index);
+  };
+
+  const handleEndSelect = (title: string) => {
+    const index = ApiStation.findIndex((s) => s.title === title);
+    if (index !== startIndex) {
+      onEndChange(index);
+    }
+  };
+
+  const handleSwap = () => {
+    if (startIndex !== null && endIndex !== null) {
+      onStartChange(endIndex);
+      onEndChange(startIndex);
+    }
+  };
+
+  const endStations = ApiStation.filter((_, i) => i !== startIndex);
+
+  return (
+    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-row-reverse items-center gap-4">
+      <Selector.Stations
+        stations={ApiStation}
+        label="مبدا"
+        selected={start}
+        onChange={handleStartSelect}
+      />
+      <Tooltips.Glass title="تعویض مبدا و مقصد">
+        <button
+          onClick={handleSwap}
+          className="rounded-full cursor-pointer bg-white/40 backdrop-blur-xl p-2"
+        >
+          <ArrowLeftRight className="size-4 !text-black" />
+        </button>
+      </Tooltips.Glass>
+      <Selector.Stations
+        stations={endStations}
+        label="مقصد"
+        selected={end}
+        onChange={handleEndSelect}
+      />
+    </div>
+  );
+}
+
+function RouteReview({ data }: { data: ScheduleResponse }) {
+  return (
+    <ModalTheme.ReviewPath data={data}>
+      <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
+        <Navigation2 className="text-black" />
+      </Tooltips.Glass>
+    </ModalTheme.ReviewPath>
+  );
 }
 
 export default function MetroMap() {
@@ -121,6 +302,7 @@ export default function MetroMap() {
     fetchSchedule,
     loading: scheduleLoading,
   } = useGetSchedule();
+
   const [routes, setRoutes] = useState<LatLngExpression[][]>([]);
   const [startIndex, setStartIndex] = useState<number | null>(null);
   const [endIndex, setEndIndex] = useState<number | null>(null);
@@ -133,58 +315,17 @@ export default function MetroMap() {
   }, []);
 
   useEffect(() => {
-    if (startIndex == null || endIndex == null) return;
-    fetchSchedule(
-      ApiStation[startIndex].title,
-      ApiStation[endIndex].title,
-      false,
-    );
+    if (startIndex != null && endIndex != null) {
+      fetchSchedule(
+        ApiStation[startIndex].title,
+        ApiStation[endIndex].title,
+        false,
+      );
+    }
   }, [startIndex, endIndex]);
 
-  const DistanceInfo = useMemo(() => {
-    if (!scheduleData || startIndex == null || endIndex == null) return;
-    if (scheduleLoading)
-      return (
-        <div className=" w-full rounded-xl h-12 bg-white/10 backdrop-blur-xl">
-          <Loading.Spinner />
-        </div>
-      );
-
-    const { next, next2 } = getNextDepartures(scheduleData.schedule);
-
-    return (
-      <>
-        <ul className="p-3 flex flex-col sm:flex-row justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
-          <li className="flex flex-col items-center sm:flex-row gap-1.5">
-            <p className="font-semibold text-black">
-              {next ? `حرکت : ${next.departure}` : "امروز حرکت دیگری نیست"}
-            </p>
-            <Clock color="black" />
-          </li>
-
-          <li className="flex flex-col items-center sm:flex-row gap-1.5">
-            <p className="font-semibold text-black">
-              زمان سفر: {scheduleData.tripDuration} دقیقه
-            </p>
-            <TrainFront color="black" />
-          </li>
-
-          <li className="flex flex-col items-center sm:flex-row gap-1.5">
-            <p className="font-semibold text-black">
-              {next2 ? `حرکت بعدی : ${next2.departure}` : ""}
-            </p>
-            <Clock color="black" />
-          </li>
-        </ul>
-        {scheduleData && startIndex !== null && endIndex !== null && (
-          <RouteReview data={scheduleData} />
-        )}
-      </>
-    );
-  }, [scheduleData, startIndex, endIndex, scheduleLoading]);
-
   useEffect(() => {
-    if (stations.length != 0) {
+    if (stations.length > 0) {
       const fullRoute = stations.map(
         (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression,
       );
@@ -210,27 +351,54 @@ export default function MetroMap() {
     }
   }, [startIndex, endIndex, stations]);
 
-  const StationSelectBar = useMemo(() => {
-    return (
+  const isReversed = useMemo(() => {
+    return startIndex !== null && endIndex !== null && startIndex > endIndex;
+  }, [startIndex, endIndex]);
+
+  const handleStationClick = (index: number) => {
+    if (startIndex === null) {
+      setStartIndex(index);
+    } else if (index !== startIndex && endIndex === null) {
+      setEndIndex(index);
+    } else {
+      setStartIndex(index);
+      setEndIndex(null);
+      setRoutes((prev) => [prev[0]]);
+    }
+  };
+
+  const distanceInfo = useMemo(
+    () => (
+      <DistanceInfo
+        scheduleData={scheduleData}
+        scheduleLoading={scheduleLoading}
+        startIndex={startIndex}
+        endIndex={endIndex}
+      />
+    ),
+    [scheduleData, scheduleLoading, startIndex, endIndex],
+  );
+
+  const stationPicker = useMemo(
+    () => (
       <StationPicker
         startIndex={startIndex}
         endIndex={endIndex}
         onStartChange={setStartIndex}
         onEndChange={setEndIndex}
       />
-    );
-  }, [startIndex, endIndex]);
+    ),
+    [startIndex, endIndex],
+  );
 
   if (loading) return <Loading.Spinner />;
   if (error) return <p className="text-red text-center">Error: {error}</p>;
 
   return (
     <>
-      <div className="absolute flex flex-col gap-2 top-4 left-1/2 -translate-x-1/2 z-50 w-[90%] sm:w-8/12 md:w-6/12 lg:w-5/12">
-        <div className="flex w-full mx-auto items-center gap-4">
-          {DistanceInfo}
-        </div>
-        {StationSelectBar}
+      <div className="absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-[90%] sm:w-8/12">
+        {distanceInfo}
+        {stationPicker}
       </div>
 
       <div className="w-full -z-10 absolute h-screen">
@@ -250,28 +418,16 @@ export default function MetroMap() {
               position={[parseFloat(station.lat), parseFloat(station.lon)]}
               icon={
                 i === startIndex
-                  ? startIcon
+                  ? icons.start
                   : i === endIndex
-                    ? endIcon
-                    : defaultIcon
+                    ? icons.end
+                    : icons.default
               }
-              eventHandlers={{
-                click: () => {
-                  if (startIndex === null) {
-                    setStartIndex(i);
-                  } else if (i !== startIndex && endIndex === null) {
-                    setEndIndex(i);
-                  } else {
-                    setStartIndex(i);
-                    setEndIndex(null);
-                    setRoutes((prev) => [prev[0]]);
-                  }
-                },
-              }}
+              eventHandlers={{ click: () => handleStationClick(i) }}
             >
               <Tooltip
                 className="flex items-center gap-1"
-                permanent={isOverMd ? false : true}
+                permanent={!isOverMd}
               >
                 <Typography className="!text-sm !font-semibold">
                   {ApiStation[i].title}
@@ -294,88 +450,19 @@ export default function MetroMap() {
               weight={i === 0 ? 4 : 6}
             />
           ))}
+
+          {routes[1] &&
+            routes[1].length > 1 &&
+            scheduleData &&
+            scheduleData?.schedule.length > 0 && (
+              <BusOnRoute
+                path={routes[1]}
+                schedule={scheduleData.schedule}
+                isReversed={isReversed}
+              />
+            )}
         </MapContainer>
       </div>
     </>
   );
 }
-
-const StationPicker = ({
-  startIndex,
-  endIndex,
-  onStartChange,
-  onEndChange,
-}: {
-  startIndex: number | null;
-  endIndex: number | null;
-  onStartChange: (index: number | null) => void;
-  onEndChange: (index: number | null) => void;
-}) => {
-  const [start, setStart] = useState("");
-  const [end, setEnd] = useState("");
-
-  useEffect(() => {
-    startIndex !== null ? setStart(ApiStation[startIndex].title) : setStart("");
-  }, [startIndex]);
-
-  useEffect(() => {
-    endIndex !== null ? setEnd(ApiStation[endIndex].title) : setEnd("");
-  }, [endIndex]);
-
-  const startStations = ApiStation;
-  const endStations = ApiStation.filter((_, i) => i !== startIndex);
-
-  const handleStartSelect = (title: string) => {
-    const index = ApiStation.findIndex((s) => s.title === title);
-    onStartChange(index);
-  };
-
-  const handleEndSelect = (title: string) => {
-    const index = ApiStation.findIndex((s) => s.title === title);
-
-    if (index === startIndex) return;
-
-    onEndChange(index);
-  };
-
-  const handleSwap = () => {
-    if (startIndex === null || endIndex === null) return;
-
-    onStartChange(endIndex);
-    onEndChange(startIndex);
-  };
-
-  return (
-    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-col sm:flex-row-reverse items-center gap-4">
-      {" "}
-      <Selector.Stations
-        stations={startStations}
-        label="مبدا"
-        selected={start}
-        onChange={handleStartSelect}
-      />
-      <Tooltips.Glass title="تعویض مبدا و مقصد">
-        <button
-          onClick={handleSwap}
-          className="rounded-full cursor-pointer bg-white/40 backdrop-blur-xl p-2"
-        >
-          <ArrowLeftRight className="size-4 !text-black" />
-        </button>
-      </Tooltips.Glass>
-      <Selector.Stations
-        stations={endStations}
-        label="مقصد"
-        selected={end}
-        onChange={handleEndSelect}
-      />
-    </div>
-  );
-};
-
-const RouteReview = ({ data }: { data: ScheduleResponse }) => {
-  return (
-    <ModalTheme.ReviewPath data={data}>
-      <Navigation2 className="text-black" />
-    </ModalTheme.ReviewPath>
-  );
-};
