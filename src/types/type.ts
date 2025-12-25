@@ -114,3 +114,4 @@ export interface ScheduleItem {
   departure: string;
   arrival: string;
 }
+export type Point = [number, number];
