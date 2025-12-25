@@ -10,8 +10,8 @@ const Tooltips = {
         slotProps={{
           tooltip: {
             sx: {
-              bgcolor: "background.paper",
-              color: "text.primary",
+              backdropFilter: "blur(24px)",
+              backgroundColor: "rgba(255, 255, 255, 0.2)",
               boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
               borderRadius: 2,
               border: "1px solid",
@@ -19,11 +19,14 @@ const Tooltips = {
               fontSize: 13,
               px: 1.5,
               py: 0.75,
+              color: "black",
             },
           },
           arrow: {
             sx: {
-              color: "background.paper",
+              backdropFilter: "blur(24px)",
+              color: "rgba(255, 255, 255, 0.2)",
+              // color: "background.paper",
             },
           },
         }}
