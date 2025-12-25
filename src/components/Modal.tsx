@@ -10,7 +10,6 @@ import {
   DialogTitle,
   Typography,
 } from "@mui/material";
-import Tooltips from "./Tooltips";
 
 const Modal = {
   ReviewPath: ({
@@ -57,15 +56,13 @@ const Modal = {
 
     return (
       <>
-        <Tooltips.Glass title="برنامه زمانی ایستگاه‌ها">
-          <a
-            href="#currentSchedule"
-            onClick={handleClickOpen}
-            className={`${className} cursor-pointer backdrop-blur-xl rounded-xl p-3`}
-          >
-            {children}
-          </a>
-        </Tooltips.Glass>
+        <a
+          href="#currentSchedule"
+          onClick={handleClickOpen}
+          className={`${className} cursor-pointer backdrop-blur-xl rounded-xl p-3`}
+        >
+          {children}
+        </a>
 
         <Dialog
           open={open}
