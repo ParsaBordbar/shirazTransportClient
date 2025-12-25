@@ -3,7 +3,7 @@ import { toMinutes } from "./time";
 
 export const getActiveSchedule = (
   schedules: ScheduleItem[],
-  now: Date = new Date()
+  now: Date = new Date(),
 ): ScheduleItem | null => {
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   console.log(now, nowMinutes);
@@ -12,13 +12,13 @@ export const getActiveSchedule = (
       const start = toMinutes(departure);
       const end = toMinutes(arrival);
       return nowMinutes >= start && nowMinutes < end;
-    }) || null  
+    }) || null
   );
 };
 
 export const getScheduleProgress = (
   schedule: ScheduleItem,
-  now: Date = new Date()
+  now: Date = new Date(),
 ): number => {
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const start = toMinutes(schedule.departure);
@@ -32,7 +32,7 @@ export const getScheduleProgress = (
 
 export const getNextSchedule = (
   schedules: ScheduleItem[],
-  now: Date = new Date()
+  now: Date = new Date(),
 ): ScheduleItem | null => {
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
 

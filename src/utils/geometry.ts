@@ -16,7 +16,7 @@ const distance = (a: Point, b: Point): number => {
 
 export const getPointAtProgress = (
   path: L.LatLngExpression[],
-  progress: number
+  progress: number,
 ): Point | null => {
   if (path.length < 2) return null;
 
