@@ -1,21 +1,21 @@
 import { useMemo, useState } from "react";
 import {
-    Box,
-    Container, Card,
-    CardContent,
-    Typography,
-    Chip,
-    Stack,
-    Divider,
-    TextField,
-    InputAdornment
+  Box,
+  Container,
+  Card,
+  CardContent,
+  Typography,
+  Chip,
+  Stack,
+  Divider,
+  TextField,
+  InputAdornment,
 } from "@mui/material";
 import DirectionsRailwayIcon from "@mui/icons-material/DirectionsRailway";
 import PlaceIcon from "@mui/icons-material/Place";
 import RouteIcon from "@mui/icons-material/AltRoute";
 import SearchIcon from "@mui/icons-material/Search";
 import Masonry from "@mui/lab/Masonry";
-
 import { stations } from "../data/stations";
 import type { StationPropsT } from "../types/type";
 
@@ -24,7 +24,7 @@ const StationsPage = () => {
 
   const filteredStations = useMemo(() => {
     return stations.filter((station) =>
-      station.name.toLowerCase().includes(search.toLowerCase())
+      station.name.toLowerCase().includes(search.toLowerCase()),
     );
   }, [search]);
 
