@@ -21,7 +21,7 @@ body {
   padding: 0;
   font-family: "Estedad", Arial, sans-serif;
   box-sizing: border-box;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .wrapper {
