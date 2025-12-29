@@ -24,7 +24,6 @@ import {
   getScheduleProgress,
 } from "../utils/schedule";
 import { getPointAtProgress } from "../utils/geometry";
-import VerticalStepper from "../components/VerticalStepper";
 
 const createIcon = (
   url: string,
