@@ -16,7 +16,7 @@ import { TrainFront, Clock, Navigation2, ArrowLeftRight } from "lucide-react";
 import ModalTheme from "../components/Modal";
 import type { ScheduleResponse } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
-import { Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Button, Typography, useMediaQuery, useTheme } from "@mui/material";
 import Tooltips from "../components/Tooltips";
 import {
   getActiveSchedule,
@@ -24,6 +24,7 @@ import {
   getScheduleProgress,
 } from "../utils/schedule";
 import { getPointAtProgress } from "../utils/geometry";
+import VerticalStepper from "../components/VerticalStepper";
 
 const createIcon = (
   url: string,
@@ -396,7 +397,7 @@ export default function MetroMap() {
 
   return (
     <>
-      <div className="absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-[90%] sm:w-8/12">
+      <div className="absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-3xl">
         {distanceInfo}
         {stationPicker}
       </div>
@@ -463,6 +464,17 @@ export default function MetroMap() {
             )}
         </MapContainer>
       </div>
+      <Button
+        variant="contained"
+        onClick={() => (window.location.href = "/stations")}
+        sx={{
+          whiteSpace: "nowrap",
+          boxShadow: "none",
+        }}
+        className="!rounded-xl !absolute bottom-4 left-4 !text-black !bg-white/10 !backdrop-blur-xl"
+      >
+        مشاهده اطلاعات ایستگاه‌ها
+      </Button>
     </>
   );
 }
