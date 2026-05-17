@@ -70,12 +70,11 @@ const Modal = {
           sx={{
             "& .MuiPaper-root": {
               m: { md: 0 },
-              padding: "8px",
+              padding: "0px",
               width: "100%",
               backdropFilter: "blur(24px)",
-              backgroundColor: "rgba(255, 255, 255, 0.5)",
-              p: "12px",
-              borderRadius: "12px",
+              backgroundColor: "rgba(255, 255, 255, 0.1)",
+              borderRadius: "16px",
             },
           }}
         >
@@ -93,7 +92,6 @@ const Modal = {
           </DialogTitle>
 
           <DialogContent
-            dividers
             sx={{ maxHeight: "350px", overflowY: "auto", outline: "none" }}
             ref={containerRef}
           >
@@ -106,6 +104,7 @@ const Modal = {
               className="flex flex-col gap-3 mt-3"
             >
               {data.schedule.map((item, idx) => {
+                console.log(idx, nextIndex);
                 return (
                   <li
                     key={idx}
@@ -115,7 +114,9 @@ const Modal = {
                   >
                     <Typography
                       className={`flex-1 p-2.5 text-right rounded-xl text-sm font-semibold text-black ${
-                        idx === nextIndex ? "bg-green-500" : "bg-white/60"
+                        idx < nextIndex ? "!bg-red-500/80" : "bg-white/20"
+                      } ${
+                        idx === nextIndex ? "!bg-green-500/80" : "bg-white/20"
                       }`}
                     >
                       حرکت: {item.departure} — رسیدن: {item.arrival}
@@ -125,7 +126,9 @@ const Modal = {
                       <CornerDownLeft
                         aria-label=" برنامه زمانی ایستگاه‌ها"
                         className={`${
-                          idx === nextIndex ? "text-green-500" : "text-black/40"
+                          idx === nextIndex
+                            ? "text-green-500/80"
+                            : "text-black/20"
                         } w-4 h-4`}
                       />
                     )}
@@ -135,7 +138,7 @@ const Modal = {
             </DialogContentText>
           </DialogContent>
 
-          <DialogActions sx={{ px: 3, pb: 2 }}>
+          <DialogActions sx={{ p: 2 }}>
             <Button
               onClick={handleClose}
               sx={{
