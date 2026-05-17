@@ -39,7 +39,7 @@ const Selector = {
 
         {open && (
           <div
-            className="absolute left-0 mt-2 w-full z-50 bg-white/80 backdrop-blur-xl 
+            className="absolute hide-scrollbar left-0 mt-2 w-full z-50 bg-white/80 backdrop-blur-xl 
                        border border-white/40 rounded-xl shadow-xl max-h-60 overflow-y-auto animate-fadeIn"
           >
             {stations.map((option: Station, idx: number) => (
