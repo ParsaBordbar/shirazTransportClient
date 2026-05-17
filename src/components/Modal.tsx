@@ -93,6 +93,7 @@ const Modal = {
 
           <DialogContent
             sx={{ maxHeight: "350px", overflowY: "auto", outline: "none" }}
+            className="hide-scrollbar"
             ref={containerRef}
           >
             <DialogContentText
