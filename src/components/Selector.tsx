@@ -47,7 +47,7 @@ const Selector = {
                 key={idx}
                 onClick={() => handleSelect(option.title)}
                 className="
-                  px-3 py-2 cursor-pointer text-black font-semibold
+                  px-3 py-2 cursor-pointer text-right text-black font-semibold
                   hover:bg-white/50 hover:text-black transition-colors
                 "
               >
