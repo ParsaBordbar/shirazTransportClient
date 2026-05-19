@@ -68,7 +68,7 @@ export interface Station {
 }
 
 export interface SelectorProps {
-  label: string;
+  label?: string;
   onChange: (value: string) => void;
   from?: boolean;
   to?: boolean;

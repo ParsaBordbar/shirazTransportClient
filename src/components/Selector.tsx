@@ -17,21 +17,23 @@ const Selector = {
 
     return (
       <div className="w-full relative">
-        <p className="text-base capitalize font-semibold text-black text-right">
-          {label}
-        </p>
+        {label && (
+          <p className="hidden md:inline-block capitalize font-semibold text-black text-right">
+            {label}
+          </p>
+        )}
 
         <div
-          className="bg-white/20 backdrop-blur-xl mt-1.5 px-3 py-2 rounded-xl border border-white/30  text-white flex flex-row-reverse items-center justify-between cursor-pointer select-none transition-all w-full
+          className="bg-white/20 backdrop-blur-xl md:mt-1.5 px-3 py-2 rounded-xl border border-white/30  text-white flex flex-row-reverse items-center justify-between cursor-pointer select-none transition-all w-full
           "
           onClick={() => setOpen((p) => !p)}
         >
-          <span className="font-semibold text-sm text-black/40">
-            {value || "ایستگاه را انتخاب کنید"}
+          <span className="font-semibold text-xs sm:text-sm text-black/40">
+            {value || `ایستگاه ${label}`}
           </span>
 
           <ChevronDown
-            className={`w-5 h-5 text-black/40 transition-all ${
+            className={`size-4 md:size-5 text-black/40 transition-all ${
               open ? "rotate-180" : "rotate-0"
             }`}
           />
@@ -47,7 +49,7 @@ const Selector = {
                 key={idx}
                 onClick={() => handleSelect(option.title)}
                 className="
-                  px-3 py-2 cursor-pointer text-right text-black font-semibold
+                  px-3 py-2 cursor-pointer md:text-base sm:text-sm text-xs text-right text-black font-semibold
                   hover:bg-white/50 hover:text-black transition-colors
                 "
               >

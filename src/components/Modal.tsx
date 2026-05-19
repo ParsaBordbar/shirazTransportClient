@@ -86,6 +86,7 @@ const Modal = {
               color: "black",
               fontWeight: 700,
               justifyContent: "center",
+              fontSize: { md: "20px", sm: "16px" },
             }}
           >
             برنامه زمانی ایستگاه‌ها
@@ -114,7 +115,7 @@ const Modal = {
                     className="flex items-center gap-2"
                   >
                     <Typography
-                      className={`flex-1 p-2.5 text-right rounded-xl text-sm font-semibold text-black ${
+                      className={`flex-1 p-2.5 text-right rounded-xl !text-sm font-semibold text-black ${
                         idx < nextIndex ? "!bg-red-500/80" : "bg-white/20"
                       } ${
                         idx === nextIndex ? "!bg-green-500/80" : "bg-white/20"
@@ -123,7 +124,7 @@ const Modal = {
                       حرکت: {item.departure} — رسیدن: {item.arrival}
                     </Typography>
 
-                    {idx !== 0 && (
+                    {/* {idx !== 0 && (
                       <CornerDownLeft
                         aria-label=" برنامه زمانی ایستگاه‌ها"
                         className={`${
@@ -132,7 +133,7 @@ const Modal = {
                             : "text-black/20"
                         } w-4 h-4`}
                       />
-                    )}
+                    )} */}
                   </li>
                 );
               })}
@@ -146,6 +147,7 @@ const Modal = {
                 fontWeight: 600,
                 textTransform: "none",
                 color: "text.primary",
+                fontSize: { md: "16px", xs: "14px" },
               }}
             >
               بستن

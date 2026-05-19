@@ -52,7 +52,14 @@ const StationsPage = () => {
         }}
       />
 
-      <Container maxWidth="lg">
+      <Container
+        maxWidth="lg"
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+        }}
+      >
         <Box
           mb={5}
           textAlign="center"
@@ -78,10 +85,10 @@ const StationsPage = () => {
               </InputAdornment>
             ),
           }}
-          fullWidth
           sx={{
             mb: 4,
             position: "sticky",
+            width: "80%",
             "& .MuiOutlinedInput-root": {
               borderRadius: 3,
               backgroundColor: "rgba(255,255,255,0.1)",
