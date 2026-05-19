@@ -81,6 +81,7 @@ const StationsPage = () => {
           fullWidth
           sx={{
             mb: 4,
+            position: "sticky",
             "& .MuiOutlinedInput-root": {
               borderRadius: 3,
               backgroundColor: "rgba(255,255,255,0.1)",
@@ -120,13 +121,20 @@ const StationsPage = () => {
                     transform: "translateY(-6px)",
                     // boxShadow: "0 20px 40px rgba(0,0,0,0.35)",
                   },
+                  userSelect: "none",
                 }}
               >
                 <CardContent>
                   {/* Title */}
                   <Stack direction="row" spacing={1} alignItems="center">
                     <DirectionsRailwayIcon sx={{ color: "#fff" }} />
-                    <Typography variant="h6" fontWeight={700}>
+                    <Typography
+                      variant="h6"
+                      fontWeight={700}
+                      sx={{
+                        userSelect: "none",
+                      }}
+                    >
                       {station.name}
                     </Typography>
                   </Stack>
@@ -139,11 +147,24 @@ const StationsPage = () => {
                   <Stack spacing={1}>
                     <Stack direction="row" spacing={1} alignItems="center">
                       <RouteIcon sx={{ color: "#fff" }} fontSize="small" />
-                      <Typography fontWeight={600}>مسیرها</Typography>
+                      <Typography
+                        fontWeight={600}
+                        sx={{
+                          userSelect: "none",
+                        }}
+                      >
+                        مسیرها
+                      </Typography>
                     </Stack>
 
                     {station.paths.map((path, i) => (
-                      <Typography key={i} variant="body2">
+                      <Typography
+                        key={i}
+                        variant="body2"
+                        sx={{
+                          userSelect: "none",
+                        }}
+                      >
                         • {path}
                       </Typography>
                     ))}
@@ -159,7 +180,12 @@ const StationsPage = () => {
                       <Stack spacing={1}>
                         <Stack direction="row" spacing={1} alignItems="center">
                           <PlaceIcon sx={{ color: "#fff" }} fontSize="small" />
-                          <Typography fontWeight={600}>
+                          <Typography
+                            fontWeight={600}
+                            sx={{
+                              userSelect: "none",
+                            }}
+                          >
                             محله‌های اطراف
                           </Typography>
                         </Stack>
@@ -185,7 +211,13 @@ const StationsPage = () => {
             ))}
           </Masonry>
         ) : (
-          <Typography textAlign="center" mt={6}>
+          <Typography
+            textAlign="center"
+            mt={6}
+            sx={{
+              userSelect: "none",
+            }}
+          >
             ایستگاهی پیدا نشد 😕
           </Typography>
         )}
