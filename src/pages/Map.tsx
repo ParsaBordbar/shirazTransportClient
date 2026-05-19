@@ -288,7 +288,7 @@ function RouteReview({ data }: { data: ScheduleResponse }) {
   return (
     <ModalTheme.ReviewPath data={data}>
       <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
-        <Navigation2  className="text-black max-md:size-4" />
+        <Navigation2 className="text-black max-md:size-4" />
       </Tooltips.Glass>
     </ModalTheme.ReviewPath>
   );

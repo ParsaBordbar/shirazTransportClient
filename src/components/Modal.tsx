@@ -1,5 +1,4 @@
 import { useState, type ReactNode, useRef, useEffect } from "react";
-import { CornerDownLeft } from "lucide-react";
 import type { ScheduleResponse } from "../types/type";
 import {
   Button,
