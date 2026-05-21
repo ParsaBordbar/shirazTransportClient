@@ -1,23 +1,66 @@
-import type { selectorPropsT } from "../types/type";
+import { useState } from "react";
+import type { SelectorProps, Station } from "../types/type";
+import { ChevronDown } from "lucide-react";
 
-export const Selector = ({ title, options, onChange, bg }: selectorPropsT) => {
-  return (
-    <div
-      className={`mt-10 wrapper liquidGlass-wrapper relative p-2 ${bg} !text-white flex flex-row items-center gap-2 rounded-2xl border border-white`}
-    >
-      <div className="liquidGlass-effect"></div>
-      {/* <div className="liquidGlass-tint"></div> */}
+const Selector = {
+  Stations: ({ label, onChange, selected, stations }: SelectorProps) => {
+    const [open, setOpen] = useState(false);
+    const value = selected !== undefined ? selected : "";
 
-      <div className="relative z-10 flex flex-row items-center gap-2 w-full">
-        <select onChange={(e) => onChange?.(e.target.value)}>
-          {options.map((option: any, idx: any) => (
-            <option key={idx} value={option} className="text-white">
-              {option}
-            </option>
-          ))}
-        </select>
-        <span>{title}</span>
+    const handleSelect = (value: string) => {
+      // if (selected === undefined) {
+      //   setInternalSelected(value);
+      // }
+      onChange?.(value);
+      setOpen(false);
+    };
+
+    return (
+      <div className="w-full relative">
+        {label && (
+          <p className="hidden md:inline-block capitalize font-semibold text-black text-right">
+            {label}
+          </p>
+        )}
+
+        <div
+          className="bg-white/20 backdrop-blur-xl md:mt-1.5 px-3 py-2 rounded-xl border border-white/30  text-white flex flex-row-reverse items-center justify-between cursor-pointer select-none transition-all w-full
+          "
+          onClick={() => setOpen((p) => !p)}
+        >
+          <span className="font-semibold text-xs sm:text-sm text-black/40">
+            {value || `ایستگاه ${label}`}
+          </span>
+
+          <ChevronDown
+            className={`size-4 md:size-5 text-black/40 transition-all ${
+              open ? "rotate-180" : "rotate-0"
+            }`}
+          />
+        </div>
+
+        {open && (
+          <div
+            className="absolute hide-scrollbar left-0 mt-2 w-full z-50 bg-white/80 backdrop-blur-xl 
+                       border border-white/40 rounded-xl shadow-xl max-h-60 overflow-y-auto animate-fadeIn"
+          >
+            {stations.map((option: Station, idx: number) => (
+              <div
+                key={idx}
+                onClick={() => handleSelect(option.title)}
+                className="
+                  px-3 py-2 cursor-pointer md:text-base sm:text-sm text-xs text-right text-black font-semibold
+                  hover:bg-white/50 hover:text-black transition-colors
+                "
+              >
+                {option.title}
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-    </div>
-  );
+    );
+  },
 };
+
+export default Selector;

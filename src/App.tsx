@@ -1,12 +1,13 @@
-import "./App.css";
-import { SubwayMap } from "./components/trainTest";
-// import { MainPage } from './pages/MainPage'
+import { Routes, Route } from "react-router-dom";
+import Map from "./pages/Map";
+import StationsPage from "./pages/Stations";
 
 function App() {
   return (
-    <>
-      <SubwayMap />
-    </>
+    <Routes>
+      <Route path="/" element={<Map />} />
+      <Route path="/stations" element={<StationsPage />} />
+    </Routes>
   );
 }
 
