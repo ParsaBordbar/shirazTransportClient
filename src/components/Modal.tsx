@@ -1,5 +1,4 @@
 import { useState, type ReactNode, useRef, useEffect } from "react";
-import { CornerDownLeft } from "lucide-react";
 import type { ScheduleResponse } from "../types/type";
 import {
   Button,
@@ -70,12 +69,11 @@ const Modal = {
           sx={{
             "& .MuiPaper-root": {
               m: { md: 0 },
-              padding: "8px",
+              padding: "0px",
               width: "100%",
               backdropFilter: "blur(24px)",
-              backgroundColor: "rgba(255, 255, 255, 0.5)",
-              p: "12px",
-              borderRadius: "12px",
+              backgroundColor: "rgba(255, 255, 255, 0.1)",
+              borderRadius: "16px",
             },
           }}
         >
@@ -87,14 +85,15 @@ const Modal = {
               color: "black",
               fontWeight: 700,
               justifyContent: "center",
+              fontSize: { md: "20px", sm: "16px" },
             }}
           >
             برنامه زمانی ایستگاه‌ها
           </DialogTitle>
 
           <DialogContent
-            dividers
             sx={{ maxHeight: "350px", overflowY: "auto", outline: "none" }}
+            className="hide-scrollbar"
             ref={containerRef}
           >
             <DialogContentText
@@ -106,6 +105,7 @@ const Modal = {
               className="flex flex-col gap-3 mt-3"
             >
               {data.schedule.map((item, idx) => {
+                console.log(idx, nextIndex);
                 return (
                   <li
                     key={idx}
@@ -114,34 +114,39 @@ const Modal = {
                     className="flex items-center gap-2"
                   >
                     <Typography
-                      className={`flex-1 p-2.5 text-right rounded-xl text-sm font-semibold text-black ${
-                        idx === nextIndex ? "bg-green-500" : "bg-white/60"
+                      className={`flex-1 p-2.5 text-right rounded-xl !text-sm font-semibold text-black ${
+                        idx < nextIndex ? "!bg-red-500/80" : "bg-white/20"
+                      } ${
+                        idx === nextIndex ? "!bg-green-500/80" : "bg-white/20"
                       }`}
                     >
                       حرکت: {item.departure} — رسیدن: {item.arrival}
                     </Typography>
 
-                    {idx !== 0 && (
+                    {/* {idx !== 0 && (
                       <CornerDownLeft
                         aria-label=" برنامه زمانی ایستگاه‌ها"
                         className={`${
-                          idx === nextIndex ? "text-green-500" : "text-black/40"
+                          idx === nextIndex
+                            ? "text-green-500/80"
+                            : "text-black/20"
                         } w-4 h-4`}
                       />
-                    )}
+                    )} */}
                   </li>
                 );
               })}
             </DialogContentText>
           </DialogContent>
 
-          <DialogActions sx={{ px: 3, pb: 2 }}>
+          <DialogActions sx={{ p: 2 }}>
             <Button
               onClick={handleClose}
               sx={{
                 fontWeight: 600,
                 textTransform: "none",
                 color: "text.primary",
+                fontSize: { md: "16px", xs: "14px" },
               }}
             >
               بستن

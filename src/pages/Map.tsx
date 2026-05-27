@@ -185,26 +185,26 @@ function DistanceInfo({
     <div className="flex  items-center gap-2 w-full">
       <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
         <li className="flex items-center flex-row gap-1.5">
-          <p className="font-semibold text-black">
+          <p className="font-semibold text-black md:text-base text-sm">
             {activeSchedule
               ? `${activeSchedule.departure} → ${activeSchedule.arrival}`
               : nextSchedule
-                ? `حرکت بعدی: ${nextSchedule.departure}`
+                ? nextSchedule.departure
                 : "امروز حرکت دیگری نیست"}
           </p>
-          <Clock color="black" />
+          <Clock className="max-md:size-4" color="black" />
         </li>
 
         <li className="flex items-center flex-row gap-1.5">
           <section className="flex items-center gap-1">
-            <p className="font-semibold flex flex-row-reverse text-black">
+            <p className="font-semibold flex flex-row-reverse text-black md:text-base text-sm">
               دقیقه
             </p>
-            <p className="font-semibold flex flex-row-reverse text-black">
+            <p className="font-semibold flex flex-row-reverse text-black md:text-base text-sm">
               {scheduleData.tripDuration}
             </p>
           </section>
-          <TrainFront color="black" />
+          <TrainFront className="max-md:size-4" color="black" />
         </li>
       </ul>
 
@@ -259,7 +259,7 @@ function StationPicker({
   const endStations = ApiStation.filter((_, i) => i !== startIndex);
 
   return (
-    <div className="w-full bg-white/10 backdrop-blur-xl p-3 rounded-2xl flex flex-row-reverse items-center gap-4">
+    <div className="w-full bg-white/10 backdrop-blur-xl p-1 md:p-3 rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
       <Selector.Stations
         stations={ApiStation}
         label="مبدا"
@@ -288,7 +288,7 @@ function RouteReview({ data }: { data: ScheduleResponse }) {
   return (
     <ModalTheme.ReviewPath data={data}>
       <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
-        <Navigation2 className="text-black" />
+        <Navigation2 className="text-black max-md:size-4" />
       </Tooltips.Glass>
     </ModalTheme.ReviewPath>
   );
@@ -470,7 +470,7 @@ export default function MetroMap() {
           whiteSpace: "nowrap",
           boxShadow: "none",
         }}
-        className="!rounded-xl !absolute bottom-4 left-4 !text-black !bg-white/10 !backdrop-blur-xl"
+        className="!rounded-xl !absolute bottom-4 md:!text-base sm:!text-sm !text-xs left-4 !text-black !bg-white/10 !backdrop-blur-xl"
       >
         مشاهده اطلاعات ایستگاه‌ها
       </Button>
