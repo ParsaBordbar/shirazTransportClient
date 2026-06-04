@@ -1,7 +1,7 @@
-import { useTheme } from "./themes/ThemeContext";
+import { useThemeApp } from "./themes/ThemeContext";
 
 export function ThemeToggle({ className }: { className?: string }) {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme } = useThemeApp();
   const isDark = theme === "dark";
 
   return (
