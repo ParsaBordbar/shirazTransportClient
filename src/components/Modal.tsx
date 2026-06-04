@@ -58,7 +58,7 @@ const Modal = {
         <a
           href="#currentSchedule"
           onClick={handleClickOpen}
-          className={`${className} cursor-pointer backdrop-blur-xl rounded-xl p-3`}
+          className={`${className} cursor-pointer bg-white/10 backdrop-blur-xl rounded-xl p-3`}
         >
           {children}
         </a>
@@ -87,6 +87,7 @@ const Modal = {
               justifyContent: "center",
               fontSize: { md: "20px", sm: "16px" },
             }}
+            className="dark:!text-[#9E9EA7]"
           >
             برنامه زمانی ایستگاه‌ها
           </DialogTitle>
@@ -114,10 +115,14 @@ const Modal = {
                     className="flex items-center gap-2"
                   >
                     <Typography
-                      className={`flex-1 p-2.5 text-right rounded-xl !text-sm font-semibold text-black ${
-                        idx < nextIndex ? "!bg-red-500/80" : "bg-white/20"
+                      className={`flex-1 p-2.5 text-right rounded-xl !text-sm font-semibold text-black dark:text-[#9E9EA7] ${
+                        idx < nextIndex
+                          ? "dark:!bg-red-800 !bg-red-500/80"
+                          : "bg-white/20"
                       } ${
-                        idx === nextIndex ? "!bg-green-500/80" : "bg-white/20"
+                        idx === nextIndex
+                          ? "dark:!bg-green-800 !bg-green-800/80"
+                          : "bg-white/20"
                       }`}
                     >
                       حرکت: {item.departure} — رسیدن: {item.arrival}
@@ -147,7 +152,9 @@ const Modal = {
                 textTransform: "none",
                 color: "text.primary",
                 fontSize: { md: "16px", xs: "14px" },
+                borderRadius: "8px",
               }}
+              className="dark:!text-[#9E9EA7]"
             >
               بستن
             </Button>

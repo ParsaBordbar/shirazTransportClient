@@ -50,6 +50,7 @@ const StationsPage = () => {
           objectFit: "cover",
           zIndex: -1,
         }}
+        className="dark:!brightness-30"
       />
 
       <Container

@@ -1,8 +1,19 @@
-import type { ReactElement } from "react";
+import { useState, useEffect, type ReactElement } from "react";
 import Tooltip from "@mui/material/Tooltip";
 
 const Tooltips = {
   Glass: ({ title, children }: { title: string; children: ReactElement }) => {
+    const [isDark, setIsDark] = useState(
+      window.matchMedia("(prefers-color-scheme: dark)").matches,
+    );
+
+    useEffect(() => {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const handler = (e: MediaQueryListEvent) => setIsDark(e.matches);
+      mq.addEventListener("change", handler);
+      return () => mq.removeEventListener("change", handler);
+    }, []);
+
     return (
       <Tooltip
         title={title}
@@ -19,14 +30,15 @@ const Tooltips = {
               fontSize: 13,
               px: 1.5,
               py: 0.75,
-              color: "black",
+              color: isDark ? "#ffffff" : "#9E9EA7",
             },
           },
           arrow: {
             sx: {
               backdropFilter: "blur(24px)",
-              color: "rgba(255, 255, 255, 0.2)",
-              // color: "background.paper",
+              color: isDark
+                ? "rgba(30, 30, 30, 0.75)"
+                : "rgba(255, 255, 255, 0.2)",
             },
           },
         }}

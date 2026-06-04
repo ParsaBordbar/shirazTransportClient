@@ -185,26 +185,26 @@ function DistanceInfo({
     <div className="flex  items-center gap-2 w-full">
       <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
         <li className="flex items-center flex-row gap-1.5">
-          <p className="font-semibold text-black md:text-base text-sm">
+          <p className="font-semibold text-black dark:text-[#9E9EA7] md:text-base text-sm">
             {activeSchedule
               ? `${activeSchedule.departure} → ${activeSchedule.arrival}`
               : nextSchedule
                 ? nextSchedule.departure
                 : "امروز حرکت دیگری نیست"}
           </p>
-          <Clock className="max-md:size-4" color="black" />
+          <Clock className="max-md:size-4 dark:text-[#9E9EA7] text-black" />
         </li>
 
         <li className="flex items-center flex-row gap-1.5">
           <section className="flex items-center gap-1">
-            <p className="font-semibold flex flex-row-reverse text-black md:text-base text-sm">
+            <p className="font-semibold flex flex-row-reverse dark:text-[#9E9EA7] text-black md:text-base text-sm">
               دقیقه
             </p>
-            <p className="font-semibold flex flex-row-reverse text-black md:text-base text-sm">
+            <p className="font-semibold flex flex-row-reverse dark:text-[#9E9EA7] text-black md:text-base text-sm">
               {scheduleData.tripDuration}
             </p>
           </section>
-          <TrainFront className="max-md:size-4" color="black" />
+          <TrainFront className="dark:text-[#9E9EA7] text-black max-md:size-4" />
         </li>
       </ul>
 
@@ -269,9 +269,9 @@ function StationPicker({
       <Tooltips.Glass title="تعویض مبدا و مقصد">
         <button
           onClick={handleSwap}
-          className="rounded-full cursor-pointer bg-white/40 backdrop-blur-xl p-2"
+          className="rounded-full cursor-pointer bg-white/20 backdrop-blur-xl p-2"
         >
-          <ArrowLeftRight className="size-4 !text-black" />
+          <ArrowLeftRight className="size-4 dark:!text-[#9E9EA7] !text-black" />
         </button>
       </Tooltips.Glass>
       <Selector.Stations
@@ -288,13 +288,17 @@ function RouteReview({ data }: { data: ScheduleResponse }) {
   return (
     <ModalTheme.ReviewPath data={data}>
       <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
-        <Navigation2 className="text-black max-md:size-4" />
+        <Navigation2
+          className={"dark:text-[#9E9EA7] text-black max-md:size-4"}
+        />
       </Tooltips.Glass>
     </ModalTheme.ReviewPath>
   );
 }
 
 export default function MetroMap() {
+  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+
   const shirazPos: LatLngExpression = [29.5918, 52.5837];
   const { data: stations, fetchStations, error, loading } = useGetStations();
   const {
@@ -409,9 +413,16 @@ export default function MetroMap() {
           minZoom={11}
           maxZoom={18}
         >
-          <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
+          <TileLayer
+            url={
+              isDark
+                ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+                : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+            }
+            attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>'
+          />
+          ;
           <BoundaryRestrictor />
-
           {stations.map((station, i) => (
             <Marker
               key={i}
@@ -426,7 +437,7 @@ export default function MetroMap() {
               eventHandlers={{ click: () => handleStationClick(i) }}
             >
               <Tooltip
-                className="flex items-center gap-1"
+                className="flex items-center !rounded-xl !bg-white/20 dark:!text-[#9E9EA7] !backdrop-blur-xl gap-1"
                 permanent={!isOverMd}
               >
                 <Typography className="!text-sm !font-semibold">
@@ -441,7 +452,6 @@ export default function MetroMap() {
               </Tooltip>
             </Marker>
           ))}
-
           {routes.map((coords, i) => (
             <PathLine
               key={i}
@@ -450,7 +460,6 @@ export default function MetroMap() {
               weight={i === 0 ? 4 : 6}
             />
           ))}
-
           {routes[1] &&
             routes[1].length > 1 &&
             scheduleData &&
@@ -470,7 +479,7 @@ export default function MetroMap() {
           whiteSpace: "nowrap",
           boxShadow: "none",
         }}
-        className="!rounded-xl !absolute bottom-4 md:!text-base sm:!text-sm !text-xs left-4 !text-black !bg-white/10 !backdrop-blur-xl"
+        className="!rounded-xl !absolute bottom-4 md:!text-base sm:!text-sm !text-xs dark:!text-[#9E9EA7] left-4 !text-black !bg-white/10 !backdrop-blur-xl"
       >
         مشاهده اطلاعات ایستگاه‌ها
       </Button>
