@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Black background -->
+  <rect width="512" height="512" fill="#000000"/>
+  <!-- Outer green ring -->
+  <circle cx="256" cy="256" r="230" fill="#22c55e"/>
+  <!-- Inner black circle (creates the ring) -->
+  <circle cx="256" cy="256" r="155" fill="#000000"/>
+  <!-- Green "O" letter centered -->
+  <rect x="196" y="176" width="120" height="160" rx="52" ry="52" fill="#22c55e"/>
+  <rect x="220" y="208" width="72" height="96" rx="30" ry="30" fill="#000000"/>
+</svg>
