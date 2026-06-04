@@ -87,7 +87,7 @@ const Modal = {
               justifyContent: "center",
               fontSize: { md: "20px", sm: "16px" },
             }}
-            className="dark:!text-[#9E9EA7]"
+            className="dark:!text-white"
           >
             برنامه زمانی ایستگاه‌ها
           </DialogTitle>
@@ -115,7 +115,7 @@ const Modal = {
                     className="flex items-center gap-2"
                   >
                     <Typography
-                      className={`flex-1 p-2.5 text-right rounded-xl !text-sm font-semibold text-black dark:text-[#9E9EA7] ${
+                      className={`flex-1 p-2.5 text-right rounded-xl !text-sm font-semibold text-black dark:text-white ${
                         idx < nextIndex
                           ? "dark:!bg-red-800 !bg-red-500/80"
                           : "bg-white/20"
@@ -154,7 +154,7 @@ const Modal = {
                 fontSize: { md: "16px", xs: "14px" },
                 borderRadius: "8px",
               }}
-              className="dark:!text-[#9E9EA7]"
+              className="dark:!text-white"
             >
               بستن
             </Button>

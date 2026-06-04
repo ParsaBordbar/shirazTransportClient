@@ -16,7 +16,7 @@ import { TrainFront, Clock, Navigation2, ArrowLeftRight } from "lucide-react";
 import ModalTheme from "../components/Modal";
 import type { ScheduleResponse } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
-import { Button, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Typography, useMediaQuery, useTheme } from "@mui/material";
 import Tooltips from "../components/Tooltips";
 import {
   getActiveSchedule,
@@ -24,6 +24,7 @@ import {
   getScheduleProgress,
 } from "../utils/schedule";
 import { getPointAtProgress } from "../utils/geometry";
+import { useThemeApp } from "../components/themes/ThemeContext";
 
 const createIcon = (
   url: string,
@@ -185,26 +186,26 @@ function DistanceInfo({
     <div className="flex  items-center gap-2 w-full">
       <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
         <li className="flex items-center flex-row gap-1.5">
-          <p className="font-semibold text-black dark:text-[#9E9EA7] md:text-base text-sm">
+          <p className="font-semibold text-black dark:text-white md:text-base text-sm">
             {activeSchedule
               ? `${activeSchedule.departure} → ${activeSchedule.arrival}`
               : nextSchedule
                 ? nextSchedule.departure
                 : "امروز حرکت دیگری نیست"}
           </p>
-          <Clock className="max-md:size-4 dark:text-[#9E9EA7] text-black" />
+          <Clock className="max-md:size-4 dark:text-white text-black" />
         </li>
 
         <li className="flex items-center flex-row gap-1.5">
           <section className="flex items-center gap-1">
-            <p className="font-semibold flex flex-row-reverse dark:text-[#9E9EA7] text-black md:text-base text-sm">
+            <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-base text-sm">
               دقیقه
             </p>
-            <p className="font-semibold flex flex-row-reverse dark:text-[#9E9EA7] text-black md:text-base text-sm">
+            <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-base text-sm">
               {scheduleData.tripDuration}
             </p>
           </section>
-          <TrainFront className="dark:text-[#9E9EA7] text-black max-md:size-4" />
+          <TrainFront className="dark:text-white text-black max-md:size-4" />
         </li>
       </ul>
 
@@ -271,7 +272,7 @@ function StationPicker({
           onClick={handleSwap}
           className="rounded-full cursor-pointer bg-white/20 backdrop-blur-xl p-2"
         >
-          <ArrowLeftRight className="size-4 dark:!text-[#9E9EA7] !text-black" />
+          <ArrowLeftRight className="size-4 dark:!text-white !text-black" />
         </button>
       </Tooltips.Glass>
       <Selector.Stations
@@ -288,16 +289,15 @@ function RouteReview({ data }: { data: ScheduleResponse }) {
   return (
     <ModalTheme.ReviewPath data={data}>
       <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
-        <Navigation2
-          className={"dark:text-[#9E9EA7] text-black max-md:size-4"}
-        />
+        <Navigation2 className={"dark:text-white text-black max-md:size-4"} />
       </Tooltips.Glass>
     </ModalTheme.ReviewPath>
   );
 }
 
 export default function MetroMap() {
-  const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const { theme: themeApp } = useThemeApp();
+  const isDark = themeApp === "dark";
 
   const shirazPos: LatLngExpression = [29.5918, 52.5837];
   const { data: stations, fetchStations, error, loading } = useGetStations();
@@ -417,7 +417,7 @@ export default function MetroMap() {
             url={
               isDark
                 ? "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
-                : "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+                : "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             }
             attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>'
           />
@@ -437,7 +437,7 @@ export default function MetroMap() {
               eventHandlers={{ click: () => handleStationClick(i) }}
             >
               <Tooltip
-                className="flex items-center !rounded-xl !bg-white/20 dark:!text-[#9E9EA7] !backdrop-blur-xl gap-1"
+                className="flex items-center !rounded-xl !bg-white/20 dark:!text-white !backdrop-blur-xl gap-1"
                 permanent={!isOverMd}
               >
                 <Typography className="!text-sm !font-semibold">
@@ -472,17 +472,6 @@ export default function MetroMap() {
             )}
         </MapContainer>
       </div>
-      <Button
-        variant="contained"
-        onClick={() => (window.location.href = "/stations")}
-        sx={{
-          whiteSpace: "nowrap",
-          boxShadow: "none",
-        }}
-        className="!rounded-xl !absolute bottom-4 md:!text-base sm:!text-sm !text-xs dark:!text-[#9E9EA7] left-4 !text-black !bg-white/10 !backdrop-blur-xl"
-      >
-        مشاهده اطلاعات ایستگاه‌ها
-      </Button>
     </>
   );
 }

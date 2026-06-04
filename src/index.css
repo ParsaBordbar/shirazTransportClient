@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @font-face {
   font-family: "Estedad";
   src: url("../public/fonts/estedad/Estedad-Regular.woff2") format("woff2");
@@ -22,6 +24,10 @@ body {
   font-family: "Estedad", Arial, sans-serif;
   box-sizing: border-box;
   /* overflow: hidden; */
+}
+
+.dark body {
+  background-color: #1a1a1a;
 }
 
 .wrapper {
@@ -231,5 +237,10 @@ body {
 }
 
 .hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide leaflet-control */
+.leaflet-control-attribution {
   display: none;
 }

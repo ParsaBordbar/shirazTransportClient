@@ -31,7 +31,7 @@ const Selector = {
     return (
       <div ref={containerRef} className="w-full relative">
         {label && (
-          <p className="hidden md:inline-block capitalize font-semibold text-black dark:text-[#9E9EA7] w-full !text-right">
+          <p className="hidden md:inline-block capitalize font-semibold text-black dark:text-white w-full !text-right">
             {label}
           </p>
         )}
@@ -42,12 +42,12 @@ const Selector = {
           "
           onClick={() => setOpen((p) => !p)}
         >
-          <span className="font-semibold text-xs sm:text-sm text-black/40 dark:text-[#9E9EA7]">
+          <span className="font-semibold text-xs sm:text-sm text-black/40 dark:text-white">
             {value || `ایستگاه ${label}`}
           </span>
 
           <ChevronDown
-            className={`size-4 md:size-5 transition-all dark:text-[#9E9EA7] text-black/40 ${
+            className={`size-4 md:size-5 transition-all dark:text-white text-black/40 ${
               open ? "rotate-180" : "rotate-0"
             }`}
           />
@@ -66,7 +66,7 @@ const Selector = {
                 onClick={() => handleSelect(option.title)}
                 className="
                   px-3 py-2 cursor-pointer md:text-base sm:text-sm text-xs text-right font-semibold
-                  text-black dark:text-[#9E9EA7]
+                  text-black dark:text-white
                   hover:bg-white/50 dark:hover:bg-white/10
                   transition-colors
                 "

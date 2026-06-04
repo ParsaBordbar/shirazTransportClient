@@ -5,11 +5,16 @@ import { BrowserRouter } from "react-router-dom";
 import "./fix-leaflet-icon";
 import { ThemeProvider } from "@mui/material/styles";
 import theme from "./theme.ts";
+import { ThemeProviderMode } from "./components/themes/ThemeContext.tsx";
+import SidePanel from "./components/SidePanel.tsx";
 
 createRoot(document.getElementById("root")!).render(
-  <BrowserRouter>
-    <ThemeProvider theme={theme}>
-      <App />
-    </ThemeProvider>
-  </BrowserRouter>,
+  <ThemeProvider theme={theme}>
+    <ThemeProviderMode>
+      <BrowserRouter>
+        <App />
+        <SidePanel />
+      </BrowserRouter>
+    </ThemeProviderMode>
+  </ThemeProvider>,
 );
