@@ -11,13 +11,13 @@ import {
   TextField,
   InputAdornment,
 } from "@mui/material";
-import DirectionsRailwayIcon from "@mui/icons-material/DirectionsRailway";
-import PlaceIcon from "@mui/icons-material/Place";
 import RouteIcon from "@mui/icons-material/AltRoute";
 import SearchIcon from "@mui/icons-material/Search";
 import Masonry from "@mui/lab/Masonry";
 import { stations } from "../data/stations";
 import type { StationPropsT } from "../types/type";
+import { MapPin, SquareM } from "lucide-react";
+import ShirazBackground from "../components/ShirazBackground";
 
 const StationsPage = () => {
   const [search, setSearch] = useState("");
@@ -27,7 +27,6 @@ const StationsPage = () => {
     );
   }, [search]);
 
-  console.log(filteredStations);
   return (
     <Box
       dir="rtl"
@@ -38,19 +37,7 @@ const StationsPage = () => {
         color: "#fff",
       }}
     >
-      <Box
-        component="img"
-        src="/images/shiraz.jpg"
-        alt=""
-        sx={{
-          position: "fixed",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          zIndex: -1,
-        }}
-      />
+      <ShirazBackground />
 
       <Container
         maxWidth="lg"
@@ -61,6 +48,8 @@ const StationsPage = () => {
         }}
       >
         <Box
+          component={"div"}
+          className="text-black dark:text-white"
           mb={5}
           textAlign="center"
           // sx={{ textShadow: "0 0 8px rgba(0,0,0,0.7)" }}
@@ -81,7 +70,7 @@ const StationsPage = () => {
           InputProps={{
             startAdornment: (
               <InputAdornment position="start">
-                <SearchIcon sx={{ color: "#fff" }} />
+                <SearchIcon className="text-black dark:text-white" />
               </InputAdornment>
             ),
           }}
@@ -93,14 +82,19 @@ const StationsPage = () => {
               borderRadius: 3,
               backgroundColor: "rgba(255,255,255,0.1)",
               backdropFilter: "blur(24px)",
-              color: "#fff",
+              color: (theme) =>
+                theme.palette.mode === "dark" ? "#fff" : "#000",
+
               "& fieldset": { border: "none" },
               "&:hover fieldset": { border: "none" },
               "&.Mui-focused fieldset": { border: "none" },
               p: 0,
             },
             "& input::placeholder": {
-              color: "rgba(255,255,255,0.6)",
+              color: (theme) =>
+                theme.palette.mode === "dark"
+                  ? "rgba(255,255,255,0.6)"
+                  : "rgba(255,255,255,0.2)",
               opacity: 1,
             },
           }}
@@ -123,18 +117,22 @@ const StationsPage = () => {
                   backdropFilter: "blur(24px)",
                   boxShadow: "0 4px 8px rgba(0,0,0,0.25)",
                   transition: "0.3s",
-                  color: "#fff",
+
                   "&:hover": {
                     transform: "translateY(-6px)",
                     // boxShadow: "0 20px 40px rgba(0,0,0,0.35)",
                   },
                   userSelect: "none",
                 }}
+                className="!text-black dark:!text-white"
               >
                 <CardContent>
                   {/* Title */}
-                  <Stack direction="row" spacing={1} alignItems="center">
-                    <DirectionsRailwayIcon sx={{ color: "#fff" }} />
+                  <Stack direction="row" gap={1} alignItems="center">
+                    <SquareM
+                      className="text-black dark:text-white"
+                      strokeWidth={2.5}
+                    />
                     <Typography
                       variant="h6"
                       fontWeight={700}
@@ -151,9 +149,12 @@ const StationsPage = () => {
                   />
 
                   {/* Paths */}
-                  <Stack spacing={1}>
-                    <Stack direction="row" spacing={1} alignItems="center">
-                      <RouteIcon sx={{ color: "#fff" }} fontSize="small" />
+                  <Stack gap={1}>
+                    <Stack direction="row" gap={1} alignItems="center">
+                      <RouteIcon
+                        className="text-black dark:text-white"
+                        fontSize="small"
+                      />
                       <Typography
                         fontWeight={600}
                         sx={{
@@ -184,9 +185,9 @@ const StationsPage = () => {
                         sx={{ my: 2, borderColor: "rgba(255,255,255,0.3)" }}
                       />
 
-                      <Stack spacing={1}>
-                        <Stack direction="row" spacing={1} alignItems="center">
-                          <PlaceIcon sx={{ color: "#fff" }} fontSize="small" />
+                      <Stack gap={1}>
+                        <Stack direction="row" gap={1} alignItems="center">
+                          <MapPin className="text-black dark:text-white" />
                           <Typography
                             fontWeight={600}
                             sx={{
@@ -204,9 +205,9 @@ const StationsPage = () => {
                               label={n}
                               size="small"
                               sx={{
-                                color: "#fff",
                                 bgcolor: "rgba(255,255,255,0.2)",
                               }}
+                              className="!text-black dark:!text-white"
                             />
                           ))}
                         </Stack>
@@ -223,6 +224,12 @@ const StationsPage = () => {
             mt={6}
             sx={{
               userSelect: "none",
+              color: (theme) =>
+                theme.palette.mode === "dark" ? "#fff" : "#000",
+              borderRadius: 3,
+              backgroundColor: "rgba(255,255,255,0.1)",
+              backdropFilter: "blur(24px)",
+              p: 1,
             }}
           >
             ایستگاهی پیدا نشد 😕
