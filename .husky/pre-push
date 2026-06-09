@@ -1,5 +1,5 @@
 echo "\n┌── ⚜️  Building the app ... "
-bun run build
+/opt/homebrew/bin/bun run build
 if [ $? -ne 0 ]; then
     echo "├── Build Failed fix the errors first."
     exit 1
