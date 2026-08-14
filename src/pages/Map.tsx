@@ -11,10 +11,9 @@ import "leaflet/dist/leaflet.css";
 import useGetStations from "../hooks/useGetStations";
 import Loading from "../components/Loading";
 import Selector from "../components/Selector";
-import { ApiStation } from "../data/apiStations";
 import { TrainFront, Clock, Navigation2, ArrowLeftRight } from "lucide-react";
 import ModalTheme from "../components/Modal";
-import type { ScheduleResponse } from "../types/type";
+import type { ScheduleResponse, Station } from "../types/type";
 import useGetSchedule from "../hooks/useGetSchedule";
 import { Typography, useMediaQuery, useTheme } from "@mui/material";
 import Tooltips from "../components/Tooltips";
@@ -219,6 +218,7 @@ interface StationPickerProps {
   endIndex: number | null;
   onStartChange: (index: number | null) => void;
   onEndChange: (index: number | null) => void;
+  stations: any
 }
 
 function StationPicker({
@@ -226,43 +226,47 @@ function StationPicker({
   endIndex,
   onStartChange,
   onEndChange,
+  stations
 }: StationPickerProps) {
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
 
   useEffect(() => {
-    setStart(startIndex !== null ? ApiStation[startIndex].title : "");
+    console.log(startIndex !== null && startIndex)
+    setStart(startIndex !== null ? stations[startIndex].name : "");
   }, [startIndex]);
 
   useEffect(() => {
-    setEnd(endIndex !== null ? ApiStation[endIndex].title : "");
+    setEnd(endIndex !== null ? stations[endIndex].name : "");
   }, [endIndex]);
 
-  const handleStartSelect = (title: string) => {
-    const index = ApiStation.findIndex((s) => s.title === title);
-    onStartChange(index);
+  const handleStartSelect = (name: string) => {
+    const station = stations.find((s: Station) => s.name === name);
+    console.log(station)
+    onStartChange(station.order - 1);
   };
 
-  const handleEndSelect = (title: string) => {
-    const index = ApiStation.findIndex((s) => s.title === title);
-    if (index !== startIndex) {
-      onEndChange(index);
+  const handleEndSelect = (name: string) => {
+    const station = stations.find((s: Station) => s.name === name);
+    if (station.order !== startIndex) {
+      onEndChange(station.order - 1);
     }
   };
 
   const handleSwap = () => {
     if (startIndex !== null && endIndex !== null) {
-      onStartChange(endIndex);
       onEndChange(startIndex);
+      onStartChange(endIndex);
     }
   };
 
-  const endStations = ApiStation.filter((_, i) => i !== startIndex);
+  const startStations = stations.filter((s: Station) => s.order !== endIndex || 1 - 1);
+  const endStations = stations.filter((s: Station) => s.order !== startIndex || 1 - 1);
 
   return (
     <div className="w-full bg-white/10 backdrop-blur-xl p-1 md:p-3 rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
       <Selector.Stations
-        stations={ApiStation}
+        stations={startStations}
         label="مبدا"
         selected={start}
         onChange={handleStartSelect}
@@ -320,9 +324,10 @@ export default function MetroMap() {
 
   useEffect(() => {
     if (startIndex != null && endIndex != null) {
+      console.log(startIndex, endIndex)
       fetchSchedule(
-        ApiStation[startIndex].title,
-        ApiStation[endIndex].title,
+        stations[startIndex].id,
+        stations[endIndex].id,
         false,
       );
     }
@@ -331,7 +336,7 @@ export default function MetroMap() {
   useEffect(() => {
     if (stations.length > 0) {
       const fullRoute = stations.map(
-        (s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression,
+        (s) => [parseFloat(String(s.lat)), parseFloat(String(s.lon))] as LatLngExpression,
       );
       setRoutes([fullRoute]);
     }
@@ -349,7 +354,7 @@ export default function MetroMap() {
 
       const segment = stations
         .slice(from, to + 1)
-        .map((s) => [parseFloat(s.lat), parseFloat(s.lon)] as LatLngExpression);
+        .map((s) => [parseFloat(String(s.lat)), parseFloat(String(s.lon))] as LatLngExpression);
 
       setRoutes((prev) => [prev[0], segment]);
     }
@@ -390,9 +395,10 @@ export default function MetroMap() {
         endIndex={endIndex}
         onStartChange={setStartIndex}
         onEndChange={setEndIndex}
+        stations={stations}
       />
     ),
-    [startIndex, endIndex],
+    [startIndex, endIndex, stations],
   );
 
   if (loading) return <Loading.Spinner />;
@@ -426,7 +432,7 @@ export default function MetroMap() {
           {stations.map((station, i) => (
             <Marker
               key={i}
-              position={[parseFloat(station.lat), parseFloat(station.lon)]}
+              position={[parseFloat(String(station.lat)), parseFloat(String(station.lon))]}
               icon={
                 i === startIndex
                   ? icons.start
@@ -441,7 +447,36 @@ export default function MetroMap() {
                 permanent={!isOverMd}
               >
                 <Typography className="!text-sm !font-semibold">
-                  {ApiStation[i].title}
+                  {stations[i].name}
+                </Typography>
+                {i === startIndex && (
+                  <Typography className="!text-sm">مبدا</Typography>
+                )}
+                {i === endIndex && (
+                  <Typography className="!text-sm">مقصد</Typography>
+                )}
+              </Tooltip>
+            </Marker>
+          ))}
+          {stations.map((station, i) => (
+            <Marker
+              key={i}
+              position={[parseFloat(String(station.lat)), parseFloat(String(station.lon))]}
+              icon={
+                i === startIndex
+                  ? icons.start
+                  : i === endIndex
+                    ? icons.end
+                    : icons.default
+              }
+              eventHandlers={{ click: () => handleStationClick(i) }}
+            >
+              <Tooltip
+                className="flex items-center !rounded-xl !bg-white/20 dark:!text-white !backdrop-blur-xl gap-1"
+                permanent={!isOverMd}
+              >
+                <Typography className="!text-sm !font-semibold">
+                  {stations[i].name}
                 </Typography>
                 {i === startIndex && (
                   <Typography className="!text-sm">مبدا</Typography>

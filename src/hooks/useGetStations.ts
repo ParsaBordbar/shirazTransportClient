@@ -1,9 +1,9 @@
 import { useState } from "react";
-import type { NominatimSubwayEntrance } from "../types/type";
-import { ApiStation } from "../data/apiStations";
+import apiClient from "../lib/apiClient";
+import type { Station } from "../types/type";
 
 const useGetStations = () => {
-  const [data, setData] = useState<NominatimSubwayEntrance[]>([]);
+  const [data, setData] = useState<Station[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -12,45 +12,16 @@ const useGetStations = () => {
     setError(null);
 
     try {
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=200&bounded=1&viewbox=52.30,29.85,52.70,29.45&amenity=station`,
-        {
-          headers: { "Accept-Language": "en" },
-        },
-      );
+      const res = await apiClient.get("/stations/all?line=line1");
 
-      if (!res.ok) {
+      console.log(res);
+      if (!res.status) {
         throw new Error(`Request failed: ${res.status}`);
       }
 
-      const results: NominatimSubwayEntrance[] = await res.json();
-      const subwayStations = results.filter(
-        (s) =>
-          s.extratags &&
-          ((s.extratags.subway === "yes" &&
-            s.extratags.station?.toLowerCase().includes("subway")) ||
-            s.extratags.light_rail === "yes"),
-      );
-      const matchedStations = subwayStations.filter((station) =>
-        ApiStation.some(
-          (apiStation) =>
-            station.name.toLowerCase() === apiStation.name.toLowerCase(),
-        ),
-      );
+      const results = await res.data;
 
-      matchedStations.sort((a, b) => {
-        const indexA = ApiStation.findIndex(
-          (apiStation) =>
-            apiStation.name.toLowerCase() === a.name.toLowerCase(),
-        );
-        const indexB = ApiStation.findIndex(
-          (apiStation) =>
-            apiStation.name.toLowerCase() === b.name.toLowerCase(),
-        );
-        return indexA - indexB;
-      });
-
-      setData(matchedStations);
+      setData(results);
     } catch (err: any) {
       setError(err.message || "Something went wrong.");
     } finally {

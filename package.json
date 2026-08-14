@@ -20,6 +20,7 @@
     "@mui/styled-engine-sc": "^7.3.6",
     "@tailwindcss/vite": "^4.1.11",
     "@types/leaflet-routing-machine": "^3.2.9",
+    "axios": "^1.19.0",
     "dijkstrajs": "^1.0.3",
     "framer-motion": "^12.23.25",
     "husky": "^9.1.7",

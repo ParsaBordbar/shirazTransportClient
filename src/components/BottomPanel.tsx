@@ -22,7 +22,7 @@ const items = [
   },
 ];
 
-const SidePanel = () => {
+const BottomPanel = () => {
   return (
     <div className="fixed z-10 bottom-4 left-1/2 -translate-x-1/2 flex justify-center items-center gap-2">
       {" "}
@@ -36,4 +36,4 @@ const SidePanel = () => {
   );
 };
 
-export default SidePanel;
+export default BottomPanel;

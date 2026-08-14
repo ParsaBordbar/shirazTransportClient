@@ -1,18 +1,11 @@
-import { useState, useEffect, type ReactElement } from "react";
+import { type ReactElement } from "react";
 import Tooltip from "@mui/material/Tooltip";
+import { useThemeApp } from "./themes/ThemeContext";
 
 const Tooltips = {
   Glass: ({ title, children }: { title: string; children: ReactElement }) => {
-    const [isDark, setIsDark] = useState(
-      window.matchMedia("(prefers-color-scheme: dark)").matches,
-    );
-
-    useEffect(() => {
-      const mq = window.matchMedia("(prefers-color-scheme: dark)");
-      const handler = (e: MediaQueryListEvent) => setIsDark(e.matches);
-      mq.addEventListener("change", handler);
-      return () => mq.removeEventListener("change", handler);
-    }, []);
+    const { theme: themeApp } = useThemeApp();
+    const isDark = themeApp === "dark";
 
     return (
       <Tooltip
@@ -30,14 +23,14 @@ const Tooltips = {
               fontSize: 13,
               px: 1.5,
               py: 0.75,
-              color: isDark ? "#ffffff" : "#9E9EA7",
+              color: isDark ? "#ffffff" : "black",
             },
           },
           arrow: {
             sx: {
               backdropFilter: "blur(24px)",
               color: isDark
-                ? "rgba(30, 30, 30, 0.75)"
+                ? "black"
                 : "rgba(255, 255, 255, 0.2)",
             },
           },

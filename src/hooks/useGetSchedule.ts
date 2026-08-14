@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { ScheduleResponse } from "../types/type";
+import apiClient from "../lib/apiClient";
 
 const useGetSchedule = () => {
   const [data, setData] = useState<ScheduleResponse | null>(null);
@@ -13,10 +14,10 @@ const useGetSchedule = () => {
   ) => {
     setLoading(true);
     try {
-      const res = await fetch(
-        `https://api.shiraz-metro.workers.dev/api/v1/schedules/calculate?startStation=${startStation}&destinationStation=${destinationStation}&holiday=${holiday ? "yes" : "no"}&line=line1`,
+      const res = await apiClient.get(
+        `/schedules/calculate?origin=${startStation}&dest=${destinationStation}&holiday=${holiday}`,
       );
-      const result = await res.json();
+      const result = await res.data;
       console.log(result);
       setData(result);
     } catch (err: any) {

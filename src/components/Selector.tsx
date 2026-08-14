@@ -5,7 +5,7 @@ import { ChevronDown } from "lucide-react";
 const Selector = {
   Stations: ({ label, onChange, selected, stations }: SelectorProps) => {
     const [open, setOpen] = useState(false);
-    const value = selected !== undefined ? selected : "";
+    const value = selected ? selected : `ایستگاه ${label}`;
     const containerRef = useRef<HTMLDivElement>(null);
 
     const handleSelect = (value: string) => {
@@ -43,7 +43,7 @@ const Selector = {
           onClick={() => setOpen((p) => !p)}
         >
           <span className="font-semibold text-xs sm:text-sm text-black/40 dark:text-white">
-            {value || `ایستگاه ${label}`}
+            {value}
           </span>
 
           <ChevronDown
@@ -55,15 +55,14 @@ const Selector = {
 
         {open && (
           <div
-            className="absolute hide-scrollbar left-0 mt-2 w-full z-50 backdrop-blur-xl 
+            className="absolute hide-scrollbar left-0 mt-4 w-full z-50 backdrop-blur-xl 
                        rounded-xl shadow-xl max-h-60 overflow-y-auto animate-fadeIn
-                       bg-white/80 dark:bg-neutral-900/90
-                       border border-white/40 dark:border-white/10"
+                       bg-white/10"
           >
             {stations.map((option: Station, idx: number) => (
               <div
                 key={idx}
-                onClick={() => handleSelect(option.title)}
+                onClick={() => handleSelect(option.name)}
                 className="
                   px-3 py-2 cursor-pointer md:text-base sm:text-sm text-xs text-right font-semibold
                   text-black dark:text-white
@@ -71,7 +70,7 @@ const Selector = {
                   transition-colors
                 "
               >
-                {option.title}
+                {option.name}
               </div>
             ))}
           </div>
