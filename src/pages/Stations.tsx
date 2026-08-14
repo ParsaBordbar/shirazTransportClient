@@ -63,13 +63,9 @@ export default function StationsPage() {
 
   const isSearching = Boolean(query.trim());
 
-  const displayedStations = isSearching
-    ? searchResults
-    : stations;
+  const displayedStations = isSearching ? searchResults : stations;
 
-  const loading = isSearching
-    ? searchLoading
-    : stationsLoading;
+  const loading = isSearching ? searchLoading : stationsLoading;
 
   return (
     <Box

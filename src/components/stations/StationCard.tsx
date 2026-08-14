@@ -5,7 +5,6 @@ import StationNeighborhoodsSection from "./StationNeighborhoodsSection";
 import type { Station } from "../../types/type";
 
 export default function StationCard({ station }: { station: Station }) {
-
   return (
     <Card
       sx={{
@@ -18,8 +17,7 @@ export default function StationCard({ station }: { station: Station }) {
           transform: "translateY(-6px)",
         },
         userSelect: "none",
-      }
-      }
+      }}
       className="!text-black dark:!text-white"
     >
       <CardContent>

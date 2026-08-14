@@ -1,31 +1,58 @@
-import type { ScheduleItem } from "../types/type";
+import type { ScheduleResponse } from "../types/type";
 import { toMinutes } from "./time";
 
+type ScheduleItem = ScheduleResponse["schedule"][number];
+
+const getNowMinutes = (now: Date): number => {
+  return now.getHours() * 60 + now.getMinutes();
+};
+
 export const getActiveSchedule = (
-  schedules: ScheduleItem[],
+  schedules: ScheduleResponse[],
   now: Date = new Date(),
-): ScheduleItem | null => {
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  console.log(now, nowMinutes);
+): ScheduleResponse | null => {
+  const nowMinutes = getNowMinutes(now);
+
   return (
-    schedules.find(({ departure, arrival }) => {
-      const start = toMinutes(departure);
-      const end = toMinutes(arrival);
-      return nowMinutes >= start && nowMinutes < end;
-    }) || null
+    schedules.find(({ schedule }) =>
+      schedule.some(({ departure, arrival }) => {
+        const start = toMinutes(departure);
+        const end = toMinutes(arrival);
+
+        return nowMinutes >= start && nowMinutes < end;
+      }),
+    ) ?? null
   );
 };
 
 export const getScheduleProgress = (
-  schedule: ScheduleItem,
+  schedule: ScheduleResponse,
   now: Date = new Date(),
 ): number => {
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
-  const start = toMinutes(schedule.departure);
-  const end = toMinutes(schedule.arrival);
+  const nowMinutes = getNowMinutes(now);
 
-  if (nowMinutes <= start) return 0;
-  if (nowMinutes >= end) return 100;
+  // Find the currently active journey
+  const current = schedule.schedule.find(({ departure, arrival }) => {
+    const start = toMinutes(departure);
+    const end = toMinutes(arrival);
+
+    return nowMinutes >= start && nowMinutes < end;
+  });
+
+  if (!current) {
+    // Before first departure
+    const first = schedule.schedule[0];
+
+    if (first && nowMinutes < toMinutes(first.departure)) {
+      return 0;
+    }
+
+    // After the last arrival
+    return 100;
+  }
+
+  const start = toMinutes(current.departure);
+  const end = toMinutes(current.arrival);
 
   return ((nowMinutes - start) / (end - start)) * 100;
 };
@@ -34,9 +61,11 @@ export const getNextSchedule = (
   schedules: ScheduleItem[],
   now: Date = new Date(),
 ): ScheduleItem | null => {
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const nowMinutes = getNowMinutes(now);
 
   return (
-    schedules.find(({ departure }) => toMinutes(departure) > nowMinutes) || null
+    schedules.find(
+      ({ departure }) => toMinutes(departure) > nowMinutes,
+    ) ?? null
   );
 };

@@ -29,9 +29,7 @@ const Tooltips = {
           arrow: {
             sx: {
               backdropFilter: "blur(24px)",
-              color: isDark
-                ? "black"
-                : "rgba(255, 255, 255, 0.2)",
+              color: isDark ? "black" : "rgba(255, 255, 255, 0.2)",
             },
           },
         }}

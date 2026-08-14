@@ -218,7 +218,7 @@ interface StationPickerProps {
   endIndex: number | null;
   onStartChange: (index: number | null) => void;
   onEndChange: (index: number | null) => void;
-  stations: any
+  stations: any;
 }
 
 function StationPicker({
@@ -226,13 +226,13 @@ function StationPicker({
   endIndex,
   onStartChange,
   onEndChange,
-  stations
+  stations,
 }: StationPickerProps) {
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
 
   useEffect(() => {
-    console.log(startIndex !== null && startIndex)
+    console.log(startIndex !== null && startIndex);
     setStart(startIndex !== null ? stations[startIndex].name : "");
   }, [startIndex]);
 
@@ -242,7 +242,7 @@ function StationPicker({
 
   const handleStartSelect = (name: string) => {
     const station = stations.find((s: Station) => s.name === name);
-    console.log(station)
+    console.log(station);
     onStartChange(station.order - 1);
   };
 
@@ -260,8 +260,12 @@ function StationPicker({
     }
   };
 
-  const startStations = stations.filter((s: Station) => s.order !== endIndex || 1 - 1);
-  const endStations = stations.filter((s: Station) => s.order !== startIndex || 1 - 1);
+  const startStations = stations.filter(
+    (s: Station) => s.order !== endIndex || 1 - 1,
+  );
+  const endStations = stations.filter(
+    (s: Station) => s.order !== startIndex || 1 - 1,
+  );
 
   return (
     <div className="w-full bg-white/10 backdrop-blur-xl p-1 md:p-3 rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
@@ -324,19 +328,19 @@ export default function MetroMap() {
 
   useEffect(() => {
     if (startIndex != null && endIndex != null) {
-      console.log(startIndex, endIndex)
-      fetchSchedule(
-        stations[startIndex].id,
-        stations[endIndex].id,
-        false,
-      );
+      console.log(startIndex, endIndex);
+      fetchSchedule(stations[startIndex].id, stations[endIndex].id, false);
     }
   }, [startIndex, endIndex]);
 
   useEffect(() => {
     if (stations.length > 0) {
       const fullRoute = stations.map(
-        (s) => [parseFloat(String(s.lat)), parseFloat(String(s.lon))] as LatLngExpression,
+        (s) =>
+          [
+            parseFloat(String(s.lat)),
+            parseFloat(String(s.lon)),
+          ] as LatLngExpression,
       );
       setRoutes([fullRoute]);
     }
@@ -354,7 +358,13 @@ export default function MetroMap() {
 
       const segment = stations
         .slice(from, to + 1)
-        .map((s) => [parseFloat(String(s.lat)), parseFloat(String(s.lon))] as LatLngExpression);
+        .map(
+          (s) =>
+            [
+              parseFloat(String(s.lat)),
+              parseFloat(String(s.lon)),
+            ] as LatLngExpression,
+        );
 
       setRoutes((prev) => [prev[0], segment]);
     }
@@ -432,7 +442,10 @@ export default function MetroMap() {
           {stations.map((station, i) => (
             <Marker
               key={i}
-              position={[parseFloat(String(station.lat)), parseFloat(String(station.lon))]}
+              position={[
+                parseFloat(String(station.lat)),
+                parseFloat(String(station.lon)),
+              ]}
               icon={
                 i === startIndex
                   ? icons.start
@@ -461,7 +474,10 @@ export default function MetroMap() {
           {stations.map((station, i) => (
             <Marker
               key={i}
-              position={[parseFloat(String(station.lat)), parseFloat(String(station.lon))]}
+              position={[
+                parseFloat(String(station.lat)),
+                parseFloat(String(station.lon)),
+              ]}
               icon={
                 i === startIndex
                   ? icons.start

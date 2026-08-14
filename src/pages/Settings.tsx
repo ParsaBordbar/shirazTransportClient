@@ -47,9 +47,7 @@ export default function SettingsPage() {
                 </p>
 
                 <p className="mt-0.5 text-right text-xs text-black/60 dark:text-gray-300">
-                  {isDark
-                    ? "پس‌زمینه تیره فعال است"
-                    : "پس‌زمینه روشن فعال است"}
+                  {isDark ? "پس‌زمینه تیره فعال است" : "پس‌زمینه روشن فعال است"}
                 </p>
               </div>
             </div>
@@ -60,17 +58,11 @@ export default function SettingsPage() {
               role="switch"
               aria-checked={isDark}
               aria-label={
-                isDark
-                  ? "فعال کردن حالت روشن"
-                  : "فعال کردن حالت تاریک"
+                isDark ? "فعال کردن حالت روشن" : "فعال کردن حالت تاریک"
               }
               className={`relative h-6 w-12 rounded-full transition-colors duration-300
                 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
-                ${
-                  isDark
-                    ? "bg-indigo-600"
-                    : "bg-black/20 dark:bg-white/20"
-                }`}
+                ${isDark ? "bg-indigo-600" : "bg-black/20 dark:bg-white/20"}`}
             >
               <span
                 className={`absolute left-0.5 top-0.5 h-5 w-5 rounded-full

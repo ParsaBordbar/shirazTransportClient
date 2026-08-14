@@ -1,5 +1,3 @@
-// ─── Schedule ────────────────────────────────────────────
-
 export interface ScheduleEntry {
   departure: string;
   arrival: string;
@@ -12,8 +10,6 @@ export interface ScheduleResponse {
   tripDuration: number;
 }
 
-// ─── Lines ───────────────────────────────────────────────
-
 export type LineId = "line1" | "line2" | "line3" | string;
 
 export interface Line {
@@ -23,8 +19,6 @@ export interface Line {
   color: string;
   stations: Station[];
 }
-
-// ─── Stations ────────────────────────────────────────────
 
 export type WheelchairAccess = "yes" | "no" | "limited";
 
@@ -44,14 +38,10 @@ export interface Station {
   neighborhoods: string[];
 }
 
-// ─── Shared API shapes ──────────────────────────────────
-
 export interface ApiError {
   message: string;
   statusCode?: number;
 }
-
-// ─── Station Search ──────────────────────────────────────
 
 export type MatchedField =
   | "name"
@@ -72,4 +62,15 @@ export interface StationSearchResponse {
   query: string;
   count: number;
   results: StationSearchResult[];
+}
+
+export type Point = [number, number];
+export interface SelectorProps {
+  label?: string;
+  onChange: (value: string) => void;
+  from?: boolean;
+  to?: boolean;
+  initialSelect?: string;
+  selected?: string;
+  stations: Station[];
 }

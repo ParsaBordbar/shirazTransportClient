@@ -1,9 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import {
   Box,
@@ -89,8 +84,7 @@ export default function ReviewPath({
       const itemTop = currentItem.offsetTop;
       const itemHeight = currentItem.offsetHeight;
 
-      const scrollTop =
-        itemTop - containerHeight / 2 + itemHeight / 2;
+      const scrollTop = itemTop - containerHeight / 2 + itemHeight / 2;
 
       container.scrollTo({
         top: Math.max(0, scrollTop),
@@ -165,12 +159,9 @@ export default function ReviewPath({
               overflow: "hidden",
               background:
                 "linear-gradient(135deg, rgba(255,255,255,0.20), rgba(255,255,255,0.07))",
-              backdropFilter:
-                "blur(30px) saturate(160%)",
-              WebkitBackdropFilter:
-                "blur(30px) saturate(160%)",
-              boxShadow:
-                "0 24px 80px rgba(0,0,0,0.28)",
+              backdropFilter: "blur(30px) saturate(160%)",
+              WebkitBackdropFilter: "blur(30px) saturate(160%)",
+              boxShadow: "0 24px 80px rgba(0,0,0,0.28)",
               "&::before": {
                 content: '""',
                 position: "absolute",
@@ -212,10 +203,7 @@ export default function ReviewPath({
             },
           }}
         >
-          <ScheduleList
-            schedule={data.schedule}
-            nextIndex={nextIndex}
-          />
+          <ScheduleList schedule={data.schedule} nextIndex={nextIndex} />
         </DialogContent>
 
         <DialogActions
@@ -229,7 +217,6 @@ export default function ReviewPath({
               xs: 1.5,
               sm: 2,
             },
-
           }}
         >
           <Button

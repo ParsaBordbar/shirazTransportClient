@@ -1,17 +1,12 @@
 import Masonry from "@mui/lab/Masonry";
 import StationCard from "./StationCard";
-import type {
-  Station,
-  StationSearchResult,
-} from "../../types/type";
+import type { Station, StationSearchResult } from "../../types/type";
 
 interface StationsGridProps {
   stations: Station[] | StationSearchResult[];
 }
 
-export default function StationsGrid({
-  stations,
-}: StationsGridProps) {
+export default function StationsGrid({ stations }: StationsGridProps) {
   return (
     <Masonry
       columns={{
@@ -33,17 +28,9 @@ export default function StationsGrid({
       }}
     >
       {stations.map((item) => {
-        const station =
-          "station" in item
-            ? item.station
-            : item;
+        const station = "station" in item ? item.station : item;
 
-        return (
-          <StationCard
-            key={station.id}
-            station={station}
-          />
-        );
+        return <StationCard key={station.id} station={station} />;
       })}
     </Masonry>
   );

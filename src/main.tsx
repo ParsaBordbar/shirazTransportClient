@@ -6,8 +6,11 @@ import "./fix-leaflet-icon";
 
 import { ThemeProvider } from "@mui/material/styles";
 
-import theme, { getTheme } from "./theme.ts";
-import { ThemeProviderMode, useThemeApp } from "./components/themes/ThemeContext.tsx";
+import { getTheme } from "./theme.ts";
+import {
+  ThemeProviderMode,
+  useThemeApp,
+} from "./components/themes/ThemeContext.tsx";
 import BottomPanel from "./components/BottomPanel.tsx";
 
 function AppProviders() {
@@ -23,22 +26,12 @@ function AppProviders() {
   );
 }
 
-function MuiThemeProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function MuiThemeProvider({ children }: { children: React.ReactNode }) {
   const { theme } = useThemeApp();
 
   const muiTheme = getTheme(theme);
 
-  return (
-    <ThemeProvider theme={muiTheme}>
-      {children}
-    </ThemeProvider>
-  );
+  return <ThemeProvider theme={muiTheme}>{children}</ThemeProvider>;
 }
 
-createRoot(document.getElementById("root")!).render(
-  <AppProviders />
-);
+createRoot(document.getElementById("root")!).render(<AppProviders />);

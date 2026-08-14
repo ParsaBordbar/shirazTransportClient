@@ -1,7 +1,4 @@
-import {
-  TextField,
-  InputAdornment,
-} from "@mui/material";
+import { TextField, InputAdornment } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import Loading from "../Loading";
 
