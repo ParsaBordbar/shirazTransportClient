@@ -44,62 +44,85 @@ interface BusOnRouteProps {
   isReversed: boolean;
 }
 
-function BusOnRoute({ path, schedule, isReversed }: BusOnRouteProps) {
-  const [position, setPosition] = useState<LatLngExpression | null>(null);
+function BusOnRoute({
+  path,
+  schedule,
+  isReversed,
+}: BusOnRouteProps) {
+  const [position, setPosition] =
+    useState<LatLngExpression | null>(null);
 
   useEffect(() => {
-    if (!path || path.length < 2 || schedule.length === 0) return;
+    if (path.length < 2 || schedule.length === 0) {
+      return;
+    }
 
     const updatePosition = () => {
       const activeSchedule = getActiveSchedule(schedule);
       const nextSchedule = getNextSchedule(schedule);
 
-      const correctPath = isReversed ? [...path].reverse() : path;
+      const correctPath = isReversed
+        ? [...path].reverse()
+        : path;
 
+      // No active trip
       if (!activeSchedule) {
         if (nextSchedule) {
+          // Before next departure
           setPosition(correctPath[0]);
         } else {
+          // No more trips today
           setPosition(correctPath[correctPath.length - 1]);
         }
+
         return;
       }
 
+      // Currently traveling
       const progress = getScheduleProgress(activeSchedule);
 
-      if (progress !== null && progress >= 0 && progress <= 100) {
-        const point = getPointAtProgress(correctPath, progress / 100);
-        if (point) {
-          setPosition(point);
-          console.log("Bus updated:", {
-            progress: `${progress.toFixed(1)}%`,
-            point,
-          });
-        }
-      } else {
-        setPosition(correctPath[0]);
+      const point = getPointAtProgress(
+        correctPath,
+        progress / 100,
+      );
+
+      if (point) {
+        setPosition(point);
       }
     };
+
     updatePosition();
 
     const now = new Date();
-    const secondsUntilNextMinute = 60 - now.getSeconds();
-    const msUntilNextMinute =
-      secondsUntilNextMinute * 1000 - now.getMilliseconds();
 
-    const syncTimeout = setTimeout(() => {
+    const msUntilNextMinute =
+      (60 - now.getSeconds()) * 1000 -
+      now.getMilliseconds();
+
+    const timeout = setTimeout(() => {
       updatePosition();
-      const interval = setInterval(updatePosition, 60000);
+
+      const interval = setInterval(
+        updatePosition,
+        60_000,
+      );
 
       return () => clearInterval(interval);
     }, msUntilNextMinute);
 
     return () => {
-      clearTimeout(syncTimeout);
+      clearTimeout(timeout);
     };
   }, [path, schedule, isReversed]);
 
-  return position ? <Marker position={position} icon={icons.bus} /> : null;
+  if (!position) return null;
+
+  return (
+    <Marker
+      position={position}
+      icon={icons.bus}
+    />
+  );
 }
 
 interface PathLineProps {
