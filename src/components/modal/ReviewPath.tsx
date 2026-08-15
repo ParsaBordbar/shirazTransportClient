@@ -159,8 +159,8 @@ export default function ReviewPath({
               overflow: "hidden",
               background:
                 "linear-gradient(135deg, rgba(255,255,255,0.20), rgba(255,255,255,0.07))",
-              backdropFilter: "blur(30px) saturate(160%)",
-              WebkitBackdropFilter: "blur(30px) saturate(160%)",
+              backdropFilter: "blur(24px) saturate(160%)",
+              WebkitBackdropFilter: "blur(24px) saturate(160%)",
               boxShadow: "0 24px 80px rgba(0,0,0,0.28)",
               "&::before": {
                 content: '""',

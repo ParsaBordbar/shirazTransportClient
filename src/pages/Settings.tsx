@@ -52,7 +52,7 @@ export default function SettingsPage() {
               </div>
             </div>
 
-            <button
+            {/* <button
               type="button"
               onClick={toggleTheme}
               role="switch"
@@ -69,7 +69,7 @@ export default function SettingsPage() {
                   bg-white shadow-md transition-transform duration-300
                   ${isDark ? "translate-x-6" : "translate-x-0"}`}
               />
-            </button>
+            </button> */}
           </div>
 
           <div className="grid grid-cols-2 gap-3 px-5 pb-5">
