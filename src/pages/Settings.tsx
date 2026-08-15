@@ -3,7 +3,7 @@ import { useThemeApp } from "../components/themes/ThemeContext";
 import ShirazBackground from "../components/ShirazBackground";
 
 export default function SettingsPage() {
-  const { theme, toggleTheme, setTheme } = useThemeApp();
+  const { theme, setTheme } = useThemeApp();
 
   const isDark = theme === "dark";
 
