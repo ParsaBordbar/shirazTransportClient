@@ -1,20 +1,13 @@
 import { Stack, Typography, Divider } from "@mui/material";
 import RouteIcon from "@mui/icons-material/AltRoute";
-
-const SECTION_LABEL_SX = {
-  userSelect: "none" as const,
-  letterSpacing: "0.02em",
-  textTransform: "uppercase" as const,
-  opacity: 0.6,
-  fontSize: "0.7rem",
-};
+import { SECTION_LABEL_SX } from "../../constants/sectionStyles";
 
 export default function StationPathsSection({ paths }: { paths: string[] }) {
   if (!paths || paths.length === 0) return null;
 
   return (
     <>
-      <Divider sx={{ my: 2, borderColor: "rgba(255,255,255,0.3)" }} />
+      <Divider sx={{ my: 2, borderColor: "var(--surface-border)" }} />
       <Stack gap={1}>
         <Stack direction="row" gap={1} alignItems="center">
           <RouteIcon className="text-black dark:text-white" fontSize="small" />

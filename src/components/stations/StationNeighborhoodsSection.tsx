@@ -1,13 +1,6 @@
 import { Stack, Typography, Divider, Chip } from "@mui/material";
 import { MapPin } from "lucide-react";
-
-const SECTION_LABEL_SX = {
-  userSelect: "none" as const,
-  letterSpacing: "0.02em",
-  textTransform: "uppercase" as const,
-  opacity: 0.6,
-  fontSize: "0.7rem",
-};
+import { SECTION_LABEL_SX } from "../../constants/sectionStyles";
 
 export default function StationNeighborhoodsSection({
   neighborhoods,
@@ -18,7 +11,7 @@ export default function StationNeighborhoodsSection({
 
   return (
     <>
-      <Divider sx={{ my: 2, borderColor: "rgba(255,255,255,0.3)" }} />
+      <Divider sx={{ my: 2, borderColor: "var(--surface-border)" }} />
       <Stack gap={1}>
         <Stack direction="row" gap={1} alignItems="center">
           <MapPin className="text-black dark:text-white" size={18} />
@@ -33,7 +26,7 @@ export default function StationNeighborhoodsSection({
               key={i}
               label={n}
               size="small"
-              sx={{ bgcolor: "rgba(255,255,255,0.2)" }}
+              sx={{ bgcolor: "var(--chip-bg)" }}
               className="!text-black dark:!text-white"
             />
           ))}

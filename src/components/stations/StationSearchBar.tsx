@@ -75,7 +75,8 @@ export default function StationSearchBar({
             sm: 3,
           },
 
-          backgroundColor: "rgba(255,255,255,0.1)",
+          backgroundColor: "var(--surface-bg)",
+          border: "1px solid var(--surface-border)",
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
 
