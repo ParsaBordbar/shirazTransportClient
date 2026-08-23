@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { Marker } from "react-leaflet";
 import type { LatLngExpression } from "leaflet";
-import { icons } from "../../constants/mapIcons";
+import { getIcons } from "../../constants/mapIcons";
+import { useThemeApp } from "../themes/themeState";
+import { useAccessibility } from "../themes/accessibilityState";
 import {
   getActiveSchedule,
   getNextSchedule,
@@ -15,12 +17,11 @@ interface BusOnRouteProps {
   isReversed: boolean;
 }
 
-export default function BusOnRoute({
-  path,
-  schedule,
-  isReversed,
-}: BusOnRouteProps) {
+function BusOnRoute({ path, schedule, isReversed }: BusOnRouteProps) {
   const [position, setPosition] = useState<LatLngExpression | null>(null);
+
+  const { theme } = useThemeApp();
+  const { colorVision } = useAccessibility();
 
   useEffect(() => {
     if (path.length < 2 || schedule.length === 0) return;
@@ -60,6 +61,14 @@ export default function BusOnRoute({
     };
   }, [path, schedule, isReversed]);
 
+  const icon = useMemo(
+    () => getIcons(theme, colorVision !== "none").bus,
+    [theme, colorVision],
+  );
+
   if (!position) return null;
-  return <Marker position={position} icon={icons.bus} />;
+
+  return <Marker position={position} icon={icon} />;
 }
+
+export default memo(BusOnRoute);

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { memo, useEffect } from "react";
 import { useMap } from "react-leaflet";
 import L, { type LatLngExpression } from "leaflet";
 
@@ -8,11 +8,7 @@ interface PathLineProps {
   weight?: number;
 }
 
-export default function PathLine({
-  coords,
-  color = "red",
-  weight = 8,
-}: PathLineProps) {
+function PathLine({ coords, color = "red", weight = 8 }: PathLineProps) {
   const map = useMap();
 
   useEffect(() => {
@@ -33,3 +29,5 @@ export default function PathLine({
 
   return null;
 }
+
+export default memo(PathLine);

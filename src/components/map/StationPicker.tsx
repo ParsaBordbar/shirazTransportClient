@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { memo, useCallback, useMemo } from "react";
 import { ArrowLeftRight } from "lucide-react";
 import Selector from "../Selector";
 import Tooltips from "../Tooltips";
@@ -12,45 +12,62 @@ interface StationPickerProps {
   stations: Station[];
 }
 
-export default function StationPicker({
+function StationPicker({
   startIndex,
   endIndex,
   onStartChange,
   onEndChange,
   stations,
 }: StationPickerProps) {
-  const [start, setStart] = useState("");
-  const [end, setEnd] = useState("");
+  // The selected names are pure functions of the indices, so they no longer
+  // live in state behind a pair of effects (which cost an extra render per
+  // selection and could show a stale name for one frame).
+  const start = startIndex !== null ? (stations[startIndex]?.name ?? "") : "";
+  const end = endIndex !== null ? (stations[endIndex]?.name ?? "") : "";
 
-  useEffect(() => {
-    setStart(startIndex !== null ? stations[startIndex].name : "");
-  }, [startIndex, stations]);
+  // Name -> index, so selecting is a hash lookup instead of a linear scan.
+  const indexByName = useMemo(() => {
+    const map = new Map<string, number>();
 
-  useEffect(() => {
-    setEnd(endIndex !== null ? stations[endIndex].name : "");
-  }, [endIndex, stations]);
+    stations.forEach((station, index) => map.set(station.name, index));
 
-  const handleStartSelect = (name: string) => {
-    const station = stations.find((s) => s.name === name);
-    if (station) onStartChange(station.order - 1);
-  };
+    return map;
+  }, [stations]);
 
-  const handleEndSelect = (name: string) => {
-    const station = stations.find((s) => s.name === name);
-    if (station && station.order !== startIndex) {
-      onEndChange(station.order - 1);
-    }
-  };
+  const handleStartSelect = useCallback(
+    (name: string) => {
+      const index = indexByName.get(name);
 
-  const handleSwap = () => {
+      if (index !== undefined && index !== endIndex) onStartChange(index);
+    },
+    [indexByName, endIndex, onStartChange],
+  );
+
+  const handleEndSelect = useCallback(
+    (name: string) => {
+      const index = indexByName.get(name);
+
+      if (index !== undefined && index !== startIndex) onEndChange(index);
+    },
+    [indexByName, startIndex, onEndChange],
+  );
+
+  const handleSwap = useCallback(() => {
     if (startIndex !== null && endIndex !== null) {
       onEndChange(startIndex);
       onStartChange(endIndex);
     }
-  };
+  }, [startIndex, endIndex, onStartChange, onEndChange]);
 
-  const startStations = stations.filter((s) => s.order - 1 !== endIndex);
-  const endStations = stations.filter((s) => s.order - 1 !== startIndex);
+  const startStations = useMemo(
+    () => stations.filter((_, index) => index !== endIndex),
+    [stations, endIndex],
+  );
+
+  const endStations = useMemo(
+    () => stations.filter((_, index) => index !== startIndex),
+    [stations, startIndex],
+  );
 
   return (
     <div className="w-full bg-white/10 backdrop-blur-xl p-1 md:p-3 rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
@@ -77,3 +94,5 @@ export default function StationPicker({
     </div>
   );
 }
+
+export default memo(StationPicker);

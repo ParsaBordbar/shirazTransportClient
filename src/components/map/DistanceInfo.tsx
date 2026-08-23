@@ -1,5 +1,6 @@
+import { memo } from "react";
 import { Clock, TrainFront } from "lucide-react";
-import Loading from "../Loading";
+import Skeleton from "../Skeleton";
 import RouteReview from "./RouteReview";
 import type { ScheduleResponse } from "../../types/type";
 import { getActiveSchedule, getNextSchedule } from "../../utils/schedule";
@@ -11,18 +12,23 @@ interface DistanceInfoProps {
   endIndex: number | null;
 }
 
-export default function DistanceInfo({
+function DistanceInfo({
   scheduleData,
   scheduleLoading,
   startIndex,
   endIndex,
 }: DistanceInfoProps) {
-  if (!scheduleData || startIndex == null || endIndex == null) return null;
+  if (startIndex == null || endIndex == null) return null;
 
-  if (scheduleLoading) {
+  // Loading is checked before the data guard: on the first route selection
+  // scheduleData is still null while the request is in flight, so testing it
+  // first made this skeleton unreachable.
+  if (scheduleLoading || !scheduleData) {
     return (
-      <div className="w-full rounded-xl h-12 bg-white/10 backdrop-blur-xl flex items-center justify-center">
-        <Loading.Spinner />
+      <div className="glass flex h-12 w-full items-center justify-between gap-3 rounded-xl px-3">
+        <Skeleton className="h-3 w-24 rounded" />
+        <Skeleton className="h-3 w-16 rounded" />
+        <Skeleton className="h-3 w-20 rounded" />
       </div>
     );
   }
@@ -61,3 +67,5 @@ export default function DistanceInfo({
     </div>
   );
 }
+
+export default memo(DistanceInfo);
