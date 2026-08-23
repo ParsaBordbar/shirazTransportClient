@@ -1,19 +1,27 @@
-import { Routes, Route } from "react-router-dom";
-import Map from "./pages/Map";
-import StationsPage from "./pages/Stations";
-import SettingsPage from "./pages/Settings";
+import { lazy, Suspense } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { RouteFallback } from "./components/Skeleton";
 import PwaPrompt from "./components/PwaPrompt";
 
+const Map = lazy(() => import("./pages/Map"));
+const StationsPage = lazy(() => import("./pages/Stations"));
+const SettingsPage = lazy(() => import("./pages/Settings"));
+
 function App() {
+  const location = useLocation();
+
   return (
-    <>
-      <Routes>
-        <Route path="/" element={<Map />} />
-        <Route path="/stations" element={<StationsPage />} />
-        <Route path="/settings" element={<SettingsPage />} />
-      </Routes>
+    <Suspense fallback={<RouteFallback />}>
+      <div key={location.pathname} className="page-transition">
+        <Routes location={location}>
+          <Route path="/" element={<Map />} />
+          <Route path="/stations" element={<StationsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+        </Routes>
+      </div>
+
       <PwaPrompt />
-    </>
+    </Suspense>
   );
 }
 

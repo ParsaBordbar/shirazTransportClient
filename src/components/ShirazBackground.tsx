@@ -1,4 +1,5 @@
-import { useThemeApp } from "./themes/ThemeContext";
+import { useEffect, useState } from "react";
+import { useThemeApp } from "./themes/themeState";
 
 const imgStyle: React.CSSProperties = {
   position: "fixed",
@@ -10,26 +11,41 @@ const imgStyle: React.CSSProperties = {
   transition: "opacity 0.3s ease",
 };
 
+const VARIANTS = ["day", "night"] as const;
+
+type Variant = (typeof VARIANTS)[number];
+
+const srcSet = (variant: Variant) =>
+  `/backgrounds/shiraz-${variant}-1280.webp 1280w, /backgrounds/shiraz-${variant}-2560.webp 2560w`;
+
 const ShirazBackground = () => {
-  const { theme } = useThemeApp();
-  const isDark = theme === "dark";
+  const { isDark } = useThemeApp();
+
+  const active: Variant = isDark ? "night" : "day";
+
+  const [loaded, setLoaded] = useState<Variant[]>([active]);
+
+  useEffect(() => {
+    setLoaded((prev) => (prev.includes(active) ? prev : [...prev, active]));
+  }, [active]);
 
   return (
     <>
-      <img
-        src="/svgs/shiraz-day-light-blue.svg"
-        alt=""
-        aria-hidden="true"
-        style={{ ...imgStyle, opacity: isDark ? 0 : 1 }}
-        className="brightness-80"
-      />
-      <img
-        src="/svgs/shiraz-mid-night-blue.svg"
-        alt=""
-        aria-hidden="true"
-        style={{ ...imgStyle, opacity: isDark ? 1 : 0 }}
-        className="brightness-80"
-      />
+      {VARIANTS.filter((variant) => loaded.includes(variant)).map((variant) => (
+        <img
+          key={variant}
+          src={`/backgrounds/shiraz-${variant}-1280.webp`}
+          srcSet={srcSet(variant)}
+          sizes="100vw"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          style={{ ...imgStyle, opacity: active === variant ? 1 : 0 }}
+          className={
+            variant === "night" ? "brightness-80 app-bg-image" : "brightness-80"
+          }
+        />
+      ))}
     </>
   );
 };

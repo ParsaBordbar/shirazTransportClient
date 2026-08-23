@@ -1,109 +1,146 @@
-import { Moon, Sun, Palette } from "lucide-react";
-import { useThemeApp } from "../components/themes/ThemeContext";
+import {
+  Accessibility,
+  Contrast,
+  Eye,
+  Palette,
+  Type,
+  Users,
+} from "lucide-react";
+import {
+  THEMES,
+  THEME_META,
+  useThemeApp,
+} from "../components/themes/themeState";
+import {
+  COLOR_VISION_MODES,
+  COLOR_VISION_META,
+  TEXT_SCALES,
+  TEXT_SCALE_META,
+  useAccessibility,
+} from "../components/themes/accessibilityState";
+import SettingsSection, {
+  OptionButton,
+  ToggleRow,
+} from "../components/settings/SettingsSection";
+import Contributors from "../components/settings/Contributors";
 import ShirazBackground from "../components/ShirazBackground";
 
 export default function SettingsPage() {
-  const { theme, toggleTheme } = useThemeApp();
-  const isDark = theme === "dark";
+  const { theme, setTheme, meta } = useThemeApp();
+
+  const {
+    colorVision,
+    setColorVision,
+    textScale,
+    setTextScale,
+    highContrast,
+    setHighContrast,
+    braille,
+    setBraille,
+  } = useAccessibility();
 
   return (
-    <div className="min-h-screen transition-colors duration-300 p-6">
+    <main className="min-h-screen px-4 pb-28 pt-6 transition-colors duration-300 sm:px-6 sm:pb-32">
       <ShirazBackground />
-      <div className="max-w-2xl mx-auto space-y-6">
-        {/* Header */}
+
+      <div className="mx-auto w-full max-w-2xl space-y-5 sm:space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-right dark:text-white text-black">
+          <h1 className="text-right text-xl font-semibold text-black sm:text-2xl dark:text-white">
             تنظیمات
           </h1>
-          <p className="text-sm text-right dark:text-gray-300 text-black/70 mt-1">
+
+          <p className="mt-1 text-right text-xs text-black/70 sm:text-sm dark:text-[#9fb3cc]">
             شخصی‌سازی تجربه‌ی شما
           </p>
         </div>
 
-        {/* Appearance Section */}
-        <div className="bg-white/20 backdrop-blur-xl rounded-2xl overflow-hidden">
-          {/* Section Header */}
-          <div className="flex flex-row-reverse items-center gap-2 px-5 py-4 ">
-            <Palette className="size-4 dark:text-gray-300 text-black/70" />
-            <h2 className="text-sm font-medium text-right dark:text-gray-300 text-black/70">
-              ظاهر
-            </h2>
-          </div>
+        <SettingsSection title={`ظاهر — ${meta.label}`} icon={Palette}>
+          <div className="grid grid-cols-1 gap-2.5 px-4 pb-4 sm:grid-cols-2 sm:gap-3 sm:px-5 sm:pb-5">
+            {THEMES.map((value) => {
+              const { label, description, swatch } = THEME_META[value];
 
-          {/* Theme Row */}
-          <div className="flex flex-row-reverse items-center justify-between px-5 py-4">
-            <div className="flex flex-row-reverse items-center gap-3">
-              <div className="p-2 rounded-lg bg-white/5 backdrop-blur-xl">
-                {isDark ? (
-                  <Moon className="size-5 text-indigo-400" />
-                ) : (
-                  <Sun className="size-5 text-amber-500" />
-                )}
-              </div>
-              <div>
-                <p className="text-sm text-right font-medium dark:text-white text-black">
-                  {isDark ? "حالت تاریک" : "حالت روشن"}
-                </p>
-                <p className="text-xs text-right dark:text-gray-300 text-black/60 mt-0.5">
-                  {isDark ? "پس‌زمینه تیره فعال است" : "پس‌زمینه روشن فعال است"}
-                </p>
-              </div>
-            </div>
-
-            {/* Slider Switch */}
-            <button
-              onClick={toggleTheme}
-              role="switch"
-              aria-checked={isDark}
-              aria-label="تغییر تم"
-              className={`relative w-12 h-6 rounded-full transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ${
-                isDark ? "bg-indigo-600" : "bg-white/40"
-              }`}
-            >
-              <span
-                className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-300 ${
-                  isDark ? "translate-x-6" : "translate-x-0"
-                }`}
-              />
-            </button>
-          </div>
-
-          {/* Theme Cards */}
-          <div className="px-5 pb-5 grid grid-cols-2 gap-3">
-            {[
-              {
-                label: "روشن",
-                value: "light",
-                icon: <Sun className="size-5" />,
-              },
-              {
-                label: "تاریک",
-                value: "dark",
-                icon: <Moon className="size-5" />,
-              },
-            ].map(({ label, value, icon }) => {
-              const active = theme === value;
               return (
-                <button
+                <OptionButton
                   key={value}
-                  onClick={() => !active && toggleTheme()}
-                  className={`flex flex-row-reverse items-center gap-3 px-4 py-3 rounded-xl  text-sm font-medium transition-all duration-200 backdrop-blur-xl ${
-                    active
-                      ? " bg-indigo-500/20 text-indigo-600 dark:text-indigo-300"
-                      : " bg-white/20 dark:text-gray-300 text-black/70 hover:bg-white/30"
-                  }`}
-                >
-                  {icon}
-                  {label}
-                  {active && (
-                    <span className="mr-auto w-2 h-2 rounded-full bg-indigo-500" />
-                  )}
-                </button>
+                  active={theme === value}
+                  label={label}
+                  description={description}
+                  onClick={() => setTheme(value)}
+                  swatch={
+                    <span
+                      aria-hidden="true"
+                      className="size-8 shrink-0 rounded-lg border border-black/10"
+                      style={{
+                        background: `linear-gradient(135deg, ${swatch[0]} 55%, ${swatch[1]} 55%)`,
+                      }}
+                    />
+                  }
+                />
               );
             })}
           </div>
-        </div>
+        </SettingsSection>
+
+        <SettingsSection title="کوررنگی" icon={Eye}>
+          <p className="px-4 pb-3 text-right text-[0.7rem] text-black/60 sm:px-5 dark:text-[#9fb3cc]">
+            رنگ‌های نقشه اصلاح می‌شوند و مبدا و مقصد علاوه بر رنگ، با شکل هم
+            متمایز می‌شوند.
+          </p>
+
+          <div className="grid grid-cols-1 gap-2.5 px-4 pb-4 sm:grid-cols-2 sm:gap-3 sm:px-5 sm:pb-5">
+            {COLOR_VISION_MODES.map((mode) => (
+              <OptionButton
+                key={mode}
+                active={colorVision === mode}
+                label={COLOR_VISION_META[mode].label}
+                description={COLOR_VISION_META[mode].description}
+                onClick={() => setColorVision(mode)}
+              />
+            ))}
+          </div>
+        </SettingsSection>
+
+        <SettingsSection title="اندازه‌ی متن" icon={Type}>
+          <div className="grid grid-cols-1 gap-2.5 px-4 pb-4 sm:grid-cols-3 sm:gap-3 sm:px-5 sm:pb-5">
+            {TEXT_SCALES.map((scale) => (
+              <OptionButton
+                key={scale}
+                active={textScale === scale}
+                label={TEXT_SCALE_META[scale].label}
+                description={TEXT_SCALE_META[scale].description}
+                onClick={() => setTextScale(scale)}
+              />
+            ))}
+          </div>
+        </SettingsSection>
+
+        <SettingsSection title="کم‌بینایی" icon={Contrast}>
+          <div className="flex flex-col gap-2.5 px-4 pb-4 sm:gap-3 sm:px-5 sm:pb-5">
+            <ToggleRow
+              label="کنتراست بالا"
+              description="حذف شیشه‌ای بودن و پررنگ کردن مرزها"
+              checked={highContrast}
+              onChange={setHighContrast}
+            />
+
+            <ToggleRow
+              label="خط بریل فارسی"
+              description="نمایش متن‌ها با نویسه‌های بریل"
+              checked={braille}
+              onChange={setBraille}
+            />
+          </div>
+        </SettingsSection>
+
+        <SettingsSection title="مشارکت‌کنندگان" icon={Users}>
+          <Contributors />
+        </SettingsSection>
+
+        <p className="flex flex-row-reverse items-center gap-2 px-1 text-right text-[0.7rem] text-black/50 dark:text-[#9fb3cc]">
+          <Accessibility className="size-3.5 shrink-0" />
+          این تنظیمات مستقل از پوسته ذخیره می‌شوند.
+        </p>
       </div>
-    </div>
+    </main>
   );
 }
