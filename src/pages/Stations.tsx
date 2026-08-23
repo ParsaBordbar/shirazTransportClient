@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Box, Container } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 
@@ -7,16 +7,27 @@ import StationSearchBar from "../components/stations/StationSearchBar";
 import StationsPageHeader from "../components/stations/StationsPageHeader";
 import StationsGrid from "../components/stations/StationsGrid";
 import StationsEmptyState from "../components/stations/StationsEmptyState";
+import { StationsGridSkeleton } from "../components/Skeleton";
 
 import useGetStations from "../hooks/useGetStations";
 import useSearchStations from "../hooks/useSearchStations";
+import { useDebouncedValue } from "../hooks/useDebouncedValue";
 
 export default function StationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const query = searchParams.get("q") ?? "";
 
+  // `search` is what the user is typing; `query` is what has been committed to
+  // the URL and sent to the API. Keeping them separate means the input never
+  // has its own value rewritten mid-edit.
   const [search, setSearch] = useState(query);
+
+  const debouncedSearch = useDebouncedValue(search, 300);
+
+  // Tracks the query this page itself put in the URL, so the sync effect below
+  // can tell our own writes apart from an externally driven URL change.
+  const committedQuery = useRef(query);
 
   const {
     data: stations = [],
@@ -33,35 +44,38 @@ export default function StationsPage() {
   // Load all stations
   useEffect(() => {
     fetchStations();
-  }, []);
+  }, [fetchStations]);
 
-  // Sync input with URL
+  // Commit the debounced input to the URL. `replace` keeps a six-character
+  // query from leaving six entries in the history stack.
   useEffect(() => {
+    const trimmed = debouncedSearch.trim();
+
+    committedQuery.current = trimmed;
+
+    setSearchParams(trimmed ? { q: trimmed } : {}, { replace: true });
+  }, [debouncedSearch, setSearchParams]);
+
+  // Adopt a query that changed outside this page (a shared link, browser
+  // history). Guarded on committedQuery so it never overwrites the text the
+  // user is mid-way through typing.
+  useEffect(() => {
+    if (query === committedQuery.current) return;
+
+    committedQuery.current = query;
     setSearch(query);
   }, [query]);
 
-  // Search
+  // Search off the debounced value rather than every keystroke.
   useEffect(() => {
-    if (!query.trim()) {
-      return;
-    }
+    fetchSearchStation(debouncedSearch);
+  }, [debouncedSearch, fetchSearchStation]);
 
-    fetchSearchStation(query);
-  }, [query]);
-
-  const handleSearchChange = (value: string) => {
+  const handleSearchChange = useCallback((value: string) => {
     setSearch(value);
+  }, []);
 
-    const trimmedValue = value.trim();
-
-    if (trimmedValue) {
-      setSearchParams({ q: trimmedValue });
-    } else {
-      setSearchParams({});
-    }
-  };
-
-  const isSearching = Boolean(query.trim());
+  const isSearching = Boolean(debouncedSearch.trim());
 
   const displayedStations = isSearching ? searchResults : stations;
 
@@ -116,11 +130,13 @@ export default function StationsPage() {
           loading={loading}
         />
 
-        {displayedStations.length > 0 ? (
+        {loading && displayedStations.length === 0 ? (
+          <StationsGridSkeleton />
+        ) : displayedStations.length > 0 ? (
           <StationsGrid stations={displayedStations} />
-        ) : !loading ? (
+        ) : (
           <StationsEmptyState />
-        ) : null}
+        )}
       </Container>
     </Box>
   );
