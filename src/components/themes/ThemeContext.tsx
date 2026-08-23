@@ -1,55 +1,45 @@
-import { createContext, useContext, useEffect, useState } from "react";
-
-type Theme = "light" | "dark";
-
-type ThemeContextType = {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
-  toggleTheme: () => void;
-};
-
-const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { THEME_META, ThemeContext, isTheme, type Theme } from "./themeState";
 
 export function ThemeProviderMode({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem("theme") as Theme | null;
+    const saved = localStorage.getItem("theme");
 
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches
+    if (isTheme(saved)) return saved;
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
       ? "dark"
       : "light";
-
-    return saved ?? preferred;
   });
 
+  const meta = THEME_META[theme];
+
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.dataset.theme = theme;
+
+    document.documentElement.classList.toggle("dark", meta.isDark);
 
     localStorage.setItem("theme", theme);
-  }, [theme]);
+  }, [theme, meta.isDark]);
 
-  const toggleTheme = () => {
-    setTheme((current) => (current === "dark" ? "light" : "dark"));
-  };
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => (THEME_META[current].isDark ? "light" : "dark"));
+  }, []);
+
+  // Every consumer of this context re-renders whenever the value identity
+  // changes, so it is memoised on the theme rather than rebuilt each render.
+  const value = useMemo(
+    () => ({
+      theme,
+      meta,
+      isDark: meta.isDark,
+      setTheme,
+      toggleTheme,
+    }),
+    [theme, meta, toggleTheme],
+  );
 
   return (
-    <ThemeContext.Provider
-      value={{
-        theme,
-        setTheme,
-        toggleTheme,
-      }}
-    >
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
-}
-
-export function useThemeApp() {
-  const ctx = useContext(ThemeContext);
-
-  if (!ctx) {
-    throw new Error("useThemeApp must be used inside <ThemeProviderMode>");
-  }
-
-  return ctx;
 }
