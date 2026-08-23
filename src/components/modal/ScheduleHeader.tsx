@@ -66,7 +66,7 @@ export default function ScheduleHeader({
             backgroundColor: "primary.main",
 
             "& svg": {
-              color: "#fff",
+              color: "primary.contrastText",
             },
           }}
         >

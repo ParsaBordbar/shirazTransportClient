@@ -112,7 +112,8 @@ export default function ReviewPath({
           borderRadius: 3,
           p: 1.5,
           color: "text.primary",
-          backgroundColor: "rgba(255, 255, 255, 0.1)",
+          backgroundColor: "var(--surface-bg)",
+          border: "1px solid var(--surface-border)",
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
         }}
@@ -129,7 +130,7 @@ export default function ReviewPath({
         slotProps={{
           backdrop: {
             sx: {
-              backgroundColor: "rgba(0,0,0,0.35)",
+              backgroundColor: "rgba(5,12,24,0.45)",
               backdropFilter: "blur(8px)",
               WebkitBackdropFilter: "blur(8px)",
             },
@@ -157,11 +158,10 @@ export default function ReviewPath({
                 sm: 5,
               },
               overflow: "hidden",
-              background:
-                "linear-gradient(135deg, rgba(255,255,255,0.20), rgba(255,255,255,0.07))",
+              background: "var(--dialog-bg)",
               backdropFilter: "blur(24px) saturate(160%)",
               WebkitBackdropFilter: "blur(24px) saturate(160%)",
-              boxShadow: "0 24px 80px rgba(0,0,0,0.28)",
+              boxShadow: "var(--surface-shadow)",
               "&::before": {
                 content: '""',
                 position: "absolute",
