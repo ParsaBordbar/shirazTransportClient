@@ -1,33 +1,36 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import apiClient from "../lib/apiClient";
+import { getErrorMessage, isAbortError } from "../utils/error";
+import { useAbortable } from "./useAbortable";
 import type { Station } from "../types/type";
 
 const useGetInterChangeStations = () => {
   const [data, setData] = useState<Station[]>([]);
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchInterChangeStations = async () => {
+  const { nextSignal, isCurrent } = useAbortable();
+
+  const fetchInterChangeStations = useCallback(async () => {
+    const signal = nextSignal();
+
     setLoading(true);
     setError(null);
 
     try {
-      const res = await apiClient.get("/interchanges");
+      const res = await apiClient.get<Station[]>("/interchanges", { signal });
 
-      console.log(res);
-      if (!res.status) {
-        throw new Error(`Request failed: ${res.status}`);
-      }
+      if (!isCurrent(signal)) return;
 
-      const results = await res.data;
-      console.log(results);
-      setData(results);
-    } catch (err: any) {
-      setError(err.message || "Something went wrong.");
+      setData(res.data ?? []);
+    } catch (err) {
+      if (isAbortError(err) || !isCurrent(signal)) return;
+
+      setError(getErrorMessage(err));
     } finally {
-      setLoading(false);
+      if (isCurrent(signal)) setLoading(false);
     }
-  };
+  }, [nextSignal, isCurrent]);
 
   return { fetchInterChangeStations, data, loading, error };
 };
