@@ -66,35 +66,41 @@ export default function ReviewPath({ data }: ReviewPathProps) {
   }, [open, nextIndex]);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: "column",
-        gap: "24px",
-        position: "relative",
-      }}
-    >
-      <ScheduleHeader
-        startStation={data.startStation}
-        destinationStation={data.destinationStation}
-      />
-
+    <>
+      <Box sx={{ flexShrink: 0 }}>
+        <ScheduleHeader
+          startStation={data.startStation}
+          destinationStation={data.destinationStation}
+        />
+      </Box>
       <Box
-        ref={containerRef}
         sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "24px",
           position: "relative",
-
-          overflowY: "auto",
-
-          scrollbarWidth: "none",
-
-          "&::-webkit-scrollbar": {
-            display: "none",
-          },
+          height: "100%",
+          minHeight: 0,
+          mt: 2,
         }}
       >
-        <ScheduleList schedule={data.schedule} nextIndex={nextIndex} />
+        <Box
+          ref={containerRef}
+          sx={{
+            position: "relative",
+            flex: 1,
+            minHeight: 0,
+            maxHeight: "30rem",
+            overflowY: "auto",
+            scrollbarWidth: "none",
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },
+          }}
+        >
+          <ScheduleList schedule={data.schedule} nextIndex={nextIndex} />
+        </Box>
       </Box>
-    </Box>
+    </>
   );
 }
