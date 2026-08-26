@@ -12,16 +12,16 @@ export default function ScheduleHeader({
 }: ScheduleHeaderProps) {
   return (
     <Box
+      component={"div"}
       sx={{
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
         gap: 0.75,
-        position: "fixed",
-        top: 0,
         width: "100%",
       }}
+      className="glass-surface p-4 rounded-2xl "
     >
       <Box
         sx={{
