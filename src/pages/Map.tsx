@@ -4,7 +4,6 @@ import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "../fix-leaflet-icon";
 import type { LatLngExpression } from "leaflet";
-import type { Station } from "../types/type";
 import { useMediaQuery, useTheme } from "@mui/material";
 import useGetStations from "../hooks/useGetStations";
 import useGetSchedule from "../hooks/useGetSchedule";
@@ -17,17 +16,15 @@ import StationMarkers from "../components/map/StationMarkers";
 import RouteLines from "../components/map/RouteLines";
 import BoundaryRestrictor from "../components/map/BoundaryRestrictor";
 import FlyToStation from "../components/map/FlyToStation";
-import StationDetailsDialog from "../components/map/StationDetailsDialog";
 import { stationToLatLng } from "../utils/station";
 
 const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
 
-const DARK_TILES =
-  "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
-const LIGHT_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
-
 export default function MetroMap() {
   const { isDark } = useThemeApp();
+  const DARK_TILES =
+    "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
+  const LIGHT_TILES = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
 
   const { data: stations, fetchStations, error, loading } = useGetStations();
   const {
@@ -45,7 +42,6 @@ export default function MetroMap() {
     isReversed,
   } = useMetroRoute(stations, fetchSchedule);
 
-  const [detailsStation, setDetailsStation] = useState<Station | null>(null);
   const [focusPosition, setFocusPosition] = useState<LatLngExpression | null>(
     null,
   );
@@ -76,8 +72,6 @@ export default function MetroMap() {
     },
     [startIndex, setStartIndex, setEndIndex],
   );
-
-  const handleCloseDetails = useCallback(() => setDetailsStation(null), []);
 
   useEffect(() => {
     fetchStations();
@@ -143,13 +137,9 @@ export default function MetroMap() {
         )}
       </div>
 
-      <StationDetailsDialog
-        station={detailsStation}
-        onClose={handleCloseDetails}
-      />
-
       <div className="w-full -z-10 absolute h-screen">
         <MapContainer
+          key={isDark ? "dark" : "light"}
           center={SHIRAZ_CENTER}
           zoom={13}
           className="h-full w-full"
@@ -157,6 +147,7 @@ export default function MetroMap() {
           maxZoom={18}
         >
           <TileLayer
+            key={tileUrl}
             url={tileUrl}
             attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>'
           />
@@ -169,7 +160,6 @@ export default function MetroMap() {
             isOverMd={isOverMd}
             onSetStart={handleSetStart}
             onSetEnd={handleSetEnd}
-            onShowDetails={setDetailsStation}
           />
           <RouteLines
             routes={routes}
