@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Box, Container } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
 
@@ -18,16 +18,9 @@ export default function StationsPage() {
 
   const query = searchParams.get("q") ?? "";
 
-  // `search` is what the user is typing; `query` is what has been committed to
-  // the URL and sent to the API. Keeping them separate means the input never
-  // has its own value rewritten mid-edit.
   const [search, setSearch] = useState(query);
 
   const debouncedSearch = useDebouncedValue(search, 300);
-
-  // Tracks the query this page itself put in the URL, so the sync effect below
-  // can tell our own writes apart from an externally driven URL change.
-  const committedQuery = useRef(query);
 
   const {
     data: stations = [],
@@ -41,34 +34,32 @@ export default function StationsPage() {
     fetchSearchStation,
   } = useSearchStations();
 
-  // Load all stations
   useEffect(() => {
     fetchStations();
   }, [fetchStations]);
 
-  // Commit the debounced input to the URL. `replace` keeps a six-character
-  // query from leaving six entries in the history stack.
   useEffect(() => {
     const trimmed = debouncedSearch.trim();
 
-    committedQuery.current = trimmed;
+    const currentQuery = searchParams.get("q") ?? "";
+
+    if (trimmed === currentQuery) return;
 
     setSearchParams(trimmed ? { q: trimmed } : {}, { replace: true });
-  }, [debouncedSearch, setSearchParams]);
+  }, [debouncedSearch, searchParams, setSearchParams]);
 
-  // Adopt a query that changed outside this page (a shared link, browser
-  // history). Guarded on committedQuery so it never overwrites the text the
-  // user is mid-way through typing.
   useEffect(() => {
-    if (query === committedQuery.current) return;
-
-    committedQuery.current = query;
-    setSearch(query);
+    if (query !== search) {
+      setSearch(query);
+    }
   }, [query]);
 
-  // Search off the debounced value rather than every keystroke.
   useEffect(() => {
-    fetchSearchStation(debouncedSearch);
+    const trimmed = debouncedSearch.trim();
+
+    if (!trimmed) return;
+
+    fetchSearchStation(trimmed);
   }, [debouncedSearch, fetchSearchStation]);
 
   const handleSearchChange = useCallback((value: string) => {
@@ -88,13 +79,11 @@ export default function StationsPage() {
         minHeight: "100vh",
         position: "relative",
         color: "text.primary",
-
         py: {
           xs: 3,
           sm: 4,
           md: 6,
         },
-
         px: {
           xs: 2,
           sm: 3,
@@ -109,11 +98,9 @@ export default function StationsPage() {
         sx={{
           position: "relative",
           zIndex: 1,
-
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-
           width: "100%",
           px: {
             xs: 0,
