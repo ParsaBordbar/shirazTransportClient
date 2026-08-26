@@ -4,5 +4,5 @@ export const SECTION_LABEL_SX = {
   letterSpacing: "0.02em",
   textTransform: "uppercase" as const,
   fontSize: "0.7rem",
-  color:'text.primary'
+  color: "text.primary",
 };
