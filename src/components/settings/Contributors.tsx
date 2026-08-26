@@ -68,7 +68,7 @@ export default function Contributors() {
         target="_blank"
         rel="noreferrer noopener"
         aria-label="مشاهده‌ی مخزن در گیت‌هاب"
-        className="glass glass-hover flex size-10 shrink-0 items-center justify-center rounded-full"
+        className="glass flex size-10 shrink-0 items-center justify-center rounded-full"
       >
         <Github className="size-4 text-black dark:text-white" />
       </a>
@@ -77,7 +77,19 @@ export default function Contributors() {
         <ul className="flex flex-row-reverse flex-wrap items-center gap-2">
           {contributors.map(
             ({ login, avatar_url, html_url, contributions }) => (
-              <li key={login}>
+              <li key={login} className="flex items-center gap-1">
+                <a
+                  href={html_url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  title={`${login}`}
+                  aria-label={`${login}`}
+                  className=""
+                >
+                  <p className="text-right text-base font-medium text-black dark:text-[#9fb3cc]">
+                    {login}
+                  </p>
+                </a>
                 <a
                   href={html_url}
                   target="_blank"
