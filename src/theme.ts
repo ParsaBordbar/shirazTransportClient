@@ -32,22 +32,22 @@ const PALETTES = {
     text: { primary: "#111827", secondary: "#6b7280" },
   },
 
-  persepolis: {
-    mode: "light" as const,
-    primary: {
-      main: mapPalette.lapis,
-      light: "#3d72b8",
-      dark: "#153761",
-      contrastText: "#f5ecd8",
-    },
-    secondary: { main: mapPalette.ochre, contrastText: "#2b2115" },
-    background: {
-      default: mapPalette.limestone,
-      paper: mapPalette.limestoneSurface,
-    },
-    text: { primary: "#3b2f1e", secondary: "#6d5a3f" },
-    divider: "rgba(59,47,30,0.22)",
-  },
+  // persepolis: {
+  //   mode: "light" as const,
+  //   primary: {
+  //     main: mapPalette.lapis,
+  //     light: "#3d72b8",
+  //     dark: "#153761",
+  //     contrastText: "#f5ecd8",
+  //   },
+  //   secondary: { main: mapPalette.ochre, contrastText: "#2b2115" },
+  //   background: {
+  //     default: mapPalette.limestone,
+  //     paper: mapPalette.limestoneSurface,
+  //   },
+  //   text: { primary: "#3b2f1e", secondary: "#6d5a3f" },
+  //   divider: "rgba(59,47,30,0.22)",
+  // },
 
   gta: {
     mode: "light" as const,
@@ -80,36 +80,36 @@ const PALETTES = {
     divider: "rgba(122,162,247,0.18)",
   },
 
-  cyberpunk: {
-    mode: "dark" as const,
-    primary: {
-      main: mapPalette.gold,
-      light: mapPalette.goldSoft,
-      dark: "#a8873a",
-      contrastText: mapPalette.night,
-    },
-    secondary: { main: mapPalette.sky, contrastText: mapPalette.night },
-    background: { default: mapPalette.night, paper: mapPalette.nightSurface },
-    text: { primary: "#eef2f8", secondary: "#9fb3cc" },
-    divider: "rgba(214,179,82,0.16)",
-  },
+  // cyberpunk: {
+  //   mode: "dark" as const,
+  //   primary: {
+  //     main: mapPalette.gold,
+  //     light: mapPalette.goldSoft,
+  //     dark: "#a8873a",
+  //     contrastText: mapPalette.night,
+  //   },
+  //   secondary: { main: mapPalette.sky, contrastText: mapPalette.night },
+  //   background: { default: mapPalette.night, paper: mapPalette.nightSurface },
+  //   text: { primary: "#eef2f8", secondary: "#9fb3cc" },
+  //   divider: "rgba(214,179,82,0.16)",
+  // },
 
-  watchdogs: {
-    mode: "dark" as const,
-    primary: {
-      main: mapPalette.ctos,
-      light: mapPalette.ctosSoft,
-      dark: "#2b6ba3",
-      contrastText: "#f2f6f8",
-    },
-    secondary: { main: "#f2f2f2", contrastText: mapPalette.asphalt },
-    background: {
-      default: mapPalette.asphalt,
-      paper: mapPalette.asphaltSurface,
-    },
-    text: { primary: "#e9edef", secondary: "#93a1a8" },
-    divider: "rgba(63,143,208,0.22)",
-  },
+  // watchdogs: {
+  //   mode: "dark" as const,
+  //   primary: {
+  //     main: mapPalette.ctos,
+  //     light: mapPalette.ctosSoft,
+  //     dark: "#2b6ba3",
+  //     contrastText: "#f2f6f8",
+  //   },
+  //   secondary: { main: "#f2f2f2", contrastText: mapPalette.asphalt },
+  //   background: {
+  //     default: mapPalette.asphalt,
+  //     paper: mapPalette.asphaltSurface,
+  //   },
+  //   text: { primary: "#e9edef", secondary: "#93a1a8" },
+  //   divider: "rgba(63,143,208,0.22)",
+  // },
 } satisfies Record<AppTheme, object>;
 
 export const getTheme = (theme: AppTheme) =>
@@ -126,7 +126,7 @@ export const getTheme = (theme: AppTheme) =>
           root: {
             backgroundImage: "none",
             backgroundColor: "var(--surface-bg)",
-            border: "1px solid var(--surface-border)",
+            // border: "1px solid var(--surface-border)",
             boxShadow: "var(--surface-shadow)",
             backdropFilter: "blur(24px) saturate(140%)",
             WebkitBackdropFilter: "blur(24px) saturate(140%)",
@@ -146,7 +146,7 @@ export const getTheme = (theme: AppTheme) =>
         styleOverrides: {
           root: {
             backgroundColor: "var(--chip-bg)",
-            border: "1px solid var(--surface-border)",
+            // border: "1px solid var(--surface-border)",
           },
         },
       },
