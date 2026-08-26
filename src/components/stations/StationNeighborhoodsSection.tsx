@@ -26,7 +26,7 @@ export default function StationNeighborhoodsSection({
               key={i}
               label={n}
               size="small"
-              sx={{ bgcolor: "var(--chip-bg)" }}
+              sx={{ bgcolor: "var(--chip-bg)", userSelect: "none" }}
               className="!text-black dark:!text-white"
             />
           ))}
