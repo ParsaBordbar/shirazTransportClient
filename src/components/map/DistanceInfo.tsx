@@ -38,7 +38,7 @@ function DistanceInfo({
 
   return (
     <div className="flex items-center gap-2 w-full">
-      <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl bg-white/10 backdrop-blur-xl">
+      <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl glass border-none!">
         <li className="flex items-center flex-row gap-1.5">
           <p className="font-semibold text-black dark:text-white md:text-base text-sm">
             {activeSchedule

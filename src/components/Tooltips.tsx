@@ -14,7 +14,6 @@ const Tooltips = {
               backgroundColor: "var(--surface-bg)",
               boxShadow: "var(--surface-shadow)",
               borderRadius: 2,
-              border: "1px solid var(--surface-border)",
               fontSize: 13,
               px: 1.5,
               py: 0.75,

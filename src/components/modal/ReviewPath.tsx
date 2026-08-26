@@ -34,7 +34,6 @@ export default function ReviewPath({ data }: ReviewPathProps) {
     (schedule) => parseTime(schedule.departure) > Date.now(),
   );
 
-
   useEffect(() => {
     if (!open || nextIndex === -1) return;
 

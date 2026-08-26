@@ -24,6 +24,7 @@ import SettingsSection, {
 } from "../components/settings/SettingsSection";
 import Contributors from "../components/settings/Contributors";
 import ShirazBackground from "../components/ShirazBackground";
+import { Container } from "@mui/material";
 
 export default function SettingsPage() {
   const { theme, setTheme, meta } = useThemeApp();
@@ -40,10 +41,26 @@ export default function SettingsPage() {
   } = useAccessibility();
 
   return (
-    <main className="min-h-screen px-4 pb-28 pt-6 transition-colors duration-300 sm:px-6 sm:pb-32">
+    <Container
+      maxWidth="lg"
+      sx={{
+        position: "relative",
+        zIndex: 1,
+
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        width: "100%",
+        p: {
+          xs: "24px",
+          sm: "24px",
+          md: "48px",
+        },
+      }}
+    >
       <ShirazBackground />
 
-      <div className="mx-auto w-full max-w-2xl space-y-5 sm:space-y-6">
+      <div className="mx-auto w-full space-y-5 sm:space-y-6">
         <div>
           <h1 className="text-right text-xl font-semibold text-black sm:text-2xl dark:text-white">
             تنظیمات
@@ -55,7 +72,7 @@ export default function SettingsPage() {
         </div>
 
         <SettingsSection title={`ظاهر — ${meta.label}`} icon={Palette}>
-          <div className="grid grid-cols-1 gap-2.5 px-4 pb-4 sm:grid-cols-2 sm:gap-3 sm:px-5 sm:pb-5">
+          <div className="grid grid-cols-1 gap-2.5 px-4 pb-4 sm:grid-cols-2 md:grid-cols-3 sm:gap-3 sm:px-5 sm:pb-5">
             {THEMES.map((value) => {
               const { label, description, swatch } = THEME_META[value];
 
@@ -67,13 +84,23 @@ export default function SettingsPage() {
                   description={description}
                   onClick={() => setTheme(value)}
                   swatch={
-                    <span
+                    <div
                       aria-hidden="true"
-                      className="size-8 shrink-0 rounded-lg border border-black/10"
-                      style={{
-                        background: `linear-gradient(135deg, ${swatch[0]} 55%, ${swatch[1]} 55%)`,
-                      }}
-                    />
+                      className="flex shrink-0 items-center gap-1"
+                    >
+                      <span
+                        className="inline-block size-4 shrink-0 rounded-full sm:size-6 md:size-7"
+                        style={{
+                          background: swatch[0],
+                        }}
+                      />
+                      <span
+                        className="inline-block size-4 shrink-0 rounded-full sm:size-6 md:size-7"
+                        style={{
+                          background: swatch[1],
+                        }}
+                      />
+                    </div>
                   }
                 />
               );
@@ -87,7 +114,7 @@ export default function SettingsPage() {
             متمایز می‌شوند.
           </p>
 
-          <div className="grid grid-cols-1 gap-2.5 px-4 pb-4 sm:grid-cols-2 sm:gap-3 sm:px-5 sm:pb-5">
+          <div className="grid grid-cols-1 gap-2.5 px-4 pb-4 sm:grid-cols-2 md:grid-cols-4 sm:gap-3 sm:px-5 sm:pb-5">
             {COLOR_VISION_MODES.map((mode) => (
               <OptionButton
                 key={mode}
@@ -115,7 +142,7 @@ export default function SettingsPage() {
         </SettingsSection>
 
         <SettingsSection title="کم‌بینایی" icon={Contrast}>
-          <div className="flex flex-col gap-2.5 px-4 pb-4 sm:gap-3 sm:px-5 sm:pb-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 px-4 pb-4 sm:gap-3 sm:px-5 sm:pb-5">
             <ToggleRow
               label="کنتراست بالا"
               description="حذف شیشه‌ای بودن و پررنگ کردن مرزها"
@@ -141,6 +168,6 @@ export default function SettingsPage() {
           این تنظیمات مستقل از پوسته ذخیره می‌شوند.
         </p>
       </div>
-    </main>
+    </Container>
   );
 }
