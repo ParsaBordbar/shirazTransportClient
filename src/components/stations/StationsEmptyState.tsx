@@ -10,7 +10,6 @@ export default function StationsEmptyState() {
         color: "text.primary",
         borderRadius: 3,
         backgroundColor: "var(--surface-bg)",
-        border: "1px solid var(--surface-border)",
         backdropFilter: "blur(24px)",
         px: 2,
         py: 1,
