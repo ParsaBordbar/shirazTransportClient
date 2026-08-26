@@ -1,152 +1,97 @@
 import { AccessTimeRounded } from "@mui/icons-material";
-import { Box, IconButton, Typography } from "@mui/material";
-import CloseIcon from "@mui/icons-material/Close";
+import { Box, Typography } from "@mui/material";
 
 interface ScheduleHeaderProps {
   startStation: string;
   destinationStation: string;
-  onClose: () => void;
 }
 
 export default function ScheduleHeader({
   startStation,
   destinationStation,
-  onClose,
 }: ScheduleHeaderProps) {
   return (
     <Box
       sx={{
-        position: "relative",
-
-        px: {
-          xs: 2,
-          sm: 3,
-        },
-
-        pt: {
-          xs: 2.5,
-          sm: 3,
-        },
-
-        pb: {
-          xs: 2,
-          sm: 2.5,
-        },
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        textAlign: "center",
+        gap: 0.75,
+        position: "fixed",
+        top: 0,
+        width: "100%",
       }}
     >
       <Box
         sx={{
+          width: {
+            xs: 44,
+            sm: 48,
+          },
+
+          height: {
+            xs: 44,
+            sm: 48,
+          },
+
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
+          justifyContent: "center",
 
-          textAlign: "center",
+          borderRadius: 3,
 
-          gap: 0.75,
+          backgroundColor: "primary.main",
+
+          "& svg": {
+            color: "primary.contrastText",
+          },
         }}
       >
-        <Box
-          sx={{
-            width: {
-              xs: 44,
-              sm: 48,
-            },
-
-            height: {
-              xs: 44,
-              sm: 48,
-            },
-
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-
-            borderRadius: 3,
-
-            backgroundColor: "primary.main",
-
-            "& svg": {
-              color: "primary.contrastText",
-            },
-          }}
-        >
-          <AccessTimeRounded
-            sx={{
-              fontSize: {
-                xs: 23,
-                sm: 26,
-              },
-            }}
-          />
-        </Box>
-
-        <Typography
-          sx={{
-            mt: 0.5,
-
-            fontSize: {
-              xs: "1rem",
-              sm: "1.15rem",
-            },
-
-            fontWeight: 700,
-
-            color: "text.primary",
-          }}
-        >
-          برنامه زمانی ایستگاه‌ها
-        </Typography>
-
-        <Typography
+        <AccessTimeRounded
           sx={{
             fontSize: {
-              xs: "0.8rem",
-              sm: "0.9rem",
+              xs: 23,
+              sm: 26,
             },
-
-            fontWeight: 500,
-
-            color: "text.primary",
-
-            maxWidth: "90%",
-            lineHeight: 1.8,
           }}
-        >
-          {startStation} — {destinationStation}
-        </Typography>
+        />
       </Box>
 
-      <IconButton
-        onClick={onClose}
-        aria-label="بستن"
+      <Typography
         sx={{
-          position: "absolute",
+          mt: 0.5,
 
-          top: {
-            xs: 10,
-            sm: 14,
+          fontSize: {
+            xs: "1rem",
+            sm: "1.15rem",
           },
 
-          right: {
-            xs: 10,
-            sm: 14,
-          },
+          fontWeight: 700,
 
-          width: 36,
-          height: 36,
-
-          color: "text.secondary",
-
-          backgroundColor: "action.hover",
-
-          "&:hover": {
-            backgroundColor: "action.selected",
-            color: "text.primary",
-          },
+          color: "text.primary",
         }}
       >
-        <CloseIcon fontSize="small" />
-      </IconButton>
+        برنامه زمانی ایستگاه‌ها
+      </Typography>
+
+      <Typography
+        sx={{
+          fontSize: {
+            xs: "0.8rem",
+            sm: "0.9rem",
+          },
+
+          fontWeight: 500,
+
+          color: "text.primary",
+
+          maxWidth: "90%",
+          lineHeight: 1.8,
+        }}
+      >
+        {startStation} — {destinationStation}
+      </Typography>
     </Box>
   );
 }

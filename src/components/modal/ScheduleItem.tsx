@@ -43,13 +43,6 @@ export default function ScheduleItem({
             : isPast
               ? "rgba(239,68,68,0.5)"
               : "action.hover",
-
-          border: "1px solid",
-          borderColor: isCurrent
-            ? "rgba(34,197,94,0.5)"
-            : isPast
-              ? "rgba(239,68,68,0.5)"
-              : "divider",
           transition: "all 0.2s ease",
           ...(isCurrent && {
             boxShadow: "0 6px 24px rgba(34,197,94,0.12)",
