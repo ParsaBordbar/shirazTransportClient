@@ -1,5 +1,4 @@
 import { DivIcon, Icon } from "leaflet";
-import type { Theme } from "../components/themes/themeState";
 
 const createIcon = (
   url: string,

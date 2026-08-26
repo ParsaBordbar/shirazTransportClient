@@ -62,7 +62,7 @@ function BusOnRoute({ path, schedule, isReversed }: BusOnRouteProps) {
   }, [path, schedule, isReversed]);
 
   const icon = useMemo(
-    () => getIcons(theme, colorVision !== "none").bus,
+    () => getIcons(colorVision !== "none").bus,
     [theme, colorVision],
   );
 

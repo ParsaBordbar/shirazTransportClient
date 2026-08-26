@@ -2,7 +2,6 @@ import { memo, useCallback, useMemo, useState } from "react";
 import { Marker, Tooltip, useMap } from "react-leaflet";
 import { Typography } from "@mui/material";
 import { getIcons } from "../../constants/mapIcons";
-import { useThemeApp } from "../themes/themeState";
 import { useAccessibility } from "../themes/accessibilityState";
 import { stationToLatLng } from "../../utils/station";
 import StationActions from "./StationActions";
@@ -119,10 +118,9 @@ function StationMarkers({
   onSetStart,
   onSetEnd,
 }: StationMarkersProps) {
-  const { theme } = useThemeApp();
   const { colorVision } = useAccessibility();
 
-  const icons = getIcons(theme, colorVision !== "none");
+  const icons = getIcons(colorVision !== "none");
 
   const map = useMap();
 
