@@ -1,0 +1,50 @@
+@font-face {
+  font-family: "Estedad";
+  src: url("../../public/fonts/estedad/Estedad-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Persian Braille";
+  src:
+    url("/fonts/braille/persian-braille.woff") format("woff"),
+    url("/fonts/braille/persian-braille.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  @apply text-white font-sans;
+  margin: 0;
+  padding: 0;
+  font-family: "Estedad", Arial, sans-serif;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.dark body {
+  background-color: var(--app-bg);
+}
+
+.dark ::selection {
+  background-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: #eef2f8;
+}
+
+:where(a, button, [role="button"], input, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent, #6366f1);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}

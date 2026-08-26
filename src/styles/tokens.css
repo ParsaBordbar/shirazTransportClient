@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-start: #7aa2f7;
+  --color-destination: #07af57;
+
+  --color-bg-dark: #0a1628;
+  --color-night-surface: #12233a;
+  --color-map-gold: #d6b352;
+  --color-map-gold-soft: #e3c877;
+
+  --color-asphalt: #1a1d1f;
+  --color-asphalt-surface: #262b2f;
+  --color-ctos: #3f8fd0;
+  --color-ctos-soft: #79c0f5;
+
+  --color-los-santos: #d9dfd0;
+  --color-los-santos-surface: #f7f9f2;
+  --color-hills: #a0b76f;
+  --color-highway: #e8a33d;
+  --color-highway-soft: #f5c173;
+}
+
+:root {
+  --app-bg: #f8fafc;
+  --accent: #6366f1;
+  --accent-soft: #a5b4fc;
+  --surface-bg: rgba(255, 255, 255, 0.18);
+  --surface-bg-hover: rgba(255, 255, 255, 0.3);
+  --surface-border: rgba(255, 255, 255, 0.35);
+  --surface-shadow: 0 8px 24px rgba(15, 32, 58, 0.12);
+  --chip-bg: rgba(255, 255, 255, 0.28);
+  --bg: rgba(255, 255, 255, 0.3);
+
+  --start-color: #07af57;
+  --end-color: #d64545;
+  --route-full: #2f6f9f;
+  --route-segment: #07af57;
+}
+
+[data-theme="persepolis"] {
+  --app-bg: #e6d8b8;
+  --accent: #1f4e8c;
+  --accent-soft: #c8973f;
+  --surface-bg: rgba(245, 236, 216, 0.82);
+  --surface-bg-hover: rgba(250, 244, 230, 0.94);
+  --surface-border: rgba(59, 47, 30, 0.24);
+  --surface-shadow: 0 6px 18px rgba(88, 66, 32, 0.22);
+  --chip-bg: rgba(200, 151, 63, 0.22);
+  --start-color: #2a9d8f;
+  --end-color: #a8452f;
+  --bg: linear-gradient(
+    135deg,
+    rgba(250, 244, 230, 0.95),
+    rgba(230, 216, 184, 0.9)
+  );
+}
+
+[data-theme="gta"] {
+  --app-bg: #d9dfd0;
+  --accent: #e8a33d;
+  --accent-soft: #f5c173;
+  --surface-bg: rgba(247, 249, 242, 0.78);
+  --surface-bg-hover: rgba(247, 249, 242, 0.92);
+  --surface-border: rgba(51, 56, 44, 0.18);
+  --surface-shadow: 0 8px 24px rgba(51, 56, 44, 0.18);
+  --chip-bg: rgba(232, 163, 61, 0.22);
+  --bg: linear-gradient(
+    135deg,
+    rgba(247, 249, 242, 0.92),
+    rgba(217, 223, 208, 0.85)
+  );
+}
+
+.dark {
+  --app-bg: #0a1628;
+  --accent: #7aa2f7;
+  --accent-soft: #a5c0fa;
+  --surface-bg: rgba(24, 54, 100, 0.3);
+  --surface-bg-hover: rgba(255, 255, 255, 0.05);
+  --surface-border: rgba(255, 255, 255, 0.35);
+  --surface-shadow: 0 8px 24px rgba(15, 32, 58, 0.12);
+  --chip-bg: rgba(24, 54, 100, 0.6);
+  --bg: "transparent";
+}
+
+[data-theme="cyberpunk"] {
+  --accent: #d6b352;
+  --accent-soft: #e3c877;
+  --surface-border: rgba(214, 179, 82, 0.16);
+  --chip-bg: rgba(214, 179, 82, 0.14);
+}
+
+[data-theme="watchdogs"] {
+  --app-bg: #1a1d1f;
+  --accent: #3f8fd0;
+  --accent-soft: #79c0f5;
+  --surface-bg: rgba(38, 43, 47, 0.62);
+  --surface-bg-hover: rgba(52, 59, 64, 0.78);
+  --surface-border: rgba(63, 143, 208, 0.22);
+  --surface-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  --chip-bg: rgba(63, 143, 208, 0.16);
+  --bg: linear-gradient(135deg, rgba(52, 59, 64, 0.82), rgba(26, 29, 31, 0.76));
+}
+
+[data-color-vision="protan"],
+[data-color-vision="deutan"],
+[data-color-vision="tritan"] {
+  --start-color: #0072b2;
+  --end-color: #d55e00;
+  --route-full: #56b4e9;
+  --route-segment: #e69f00;
+}
