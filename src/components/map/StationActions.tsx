@@ -151,7 +151,7 @@ export default function StationActions({
                 mb: 0.75,
                 fontSize: 11,
                 fontWeight: 700,
-                color: "text.secondary",
+                color: "text.primary",
               }}
             >
               نقاط شاخص
