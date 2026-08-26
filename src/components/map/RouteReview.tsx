@@ -25,6 +25,7 @@ export default function RouteReview({ data }: { data: ScheduleResponse }) {
         style={{ padding: "20px" }}
         open={open}
         onClose={handleClose}
+        hideScroll
       >
         <ReviewPath data={data} />
       </ModalTheme.Glass>
