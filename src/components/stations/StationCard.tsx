@@ -12,12 +12,7 @@ export default function StationCard({ station }: { station: Station }) {
     <Card
       sx={{
         borderRadius: 4,
-        transition: "0.3s",
-        "&:hover": {
-          transform: "translateY(-6px)",
-          backgroundColor: "var(--surface-bg-hover)",
-        },
-        userSelect: "none",
+        backgroundColor: "var(--surface-bg)",
       }}
       className="!text-black dark:!text-white"
     >
@@ -40,11 +35,11 @@ export default function StationCard({ station }: { station: Station }) {
             minHeight: 40,
             borderRadius: 2,
             textTransform: "none",
-            fontWeight: 700,
+            fontWeight: 500,
             color: "text.primary",
             backgroundColor: "var(--chip-bg)",
             "& .MuiButton-startIcon": { ml: 0.5, mr: -0.25 },
-            "&:hover": { backgroundColor: "var(--surface-bg-hover)" },
+            px: 2,
           }}
         >
           نمایش روی نقشه
