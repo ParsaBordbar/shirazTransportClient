@@ -25,6 +25,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
       size="sm"
       open={open}
       onClose={onClose}
+      hideScroll
     >
       <div className="w-full space-y-5 sm:space-y-6">
         <div>
