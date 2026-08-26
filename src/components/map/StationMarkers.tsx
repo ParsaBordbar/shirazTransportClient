@@ -1,6 +1,6 @@
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { Marker, Popup, Tooltip, useMap } from "react-leaflet";
-import { Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import { getIcons } from "../../constants/mapIcons";
 import { useThemeApp } from "../themes/themeState";
 import { useAccessibility } from "../themes/accessibilityState";
@@ -8,6 +8,7 @@ import { stationToLatLng } from "../../utils/station";
 import StationActions from "./StationActions";
 import type { Station } from "../../types/type";
 import type { LatLngExpression } from "leaflet";
+import ModalTheme from "../Modal";
 
 interface StationMarkersProps {
   stations: Station[];
@@ -16,7 +17,6 @@ interface StationMarkersProps {
   isOverMd: boolean;
   onSetStart: (index: number) => void;
   onSetEnd: (index: number) => void;
-  onShowDetails: (station: Station) => void;
 }
 
 interface StationMarkerProps {
@@ -29,7 +29,6 @@ interface StationMarkerProps {
   icon: ReturnType<typeof getIcons>[keyof ReturnType<typeof getIcons>];
   onSetStart: (index: number) => void;
   onSetEnd: (index: number) => void;
-  onShowDetails: (station: Station) => void;
   onAfterAction: () => void;
 }
 
@@ -47,9 +46,18 @@ const StationMarker = memo(function StationMarker({
   icon,
   onSetStart,
   onSetEnd,
-  onShowDetails,
   onAfterAction,
 }: StationMarkerProps) {
+  const [selectedStation, setSelectedStation] = useState<Station | null>(null);
+
+  const handleStationClick = (station: Station) => {
+    setSelectedStation(station);
+  };
+
+  const handleCloseStation = () => {
+    setSelectedStation(null);
+  };
+
   const handleSetStart = useCallback(() => {
     onSetStart(index);
     onAfterAction();
@@ -60,34 +68,45 @@ const StationMarker = memo(function StationMarker({
     onAfterAction();
   }, [onSetEnd, index, onAfterAction]);
 
-  const handleShowDetails = useCallback(() => {
-    onShowDetails(station);
-    onAfterAction();
-  }, [onShowDetails, station, onAfterAction]);
-
   return (
-    <Marker position={position} icon={icon}>
+    <Marker
+      position={position}
+      icon={icon}
+      eventHandlers={{
+        click: () => handleStationClick(station),
+      }}
+    >
       <Tooltip
-        className="station-tooltip flex items-center !rounded-xl gap-1"
+        className="station-tooltip border-none! flex items-center !rounded-xl gap-1"
         permanent={permanentTooltip}
       >
-        <Typography className="!text-sm !font-semibold">
+        <Typography className="sm:text-sm! text-xs! !font-semibold">
           {station.name}
         </Typography>
-        {isStart && <Typography className="!text-sm">مبدا</Typography>}
-        {isEnd && <Typography className="!text-sm">مقصد</Typography>}
+        {isStart && (
+          <Typography className="sm:text-sm! text-xs!">مبدا</Typography>
+        )}
+        {isEnd && (
+          <Typography className="sm:text-sm! text-xs!">مقصد</Typography>
+        )}
       </Tooltip>
 
-      <Popup closeButton={false} autoPan className="station-popup">
-        <StationActions
-          station={station}
-          isStart={isStart}
-          isEnd={isEnd}
-          onSetStart={handleSetStart}
-          onSetEnd={handleSetEnd}
-          onShowDetails={handleShowDetails}
-        />
-      </Popup>
+      <ModalTheme.Glass
+        style={{ padding: "20px" }}
+        open={selectedStation !== null}
+        onClose={handleCloseStation}
+        hideScroll
+      >
+        {selectedStation && (
+          <StationActions
+            station={selectedStation}
+            isStart={isStart}
+            isEnd={isEnd}
+            onSetStart={handleSetStart}
+            onSetEnd={handleSetEnd}
+          />
+        )}
+      </ModalTheme.Glass>
     </Marker>
   );
 });
@@ -99,7 +118,6 @@ function StationMarkers({
   isOverMd,
   onSetStart,
   onSetEnd,
-  onShowDetails,
 }: StationMarkersProps) {
   const { theme } = useThemeApp();
   const { colorVision } = useAccessibility();
@@ -133,7 +151,6 @@ function StationMarkers({
           }
           onSetStart={onSetStart}
           onSetEnd={onSetEnd}
-          onShowDetails={onShowDetails}
           onAfterAction={closePopup}
         />
       ))}
