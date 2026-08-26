@@ -13,8 +13,8 @@ export default function SettingsSection({
   children,
 }: SettingsSectionProps) {
   return (
-    <section className="glass overflow-hidden rounded-2xl">
-      <div className="flex flex-row-reverse items-center gap-2 px-4 py-4 sm:px-5">
+    <section className="glass-surface overflow-hidden rounded-2xl">
+      <div className="flex flex-row-reverse items-center gap-2 p-4">
         <Icon className="size-4 shrink-0 text-black/70 dark:text-[#9fb3cc]" />
 
         <h2 className="text-right text-sm font-medium text-black/70 dark:text-[#9fb3cc]">
@@ -47,13 +47,13 @@ export function OptionButton({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`glass glass-hover flex min-h-11 flex-row-reverse items-center gap-3
-        rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200
-        sm:px-4 sm:py-3 ${active ? "!border-[var(--accent)]" : ""}`}
+      className={`glass-surface flex min-h-11 flex-row-reverse items-center gap-2
+        rounded-xl p-2 text-sm font-medium transition-all duration-200
+        sm:p-3 ${active ? "!border-[var(--accent)]" : ""}`}
     >
       {swatch}
 
-      <span className="flex min-w-0 flex-col items-end">
+      <span className="flex flex-col items-end">
         <span className="truncate text-black dark:text-white">{label}</span>
 
         {description && (
@@ -66,7 +66,7 @@ export function OptionButton({
       {active && (
         <span
           aria-hidden="true"
-          className="mr-auto size-2.5 shrink-0 rounded-full"
+          className="mr-auto size-2.5 rounded-full"
           style={{ background: "var(--accent)" }}
         />
       )}
@@ -93,7 +93,7 @@ export function ToggleRow({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="glass glass-hover flex min-h-11 w-full flex-row-reverse items-center
+      className="glass flex min-h-11 w-full flex-row-reverse items-center
         justify-between gap-3 rounded-xl px-3 py-2.5 text-sm sm:px-4 sm:py-3"
     >
       <span className="flex min-w-0 flex-col items-end">
