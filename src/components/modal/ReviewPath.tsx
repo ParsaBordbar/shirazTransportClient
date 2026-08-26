@@ -1,44 +1,16 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
-
-import {
-  Box,
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-} from "@mui/material";
-
+import { useEffect, useRef } from "react";
+import { Box } from "@mui/material";
 import type { ScheduleResponse } from "../../types/type";
-
 import ScheduleHeader from "./ScheduleHeader";
 import ScheduleList from "./ScheduleList";
 
 interface ReviewPathProps {
-  children: ReactNode;
   data: ScheduleResponse;
-  className?: string;
 }
 
-export default function ReviewPath({
-  children,
-  data,
-  className,
-}: ReviewPathProps) {
-  const [open, setOpen] = useState(false);
-
+export default function ReviewPath({ data }: ReviewPathProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const handleOpen = () => {
-    setOpen(true);
-  };
-
-  const handleClose = () => {
-    setOpen(false);
-  };
-
-  /**
-   * Convert HH:mm to today's timestamp.
-   */
   const parseTime = (time: string) => {
     const [hours, minutes] = time.split(":").map(Number);
 
@@ -62,10 +34,7 @@ export default function ReviewPath({
     (schedule) => parseTime(schedule.departure) > Date.now(),
   );
 
-  /**
-   * When the dialog opens, scroll the next train
-   * to the center of the list.
-   */
+
   useEffect(() => {
     if (!open || nextIndex === -1) return;
 
@@ -98,150 +67,35 @@ export default function ReviewPath({
   }, [open, nextIndex]);
 
   return (
-    <>
+    <Box
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        gap: "24px",
+        position: "relative",
+      }}
+    >
+      <ScheduleHeader
+        startStation={data.startStation}
+        destinationStation={data.destinationStation}
+      />
+
       <Box
-        component="button"
-        type="button"
-        onClick={handleOpen}
-        className={className}
+        ref={containerRef}
         sx={{
-          display: "block",
-          width: "fit-content",
-          cursor: "pointer",
-          textAlign: "inherit",
-          borderRadius: 3,
-          p: 1.5,
-          color: "text.primary",
-          backgroundColor: "var(--surface-bg)",
-          border: "1px solid var(--surface-border)",
-          backdropFilter: "blur(24px)",
-          WebkitBackdropFilter: "blur(24px)",
+          position: "relative",
+
+          overflowY: "auto",
+
+          scrollbarWidth: "none",
+
+          "&::-webkit-scrollbar": {
+            display: "none",
+          },
         }}
       >
-        {children}
+        <ScheduleList schedule={data.schedule} nextIndex={nextIndex} />
       </Box>
-
-      <Dialog
-        open={open}
-        onClose={handleClose}
-        fullWidth
-        maxWidth="sm"
-        scroll="paper"
-        slotProps={{
-          backdrop: {
-            sx: {
-              backgroundColor: "rgba(5,12,24,0.45)",
-              backdropFilter: "blur(8px)",
-              WebkitBackdropFilter: "blur(8px)",
-            },
-          },
-          paper: {
-            sx: {
-              width: {
-                xs: "calc(100% - 20px)",
-                sm: "calc(100% - 32px)",
-              },
-              maxWidth: {
-                xs: "none",
-                sm: 560,
-              },
-              maxHeight: {
-                xs: "calc(100vh - 20px)",
-                sm: "calc(100vh - 48px)",
-              },
-              m: {
-                xs: 1.25,
-                sm: 3,
-              },
-              borderRadius: {
-                xs: 4,
-                sm: 5,
-              },
-              overflow: "hidden",
-              background: "var(--dialog-bg)",
-              backdropFilter: "blur(24px) saturate(160%)",
-              WebkitBackdropFilter: "blur(24px) saturate(160%)",
-              boxShadow: "var(--surface-shadow)",
-              "&::before": {
-                content: '""',
-                position: "absolute",
-                inset: 0,
-                pointerEvents: "none",
-                opacity: 0.8,
-              },
-            },
-          },
-        }}
-      >
-        <ScheduleHeader
-          startStation={data.startStation}
-          destinationStation={data.destinationStation}
-          onClose={handleClose}
-        />
-
-        <DialogContent
-          ref={containerRef}
-          sx={{
-            position: "relative",
-
-            px: {
-              xs: 1.5,
-              sm: 2.5,
-            },
-
-            py: {
-              xs: 1,
-              sm: 1.5,
-            },
-
-            overflowY: "auto",
-
-            scrollbarWidth: "none",
-
-            "&::-webkit-scrollbar": {
-              display: "none",
-            },
-          }}
-        >
-          <ScheduleList schedule={data.schedule} nextIndex={nextIndex} />
-        </DialogContent>
-
-        <DialogActions
-          sx={{
-            px: {
-              xs: 1.5,
-              sm: 2.5,
-            },
-
-            py: {
-              xs: 1.5,
-              sm: 2,
-            },
-          }}
-        >
-          <Button
-            fullWidth
-            onClick={handleClose}
-            variant="contained"
-            sx={{
-              minHeight: {
-                xs: 44,
-                sm: 46,
-              },
-              borderRadius: 2.5,
-              fontSize: {
-                xs: "0.8rem",
-                sm: "0.875rem",
-              },
-              fontWeight: 700,
-              textTransform: "none",
-              boxShadow: "none",
-            }}
-          >
-            بستن
-          </Button>
-        </DialogActions>
-      </Dialog>
-    </>
+    </Box>
   );
 }
