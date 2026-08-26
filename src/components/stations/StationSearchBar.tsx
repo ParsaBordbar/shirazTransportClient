@@ -1,5 +1,6 @@
-import { TextField, InputAdornment } from "@mui/material";
+import { InputAdornment, TextField, Box } from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
+
 import Loading from "../Loading";
 
 interface StationSearchBarProps {
@@ -15,7 +16,6 @@ export default function StationSearchBar({
 }: StationSearchBarProps) {
   return (
     <TextField
-      autoFocus
       fullWidth
       placeholder="جستجوی ایستگاه، مسیر و محله‌های اطراف..."
       value={value}
@@ -36,11 +36,21 @@ export default function StationSearchBar({
             </InputAdornment>
           ),
 
-          endAdornment: loading ? (
+          endAdornment: (
             <InputAdornment position="end">
-              <Loading.Spinner className="left-2! right-auto!" />
+              <Box
+                sx={{
+                  width: 20,
+                  height: 20,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                {loading && <Loading.Spinner />}
+              </Box>
             </InputAdornment>
-          ) : undefined,
+          ),
         },
       }}
       sx={{
@@ -76,7 +86,7 @@ export default function StationSearchBar({
           },
 
           backgroundColor: "var(--surface-bg)",
-          border: "1px solid var(--surface-border)",
+
           backdropFilter: "blur(24px)",
           WebkitBackdropFilter: "blur(24px)",
 
@@ -86,6 +96,8 @@ export default function StationSearchBar({
             xs: 1,
             sm: 1.5,
           },
+
+          transition: "background-color 150ms ease",
 
           "& fieldset": {
             border: "none",
