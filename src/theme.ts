@@ -49,22 +49,22 @@ const PALETTES = {
   //   divider: "rgba(59,47,30,0.22)",
   // },
 
-  gta: {
-    mode: "light" as const,
-    primary: {
-      main: mapPalette.highway,
-      light: mapPalette.highwaySoft,
-      dark: "#c07f22",
-      contrastText: "#2b2f24",
-    },
-    secondary: { main: mapPalette.hills, contrastText: "#2b2f24" },
-    background: {
-      default: mapPalette.losSantos,
-      paper: mapPalette.losSantosSurface,
-    },
-    text: { primary: "#2b2f24", secondary: "#5f6656" },
-    divider: "rgba(51,56,44,0.18)",
-  },
+  // gta: {
+  //   mode: "light" as const,
+  //   primary: {
+  //     main: mapPalette.highway,
+  //     light: mapPalette.highwaySoft,
+  //     dark: "#c07f22",
+  //     contrastText: "#2b2f24",
+  //   },
+  //   secondary: { main: mapPalette.hills, contrastText: "#2b2f24" },
+  //   background: {
+  //     default: mapPalette.losSantos,
+  //     paper: mapPalette.losSantosSurface,
+  //   },
+  //   text: { primary: "#2b2f24", secondary: "#5f6656" },
+  //   divider: "rgba(51,56,44,0.18)",
+  // },
 
   dark: {
     mode: "dark" as const,

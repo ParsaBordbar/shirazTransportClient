@@ -5,7 +5,6 @@ import PwaPrompt from "./components/PwaPrompt";
 
 const Map = lazy(() => import("./pages/Map"));
 const StationsPage = lazy(() => import("./pages/Stations"));
-const SettingsPage = lazy(() => import("./pages/Settings"));
 
 function App() {
   const location = useLocation();

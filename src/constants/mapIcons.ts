@@ -62,7 +62,7 @@ export const neonIcons = buildSet("neon");
 export const blipIcons = buildSet("blip");
 export const reliefIcons = buildSet("relief");
 
-export const getIcons = (theme: Theme, colorVisionAid = false) => {
+export const getIcons = (colorVisionAid = false) => {
   // if (theme === "watchdogs") return hudIcons;
   // if (theme === "cyberpunk") return neonIcons;
   // if (theme === "gta") return blipIcons;

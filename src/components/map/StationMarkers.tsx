@@ -1,6 +1,6 @@
 import { memo, useCallback, useMemo, useState } from "react";
-import { Marker, Popup, Tooltip, useMap } from "react-leaflet";
-import { Button, Typography } from "@mui/material";
+import { Marker, Tooltip, useMap } from "react-leaflet";
+import { Typography } from "@mui/material";
 import { getIcons } from "../../constants/mapIcons";
 import { useThemeApp } from "../themes/themeState";
 import { useAccessibility } from "../themes/accessibilityState";

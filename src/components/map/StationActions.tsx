@@ -1,11 +1,5 @@
-import { Box, Button, Chip, Divider, Stack, Typography } from "@mui/material";
-import {
-  Accessibility,
-  MapPin,
-  Navigation2,
-  Repeat,
-  SquareM,
-} from "lucide-react";
+import { Box, Button, Chip, Stack, Typography } from "@mui/material";
+import { MapPin, Navigation2, Repeat, SquareM } from "lucide-react";
 
 import type { Station, WheelchairAccess } from "../../types/type";
 
