@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import { BrowserRouter } from "react-router-dom";
-
+import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 import App from "./App";
 import { getTheme } from "./theme";
 import { ThemeProviderMode } from "./components/themes/ThemeContext";
@@ -29,7 +29,19 @@ export default function AppProviders() {
           <BrowserRouter>
             <ColorVisionFilters />
             <MapFilters />
-            <App />
+            <OverlayScrollbarsComponent
+              options={{
+                scrollbars: {
+                  theme: "os-theme-light",
+                  autoHide: "leave",
+                  autoHideDelay: 300,
+                },
+              }}
+              style={{ height: "100vh" }}
+              defer
+            >
+              <App />
+            </OverlayScrollbarsComponent>
             <BottomPanel />
           </BrowserRouter>
         </MuiThemeProvider>
