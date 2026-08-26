@@ -15,11 +15,11 @@ const WEIGHTS = {
 
 const LINE_COLORS: Record<Theme, { full: string; segment: string }> = {
   light: { full: "blue", segment: "green" },
-  persepolis: { full: "#1f4e8c", segment: "#2a9d8f" },
-  gta: { full: "#2f6f9f", segment: "#e8a33d" },
+  // persepolis: { full: "#1f4e8c", segment: "#2a9d8f" },
+  // gta: { full: "#2f6f9f", segment: "#e8a33d" },
   dark: { full: "#3fb59a", segment: "#6ee7c8" },
-  cyberpunk: { full: "#4d78c8", segment: "#7aa2f7" },
-  watchdogs: { full: "#2b6ba3", segment: "#79c0f5" },
+  // cyberpunk: { full: "#4d78c8", segment: "#7aa2f7" },
+  // watchdogs: { full: "#2b6ba3", segment: "#79c0f5" },
 };
 
 interface RouteLinesProps {
