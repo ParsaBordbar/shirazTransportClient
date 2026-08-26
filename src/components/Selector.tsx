@@ -1,4 +1,5 @@
-import { memo, useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useState } from "react";
+import { Menu, MenuItem } from "@mui/material";
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown } from "lucide-react";
 
@@ -8,36 +9,28 @@ const StationSelector = memo(function StationSelector({
   selected,
   stations,
 }: SelectorProps) {
-  const [open, setOpen] = useState(false);
+  const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
+  const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined);
+  const open = Boolean(anchorEl);
   const value = selected ? selected : `ایستگاه ${label}`;
-  const containerRef = useRef<HTMLDivElement>(null);
+
+  const handleOpen = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    setMenuWidth(e.currentTarget.offsetWidth);
+    setAnchorEl(e.currentTarget);
+  }, []);
+
+  const handleClose = useCallback(() => setAnchorEl(null), []);
 
   const handleSelect = useCallback(
     (value: string) => {
       onChange?.(value);
-      setOpen(false);
+      setAnchorEl(null);
     },
     [onChange],
   );
 
-  const toggleOpen = useCallback(() => setOpen((p) => !p), []);
-
-  useEffect(() => {
-    const handleOutsideClick = (e: MouseEvent) => {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
-    };
-
-    if (open) document.addEventListener("mousedown", handleOutsideClick);
-    return () => document.removeEventListener("mousedown", handleOutsideClick);
-  }, [open]);
-
   return (
-    <div ref={containerRef} className="w-full relative">
+    <div className="w-full relative">
       {label && (
         <p className="hidden md:inline-block capitalize font-semibold text-black dark:text-white w-full !text-right">
           {label}
@@ -45,8 +38,8 @@ const StationSelector = memo(function StationSelector({
       )}
 
       <div
-        className="glass glass-hover md:mt-1.5 px-3 py-2 rounded-xl flex flex-row-reverse items-center justify-between cursor-pointer select-none transition-all w-full"
-        onClick={toggleOpen}
+        className="glass-surface border-none! md:mt-1.5 px-3 py-2 rounded-xl flex flex-row-reverse items-center justify-between cursor-pointer select-none transition-all w-full"
+        onClick={handleOpen}
       >
         <span className="font-semibold text-xs sm:text-sm text-black/40 dark:text-white">
           {value}
@@ -59,27 +52,48 @@ const StationSelector = memo(function StationSelector({
         />
       </div>
 
-      {open && (
-        <div
-          className="glass absolute hide-scrollbar left-0 mt-4 w-full z-50
-                       rounded-xl max-h-60 overflow-y-auto animate-fadeIn"
-        >
-          {stations.map((option: Station) => (
-            <div
-              key={option.id}
-              onClick={() => handleSelect(option.name)}
-              className="
-                  px-3 py-2 cursor-pointer md:text-base sm:text-sm text-xs text-right font-semibold
-                  text-black dark:text-white
-                  hover:bg-white/50 dark:hover:bg-[var(--surface-bg-hover)]
-                  transition-colors
-                "
-            >
-              {option.name}
-            </div>
-          ))}
-        </div>
-      )}
+      <Menu
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+        transformOrigin={{ vertical: "top", horizontal: "left" }}
+        slotProps={{
+          paper: {
+            className: "glass-surface border-none! hide-scrollbar",
+            sx: {
+              mt: 2,
+              maxHeight: 240,
+              width: menuWidth,
+              backgroundImage: "none",
+              borderRadius: "16px",
+            },
+          },
+          list: {
+            sx: { py: 0 },
+          },
+        }}
+      >
+        {stations.map((option: Station) => (
+          <MenuItem
+            key={option.id}
+            onClick={() => handleSelect(option.name)}
+            selected={option.name === selected}
+            sx={{
+              justifyContent: "flex-end",
+              textAlign: "right",
+              fontWeight: 600,
+              fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
+              color: "inherit",
+              "&:hover": {
+                backgroundColor: "var(--surface-bg-hover)",
+              },
+            }}
+          >
+            {option.name}
+          </MenuItem>
+        ))}
+      </Menu>
     </div>
   );
 });
