@@ -16,7 +16,7 @@ function App() {
         <Routes location={location}>
           <Route path="/" element={<Map />} />
           <Route path="/stations" element={<StationsPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          {/* <Route path="/settings" element={<SettingsPage />} /> */}
         </Routes>
       </div>
 
