@@ -70,7 +70,7 @@ function StationPicker({
   );
 
   return (
-    <div className="w-full bg-white/10 backdrop-blur-xl p-1 md:p-3 rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
+    <div className="w-full glass p-1 md:p-3 border-none! rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
       <Selector.Stations
         stations={startStations}
         label="مبدا"
@@ -80,7 +80,7 @@ function StationPicker({
       <Tooltips.Glass title="تعویض مبدا و مقصد">
         <button
           onClick={handleSwap}
-          className="rounded-full cursor-pointer bg-white/20 backdrop-blur-xl p-2"
+          className="rounded-full cursor-pointer border-none! glass-surface p-2"
         >
           <ArrowLeftRight className="size-4 dark:!text-white !text-black" />
         </button>
