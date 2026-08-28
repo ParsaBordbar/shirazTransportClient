@@ -53,6 +53,8 @@ export const applyTheme = (theme: Theme) => {
   root.classList.remove(...THEME_NAMES);
   root.classList.add(theme);
 
+  root.setAttribute("data-theme", theme);
+
   const variables = getThemeCSSVariables(theme);
 
   Object.entries(variables).forEach(([property, value]) => {

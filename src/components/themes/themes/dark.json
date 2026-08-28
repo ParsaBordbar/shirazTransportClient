@@ -19,19 +19,19 @@
     },
     "surface": {
       "background": "rgba(24, 54, 100, 0.3)",
-      "backgroundHover": "rgba(24, 54, 100, 0.45)",
-      "border": "rgba(122, 162, 247, 0.35)",
+      "backgroundHover": "rgba(255, 255, 255, 0.05)",
+      "border": "rgba(255, 255, 255, 0.35)",
       "shadow": "0 8px 24px rgba(15, 32, 58, 0.12)"
     },
     "chip": {
       "background": "rgba(24, 54, 100, 0.6)"
     },
-    "background": "rgba(24, 54, 100, 0.05)",
+    "background": "transparent",
     "route": {
       "start": "#0072b2",
       "end": "#d55e00",
       "full": "#56b4e9",
-      "segment": "#e69f00"
+      "segment": "#0a1628"
     }
   },
   "mui": {

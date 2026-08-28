@@ -29,8 +29,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
   const themes: Theme[] = [
     "light",
     "dark",
-    "gta",
-    "persepolis",
+    // "gta",
+    // "persepolis",
     "watchdogs",
     "cyberpunk",
   ];

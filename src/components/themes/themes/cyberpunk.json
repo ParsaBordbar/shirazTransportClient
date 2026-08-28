@@ -18,20 +18,20 @@
       "secondary": "#9fb3cc"
     },
     "surface": {
-      "background": "rgba(24, 54, 100, 0.3)",
-      "backgroundHover": "rgba(24, 54, 100, 0.45)",
-      "border": "rgba(214,179,82,0.28)",
-      "shadow": "0 8px 24px rgba(15,32,58,0.18)"
+      "background": "rgba(10, 22, 40, 0.55)",
+      "backgroundHover": "rgba(10, 22, 40, 0.72)",
+      "border": "rgba(214, 179, 82, 0.16)",
+      "shadow": "0 8px 24px rgba(10, 22, 40, 0.45)"
     },
     "chip": {
-      "background": "rgba(214,179,82,0.14)"
+      "background": "rgba(214, 179, 82, 0.14)"
     },
     "background": "rgba(214,179,82,0.05)",
     "route": {
       "start": "#d6b352",
       "end": "#7aa2f7",
-      "full": "#7aa2f7",
-      "segment": "#e3c877"
+      "full": "#e3c877",
+      "segment": "#0a1628"
     }
   },
   "mui": {

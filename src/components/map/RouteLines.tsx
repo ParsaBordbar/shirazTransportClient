@@ -19,7 +19,7 @@ const LINE_COLORS: Record<Theme, { full: string; segment: string }> = {
   gta: { full: "#2f6f9f", segment: "#e8a33d" },
   dark: { full: "#3fb59a", segment: "#6ee7c8" },
   cyberpunk: { full: "#4d78c8", segment: "#7aa2f7" },
-  watchdogs: { full: "#2b6ba3", segment: "#79c0f5" },
+  watchdogs: { full: "#ffffff", segment: "#79c0f5" },
 };
 
 interface RouteLinesProps {
@@ -47,7 +47,7 @@ function RouteLines({ routes, scheduleData, isReversed }: RouteLinesProps) {
         <PathLine
           key={i === 0 ? "full" : "segment"}
           coords={coords}
-          color={i === 0 ? colors.full : colors.segment}
+          color={i === 0 ? "var(--route-full)" : "var(--route-segment)"}
           weight={i === 0 ? weights[0] : weights[1]}
         />
       ))}
