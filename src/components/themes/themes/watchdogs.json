@@ -5,7 +5,7 @@
   "mapFilter": "map-duotone-watchdogs",
   "mapURL": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
   "meta": {
-    "description": "شهر خاکستری، نشانگرهای آبی",
+    "description": "شهر خاکستری",
     "author": "Default",
     "version": "1.0.0"
   },

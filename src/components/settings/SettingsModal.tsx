@@ -1,4 +1,4 @@
-import { Palette, Users } from "lucide-react";
+import { Palette, Type, Users } from "lucide-react";
 
 import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 
@@ -12,6 +12,7 @@ import SettingsSection, { OptionButton } from "./SettingsSection";
 
 import Contributors from "./Contributors";
 import ModalTheme from "../Modal";
+import { TEXT_SCALE_META, TEXT_SCALES, useAccessibility } from "../themes/accessibilityState";
 
 interface SettingsModalProps {
   open: boolean;
@@ -21,10 +22,10 @@ interface SettingsModalProps {
 export default function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { theme, setTheme } = useThemeApp();
 
-  // const {
-  //   textScale,
-  //   setTextScale,
-  // } = useAccessibility();
+  const {
+    textScale,
+    setTextScale,
+  } = useAccessibility();
 
   const themes: Theme[] = [
     "light",
@@ -94,39 +95,19 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
           </div>
         </SettingsSection>
 
-        {/* <SettingsSection
-          title="اندازه‌ی متن"
-          icon={Type}
-        >
+        <SettingsSection title="اندازه‌ی متن" icon={Type}>
           <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
-            {TEXT_SCALES.map(
-              (scale) => (
-                <OptionButton
-                  key={scale}
-                  active={
-                    textScale ===
-                    scale
-                  }
-                  label={
-                    TEXT_SCALE_META[
-                      scale
-                    ].label
-                  }
-                  description={
-                    TEXT_SCALE_META[
-                      scale
-                    ].description
-                  }
-                  onClick={() =>
-                    setTextScale(
-                      scale,
-                    )
-                  }
-                />
-              ),
-            )}
+            {TEXT_SCALES.map((scale) => (
+              <OptionButton
+                key={scale}
+                active={textScale === scale}
+                label={TEXT_SCALE_META[scale].label}
+                description={TEXT_SCALE_META[scale].description}
+                onClick={() => setTextScale(scale)}
+              />
+            ))}
           </div>
-        </SettingsSection> */}
+        </SettingsSection>
 
         <SettingsSection title="مشارکت‌کنندگان" icon={Users}>
           <Contributors />
