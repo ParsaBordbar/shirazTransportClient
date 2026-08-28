@@ -1,0 +1,50 @@
+{
+  "id": "dark",
+  "name": "تاریک",
+  "mode": "dark",
+  "mapFilter": "map-duotone-dark",
+  "mapURL": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  "meta": {
+    "description": "آبی نیمه‌شب",
+    "author": "Default",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#0a1628",
+    "accent": "#7aa2f7",
+    "accentSoft": "#a5c0fa",
+    "text": {
+      "primary": "#eef2f8",
+      "secondary": "#9fb3cc"
+    },
+    "surface": {
+      "background": "rgba(24, 54, 100, 0.3)",
+      "backgroundHover": "rgba(24, 54, 100, 0.45)",
+      "border": "rgba(122, 162, 247, 0.35)",
+      "shadow": "0 8px 24px rgba(15, 32, 58, 0.12)"
+    },
+    "chip": {
+      "background": "rgba(24, 54, 100, 0.6)"
+    },
+    "background": "rgba(24, 54, 100, 0.05)",
+    "route": {
+      "start": "#0072b2",
+      "end": "#d55e00",
+      "full": "#56b4e9",
+      "segment": "#e69f00"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#7aa2f7",
+      "light": "#a5c0fa",
+      "dark": "#4d78c8",
+      "contrastText": "#0a1628"
+    },
+    "secondary": {
+      "main": "#6ee7c8",
+      "contrastText": "#0a1628"
+    },
+    "divider": "rgba(122,162,247,0.18)"
+  }
+}

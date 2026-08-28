@@ -1,11 +1,21 @@
 import { Palette, Type, Users } from "lucide-react";
-import { THEMES, THEME_META, useThemeApp } from "../themes/themeState";
+
 import {
-  TEXT_SCALES,
-  TEXT_SCALE_META,
-  useAccessibility,
-} from "../themes/accessibilityState";
-import SettingsSection, { OptionButton } from "./SettingsSection";
+  THEMES,
+  useThemeApp,
+  type Theme,
+} from "../themes/ThemeContext";
+
+// import {
+//   TEXT_SCALES,
+//   TEXT_SCALE_META,
+//   useAccessibility,
+// } from "../themes/AccessibilityContext";
+
+import SettingsSection, {
+  OptionButton,
+} from "./SettingsSection";
+
 import Contributors from "./Contributors";
 import ModalTheme from "../Modal";
 
@@ -14,14 +24,34 @@ interface SettingsModalProps {
   onClose: () => void;
 }
 
-export default function SettingsModal({ open, onClose }: SettingsModalProps) {
-  const { theme, setTheme, meta } = useThemeApp();
+export default function SettingsModal({
+  open,
+  onClose,
+}: SettingsModalProps) {
+  const {
+    theme,
+    setTheme,
+  } = useThemeApp();
 
-  const { textScale, setTextScale } = useAccessibility();
+  // const {
+  //   textScale,
+  //   setTextScale,
+  // } = useAccessibility();
+
+  const themes: Theme[] = [
+    "light",
+    "dark",
+    "gta",
+    "persepolis",
+    "watchdogs",
+    "cyberpunk",
+  ];
 
   return (
     <ModalTheme.Glass
-      style={{ padding: "20px" }}
+      style={{
+        padding: "20px",
+      }}
       size="sm"
       open={open}
       onClose={onClose}
@@ -38,102 +68,108 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
           </p>
         </div>
 
-        <SettingsSection title={`ظاهر — ${meta.label}`} icon={Palette}>
+        <SettingsSection
+          title={`ظاهر — ${THEMES[theme].name}`}
+          icon={Palette}
+        >
           <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:gap-2">
-            {THEMES.map((value) => {
-              const { label, description, swatch } = THEME_META[value];
+            {themes.map(
+              (themeId) => {
+                const value =
+                  THEMES[themeId];
 
-              return (
+                return (
+                  <OptionButton
+                    key={value.id}
+                    active={
+                      theme ===
+                      themeId
+                    }
+                    label={
+                      value.name
+                    }
+                    description={
+                      value.meta
+                        .description
+                    }
+                    onClick={() =>
+                      setTheme(
+                        themeId,
+                      )
+                    }
+                    swatch={
+                      <div
+                        aria-hidden="true"
+                        className="flex shrink-0 items-center gap-1"
+                      >
+                        <span
+                          className="inline-block size-4 shrink-0 rounded-full sm:size-6"
+                          style={{
+                            background:
+                              value
+                                .colors
+                                .appBg,
+                          }}
+                        />
+
+                        <span
+                          className="inline-block size-4 shrink-0 rounded-full sm:size-6"
+                          style={{
+                            background:
+                              value
+                                .colors
+                                .accent,
+                          }}
+                        />
+                      </div>
+                    }
+                  />
+                );
+              },
+            )}
+          </div>
+        </SettingsSection>
+
+        {/* <SettingsSection
+          title="اندازه‌ی متن"
+          icon={Type}
+        >
+          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
+            {TEXT_SCALES.map(
+              (scale) => (
                 <OptionButton
-                  key={value}
-                  active={theme === value}
-                  label={label}
-                  description={description}
-                  onClick={() => setTheme(value)}
-                  swatch={
-                    <div
-                      aria-hidden="true"
-                      className="flex shrink-0 items-center gap-1"
-                    >
-                      <span
-                        className="inline-block size-4 shrink-0 rounded-full sm:size-6"
-                        style={{
-                          background: swatch[0],
-                        }}
-                      />
-                      <span
-                        className="inline-block size-4 shrink-0 rounded-full sm:size-6"
-                        style={{
-                          background: swatch[1],
-                        }}
-                      />
-                    </div>
+                  key={scale}
+                  active={
+                    textScale ===
+                    scale
+                  }
+                  label={
+                    TEXT_SCALE_META[
+                      scale
+                    ].label
+                  }
+                  description={
+                    TEXT_SCALE_META[
+                      scale
+                    ].description
+                  }
+                  onClick={() =>
+                    setTextScale(
+                      scale,
+                    )
                   }
                 />
-              );
-            })}
-          </div>
-        </SettingsSection>
-
-        {/* <SettingsSection title="کوررنگی" icon={Eye}>
-          <p className="px-4 pb-3 text-right text-[0.7rem] text-black/60 sm:px-5 dark:text-[#9fb3cc]">
-            رنگ‌های نقشه اصلاح می‌شوند و مبدا و مقصد علاوه بر رنگ، با شکل هم
-            متمایز می‌شوند.
-          </p>
-
-          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:gap-2">
-            {COLOR_VISION_MODES.map((mode) => (
-              <OptionButton
-                key={mode}
-                active={colorVision === mode}
-                label={COLOR_VISION_META[mode].label}
-                description={COLOR_VISION_META[mode].description}
-                onClick={() => setColorVision(mode)}
-              />
-            ))}
+              ),
+            )}
           </div>
         </SettingsSection> */}
 
-        <SettingsSection title="اندازه‌ی متن" icon={Type}>
-          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
-            {TEXT_SCALES.map((scale) => (
-              <OptionButton
-                key={scale}
-                active={textScale === scale}
-                label={TEXT_SCALE_META[scale].label}
-                description={TEXT_SCALE_META[scale].description}
-                onClick={() => setTextScale(scale)}
-              />
-            ))}
-          </div>
-        </SettingsSection>
-
-        {/* <SettingsSection title="کم‌بینایی" icon={Contrast}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-4 sm:gap-2">
-            <ToggleRow
-              label="کنتراست بالا"
-              description="حذف شیشه‌ای بودن و پررنگ کردن مرزها"
-              checked={highContrast}
-              onChange={setHighContrast}
-            />
-
-            <ToggleRow
-              label="خط بریل فارسی"
-              description="نمایش متن‌ها با نویسه‌های بریل"
-              checked={braille}
-              onChange={setBraille}
-            />
-          </div>
-        </SettingsSection> */}
-
-        <SettingsSection title="مشارکت‌کنندگان" icon={Users}>
+        <SettingsSection
+          title="مشارکت‌کنندگان"
+          icon={Users}
+        >
           <Contributors />
         </SettingsSection>
-
-        {/* <p className="flex flex-row-reverse items-center gap-2 px-1 text-right text-[0.7rem] text-black/50 dark:text-[#9fb3cc]">
-          <Accessibility className="size-3.5 shrink-0" />
-          این تنظیمات مستقل از پوسته ذخیره می‌شوند.
-        </p> */}
       </div>
     </ModalTheme.Glass>
   );

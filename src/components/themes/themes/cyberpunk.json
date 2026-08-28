@@ -1,0 +1,52 @@
+{
+  "id": "cyberpunk",
+  "name": "سایبرپانک",
+  "mode": "dark",
+  "mapFilter": "map-duotone-cyberpunk",
+  "mapURL": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  "meta": {
+    "description": "خیابان‌های طلایی",
+    "author": "Default",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#0a1628",
+    "accent": "#d6b352",
+    "accentSoft": "#e3c877",
+    "text": {
+      "primary": "#eef2f8",
+      "secondary": "#9fb3cc"
+    },
+    "surface": {
+      "background": "rgba(24, 54, 100, 0.3)",
+      "backgroundHover": "rgba(24, 54, 100, 0.45)",
+      "border": "rgba(214,179,82,0.28)",
+      "shadow": "0 8px 24px rgba(15,32,58,0.18)"
+    },
+    "chip": {
+      "background": "rgba(214,179,82,0.14)"
+    },
+    "background": "rgba(214,179,82,0.05)",
+    "route": {
+      "start": "#d6b352",
+      "end": "#7aa2f7",
+      "full": "#7aa2f7",
+      "segment": "#e3c877"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#d6b352",
+      "light": "#e3c877",
+      "dark": "#a8873a",
+      "contrastText": "#0a1628"
+    },
+    "secondary": {
+      "main": "#7aa2f7",
+      "light": "#a5c0fa",
+      "dark": "#4d78c8",
+      "contrastText": "#0a1628"
+    },
+    "divider": "rgba(214,179,82,0.16)"
+  }
+}

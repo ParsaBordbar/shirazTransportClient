@@ -1,0 +1,52 @@
+{
+  "id": "watchdogs",
+  "name": "واچ‌داگز",
+  "mode": "dark",
+  "mapFilter": "map-duotone-watchdogs",
+  "mapURL": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  "meta": {
+    "description": "شهر خاکستری، نشانگرهای آبی",
+    "author": "Default",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#1a1d1f",
+    "accent": "#3f8fd0",
+    "accentSoft": "#79c0f5",
+    "text": {
+      "primary": "#e9edef",
+      "secondary": "#93a1a8"
+    },
+    "surface": {
+      "background": "rgba(38, 43, 47, 0.72)",
+      "backgroundHover": "rgba(38, 43, 47, 0.88)",
+      "border": "rgba(63,143,208,0.22)",
+      "shadow": "0 8px 24px rgba(0,0,0,0.2)"
+    },
+    "chip": {
+      "background": "rgba(63,143,208,0.18)"
+    },
+    "background": "rgba(63,143,208,0.05)",
+    "route": {
+      "start": "#3f8fd0",
+      "end": "#79c0f5",
+      "full": "#3f8fd0",
+      "segment": "#79c0f5"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#3f8fd0",
+      "light": "#79c0f5",
+      "dark": "#2b6ba3",
+      "contrastText": "#f2f6f8"
+    },
+    "secondary": {
+      "main": "#f2f2f2",
+      "light": "#ffffff",
+      "dark": "#c7c7c7",
+      "contrastText": "#1a1d1f"
+    },
+    "divider": "rgba(63,143,208,0.22)"
+  }
+}

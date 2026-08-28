@@ -2,7 +2,6 @@ import { memo, useEffect, useMemo, useState } from "react";
 import { Marker } from "react-leaflet";
 import type { LatLngExpression } from "leaflet";
 import { getIcons } from "../../constants/mapIcons";
-import { useThemeApp } from "../themes/themeState";
 import { useAccessibility } from "../themes/accessibilityState";
 import {
   getActiveSchedule,
@@ -10,6 +9,7 @@ import {
   getScheduleProgress,
 } from "../../utils/schedule";
 import { getPointAtProgress } from "../../utils/geometry";
+import { useThemeApp } from "../themes/ThemeContext";
 
 interface BusOnRouteProps {
   path: LatLngExpression[];

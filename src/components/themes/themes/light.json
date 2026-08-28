@@ -1,0 +1,52 @@
+{
+  "id": "light",
+  "name": "روشن",
+  "mode": "light",
+  "mapFilter": null,
+  "mapURL": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "meta": {
+    "description": "پس‌زمینه روشن",
+    "author": "Default",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#f8fafc",
+    "accent": "#6366f1",
+    "accentSoft": "#818cf8",
+    "text": {
+      "primary": "#111827",
+      "secondary": "#6b7280"
+    },
+    "surface": {
+      "background": "rgba(255, 255, 255, 0.72)",
+      "backgroundHover": "rgba(255, 255, 255, 0.9)",
+      "border": "rgba(15, 23, 42, 0.12)",
+      "shadow": "0 8px 24px rgba(15, 23, 42, 0.08)"
+    },
+    "chip": {
+      "background": "rgba(99, 102, 241, 0.1)"
+    },
+    "background": "rgba(99, 102, 241, 0.04)",
+    "route": {
+      "start": "#0072b2",
+      "end": "#d55e00",
+      "full": "#56b4e9",
+      "segment": "#e69f00"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#6366f1",
+      "light": "#818cf8",
+      "dark": "#4f46e5",
+      "contrastText": "#ffffff"
+    },
+    "secondary": {
+      "main": "#8b5cf6",
+      "light": "#a78bfa",
+      "dark": "#7c3aed",
+      "contrastText": "#ffffff"
+    },
+    "divider": "rgba(15,23,42,0.12)"
+  }
+}

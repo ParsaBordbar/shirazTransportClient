@@ -1,0 +1,52 @@
+{
+  "id": "persepolis",
+  "name": "تخت‌جمشید",
+  "mode": "light",
+  "mapFilter": "map-persepolis",
+  "mapURL": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "meta": {
+    "description": "سنگ‌آهک و لاجورد",
+    "author": "Default",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#e6d8b8",
+    "accent": "#1f4e8c",
+    "accentSoft": "#3d72b8",
+    "text": {
+      "primary": "#3b2f1e",
+      "secondary": "#6d5a3f"
+    },
+    "surface": {
+      "background": "rgba(245, 236, 216, 0.72)",
+      "backgroundHover": "rgba(245, 236, 216, 0.92)",
+      "border": "rgba(59, 47, 30, 0.22)",
+      "shadow": "0 8px 24px rgba(59, 47, 30, 0.1)"
+    },
+    "chip": {
+      "background": "rgba(200, 151, 63, 0.15)"
+    },
+    "background": "rgba(200, 151, 63, 0.06)",
+    "route": {
+      "start": "#1f4e8c",
+      "end": "#c8973f",
+      "full": "#3d72b8",
+      "segment": "#c8973f"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#1f4e8c",
+      "light": "#3d72b8",
+      "dark": "#153761",
+      "contrastText": "#f5ecd8"
+    },
+    "secondary": {
+      "main": "#c8973f",
+      "light": "#dfb86a",
+      "dark": "#9e722b",
+      "contrastText": "#2b2115"
+    },
+    "divider": "rgba(59,47,30,0.22)"
+  }
+}
