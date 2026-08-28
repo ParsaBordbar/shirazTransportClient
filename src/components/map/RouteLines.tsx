@@ -29,13 +29,7 @@ interface RouteLinesProps {
 }
 
 function RouteLines({ routes, scheduleData, isReversed }: RouteLinesProps) {
-  const { theme } = useThemeApp();
-  const { colorVision, highContrast } = useAccessibility();
-
-  const colors =
-    colorVision === "none"
-      ? (LINE_COLORS[theme] ?? LINE_COLORS.light)
-      : COLOR_SAFE_LINE;
+  const { highContrast } = useAccessibility();
 
   // Hoisted to module constants so the weight pair keeps a stable identity and
   // PathLine's effect does not tear down and re-add the polyline each render.
