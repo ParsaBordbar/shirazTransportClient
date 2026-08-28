@@ -12,7 +12,11 @@ import SettingsSection, { OptionButton } from "./SettingsSection";
 
 import Contributors from "./Contributors";
 import ModalTheme from "../Modal";
-import { TEXT_SCALE_META, TEXT_SCALES, useAccessibility } from "../themes/accessibilityState";
+import {
+  TEXT_SCALE_META,
+  TEXT_SCALES,
+  useAccessibility,
+} from "../themes/accessibilityState";
 
 interface SettingsModalProps {
   open: boolean;
@@ -22,10 +26,7 @@ interface SettingsModalProps {
 export default function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { theme, setTheme } = useThemeApp();
 
-  const {
-    textScale,
-    setTextScale,
-  } = useAccessibility();
+  const { textScale, setTextScale } = useAccessibility();
 
   const themes: Theme[] = [
     "light",
