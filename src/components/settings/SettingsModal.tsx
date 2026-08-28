@@ -1,10 +1,6 @@
-import { Palette, Type, Users } from "lucide-react";
+import { Palette, Users } from "lucide-react";
 
-import {
-  THEMES,
-  useThemeApp,
-  type Theme,
-} from "../themes/ThemeContext";
+import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 
 // import {
 //   TEXT_SCALES,
@@ -12,9 +8,7 @@ import {
 //   useAccessibility,
 // } from "../themes/AccessibilityContext";
 
-import SettingsSection, {
-  OptionButton,
-} from "./SettingsSection";
+import SettingsSection, { OptionButton } from "./SettingsSection";
 
 import Contributors from "./Contributors";
 import ModalTheme from "../Modal";
@@ -24,14 +18,8 @@ interface SettingsModalProps {
   onClose: () => void;
 }
 
-export default function SettingsModal({
-  open,
-  onClose,
-}: SettingsModalProps) {
-  const {
-    theme,
-    setTheme,
-  } = useThemeApp();
+export default function SettingsModal({ open, onClose }: SettingsModalProps) {
+  const { theme, setTheme } = useThemeApp();
 
   // const {
   //   textScale,
@@ -68,65 +56,41 @@ export default function SettingsModal({
           </p>
         </div>
 
-        <SettingsSection
-          title={`ظاهر — ${THEMES[theme].name}`}
-          icon={Palette}
-        >
+        <SettingsSection title={`ظاهر — ${THEMES[theme].name}`} icon={Palette}>
           <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:gap-2">
-            {themes.map(
-              (themeId) => {
-                const value =
-                  THEMES[themeId];
+            {themes.map((themeId) => {
+              const value = THEMES[themeId];
 
-                return (
-                  <OptionButton
-                    key={value.id}
-                    active={
-                      theme ===
-                      themeId
-                    }
-                    label={
-                      value.name
-                    }
-                    description={
-                      value.meta
-                        .description
-                    }
-                    onClick={() =>
-                      setTheme(
-                        themeId,
-                      )
-                    }
-                    swatch={
-                      <div
-                        aria-hidden="true"
-                        className="flex shrink-0 items-center gap-1"
-                      >
-                        <span
-                          className="inline-block size-4 shrink-0 rounded-full sm:size-6"
-                          style={{
-                            background:
-                              value
-                                .colors
-                                .appBg,
-                          }}
-                        />
+              return (
+                <OptionButton
+                  key={value.id}
+                  active={theme === themeId}
+                  label={value.name}
+                  description={value.meta.description}
+                  onClick={() => setTheme(themeId)}
+                  swatch={
+                    <div
+                      aria-hidden="true"
+                      className="flex shrink-0 items-center gap-1"
+                    >
+                      <span
+                        className="inline-block size-4 shrink-0 rounded-full sm:size-6"
+                        style={{
+                          background: value.colors.appBg,
+                        }}
+                      />
 
-                        <span
-                          className="inline-block size-4 shrink-0 rounded-full sm:size-6"
-                          style={{
-                            background:
-                              value
-                                .colors
-                                .accent,
-                          }}
-                        />
-                      </div>
-                    }
-                  />
-                );
-              },
-            )}
+                      <span
+                        className="inline-block size-4 shrink-0 rounded-full sm:size-6"
+                        style={{
+                          background: value.colors.accent,
+                        }}
+                      />
+                    </div>
+                  }
+                />
+              );
+            })}
           </div>
         </SettingsSection>
 
@@ -164,10 +128,7 @@ export default function SettingsModal({
           </div>
         </SettingsSection> */}
 
-        <SettingsSection
-          title="مشارکت‌کنندگان"
-          icon={Users}
-        >
+        <SettingsSection title="مشارکت‌کنندگان" icon={Users}>
           <Contributors />
         </SettingsSection>
       </div>

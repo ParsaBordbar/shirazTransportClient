@@ -16,23 +16,12 @@ import ColorVisionFilters from "./components/themes/ColorVisionFilters";
 import MapFilters from "./components/map/MapFilters";
 import BottomPanel from "./components/BottomPanel";
 
-function MuiThemeProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+function MuiThemeProvider({ children }: { children: React.ReactNode }) {
   const { theme } = useThemeApp();
 
-  const muiTheme = useMemo(
-    () => getTheme(theme),
-    [theme],
-  );
-  console.log(muiTheme)
-  return (
-    <ThemeProvider theme={muiTheme}>
-      {children}
-    </ThemeProvider>
-  );
+  const muiTheme = useMemo(() => getTheme(theme), [theme]);
+  console.log(muiTheme);
+  return <ThemeProvider theme={muiTheme}>{children}</ThemeProvider>;
 }
 
 export default function AppProviders() {

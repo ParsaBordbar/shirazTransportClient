@@ -1,5 +1,5 @@
 import { memo, useCallback, useState } from "react";
-import { Menu, MenuItem, useTheme } from "@mui/material";
+import { Menu, MenuItem } from "@mui/material";
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown } from "lucide-react";
 
@@ -46,8 +46,9 @@ const StationSelector = memo(function StationSelector({
         </span>
 
         <ChevronDown
-          className={`size-4 md:size-5 transition-all dark:text-white text-black/40 ${open ? "rotate-180" : "rotate-0"
-            }`}
+          className={`size-4 md:size-5 transition-all dark:text-white text-black/40 ${
+            open ? "rotate-180" : "rotate-0"
+          }`}
         />
       </div>
 

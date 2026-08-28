@@ -52,13 +52,9 @@ export const applyTheme = (theme: Theme) => {
 };
 
 export const useThemeApp = () => {
-  const [theme, setThemeState] =
-    useState<Theme>(getInitialTheme);
+  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
 
-  const themeDefinition = useMemo(
-    () => getThemeDefinition(theme),
-    [theme],
-  );
+  const themeDefinition = useMemo(() => getThemeDefinition(theme), [theme]);
 
   useEffect(() => {
     applyTheme(theme);

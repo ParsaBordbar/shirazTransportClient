@@ -1,8 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  THEMES,
-  useThemeApp,
-} from "../components/themes/ThemeContext";
+import { THEMES, useThemeApp } from "../components/themes/ThemeContext";
 
 const imgStyle: React.CSSProperties = {
   position: "fixed",
@@ -24,7 +21,7 @@ const srcSet = (variant: Variant) =>
 const ShirazBackground = () => {
   const { theme } = useThemeApp();
 
-  const active: Variant = THEMES[theme].mode == 'dark' ? "night" : "day";
+  const active: Variant = THEMES[theme].mode == "dark" ? "night" : "day";
 
   const [loaded, setLoaded] = useState<Variant[]>([active]);
 

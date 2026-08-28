@@ -1,35 +1,18 @@
-import {
-  Fragment,
-  useCallback,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import {
-  MapContainer,
-  TileLayer,
-} from "react-leaflet";
+import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "../fix-leaflet-icon";
 import type { LatLngExpression } from "leaflet";
-import {
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { useMediaQuery, useTheme } from "@mui/material";
 
 import useGetStations from "../hooks/useGetStations";
 import useGetSchedule from "../hooks/useGetSchedule";
 import { useMetroRoute } from "../hooks/useMetroRoute";
 
-import {
-  THEMES,
-  useThemeApp,
-} from "../components/themes/ThemeContext";
+import { useThemeApp } from "../components/themes/ThemeContext";
 
-import Skeleton, {
-  RouteFallback,
-} from "../components/Skeleton";
+import Skeleton, { RouteFallback } from "../components/Skeleton";
 
 import DistanceInfo from "../components/map/DistanceInfo";
 import StationPicker from "../components/map/StationPicker";
@@ -40,10 +23,7 @@ import FlyToStation from "../components/map/FlyToStation";
 
 import { stationToLatLng } from "../utils/station";
 
-const SHIRAZ_CENTER: LatLngExpression = [
-  29.5918,
-  52.5837,
-];
+const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
 
 interface ThemeMapContentProps {
   themeVersion: number;
@@ -86,9 +66,7 @@ function ThemeMapContent({
 
       <BoundaryRestrictor />
 
-      <FlyToStation
-        position={focusPosition}
-      />
+      <FlyToStation position={focusPosition} />
 
       <StationMarkers
         stations={stations}
@@ -109,22 +87,11 @@ function ThemeMapContent({
 }
 
 export default function MetroMap() {
-  const {
-    theme: currentTheme,
-    themeData,
-    themeVersion,
-  } = useThemeApp();
+  const { theme: currentTheme, themeData, themeVersion } = useThemeApp();
 
+  const tileUrl = themeData.mapURL;
 
-  const tileUrl =
-    themeData.mapURL;
-
-  const {
-    data: stations,
-    fetchStations,
-    error,
-    loading,
-  } = useGetStations();
+  const { data: stations, fetchStations, error, loading } = useGetStations();
 
   const {
     data: scheduleData,
@@ -139,58 +106,29 @@ export default function MetroMap() {
     setStartIndex,
     setEndIndex,
     isReversed,
-  } = useMetroRoute(
-    stations,
-    fetchSchedule,
-  );
+  } = useMetroRoute(stations, fetchSchedule);
 
-  const [
-    focusPosition,
-    setFocusPosition,
-  ] = useState<LatLngExpression | null>(
+  const [focusPosition, setFocusPosition] = useState<LatLngExpression | null>(
     null,
   );
 
-  const [
-    searchParams,
-    setSearchParams,
-  ] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const requestedStationId =
-    searchParams.get("station");
+  const requestedStationId = searchParams.get("station");
 
   const muiTheme = useTheme();
 
-  const isOverMd = useMediaQuery(
-    muiTheme.breakpoints.up("md"),
-  );
+  const isOverMd = useMediaQuery(muiTheme.breakpoints.up("md"));
 
   useEffect(() => {
-    console.log(
-      "Theme changed:",
-      currentTheme,
-    );
+    console.log("Theme changed:", currentTheme);
 
-    console.log(
-      "Theme version:",
-      themeVersion,
-    );
+    console.log("Theme version:", themeVersion);
 
-    console.log(
-      "Theme data:",
-      themeData,
-    );
+    console.log("Theme data:", themeData);
 
-    console.log(
-      "MUI theme:",
-      muiTheme,
-    );
-  }, [
-    currentTheme,
-    themeVersion,
-    themeData,
-    muiTheme,
-  ]);
+    console.log("MUI theme:", muiTheme);
+  }, [currentTheme, themeVersion, themeData, muiTheme]);
 
   const handleSetStart = useCallback(
     (index: number) => {
@@ -200,11 +138,7 @@ export default function MetroMap() {
 
       setStartIndex(index);
     },
-    [
-      endIndex,
-      setEndIndex,
-      setStartIndex,
-    ],
+    [endIndex, setEndIndex, setStartIndex],
   );
 
   const handleSetEnd = useCallback(
@@ -215,11 +149,7 @@ export default function MetroMap() {
 
       setEndIndex(index);
     },
-    [
-      startIndex,
-      setStartIndex,
-      setEndIndex,
-    ],
+    [startIndex, setStartIndex, setEndIndex],
   );
 
   useEffect(() => {
@@ -227,17 +157,12 @@ export default function MetroMap() {
   }, [fetchStations]);
 
   useEffect(() => {
-    if (
-      !requestedStationId ||
-      stations.length === 0
-    ) {
+    if (!requestedStationId || stations.length === 0) {
       return;
     }
 
     const index = stations.findIndex(
-      (station) =>
-        String(station.id) ===
-        requestedStationId,
+      (station) => String(station.id) === requestedStationId,
     );
 
     if (index === -1) {
@@ -246,40 +171,21 @@ export default function MetroMap() {
 
     setStartIndex(index);
 
-    setFocusPosition(
-      stationToLatLng(
-        stations[index],
-      ),
-    );
+    setFocusPosition(stationToLatLng(stations[index]));
 
-    setSearchParams(
-      {},
-      { replace: true },
-    );
-  }, [
-    requestedStationId,
-    stations,
-    setStartIndex,
-    setSearchParams,
-  ]);
+    setSearchParams({}, { replace: true });
+  }, [requestedStationId, stations, setStartIndex, setSearchParams]);
 
   const distanceInfo = useMemo(
     () => (
       <DistanceInfo
         scheduleData={scheduleData}
-        scheduleLoading={
-          scheduleLoading
-        }
+        scheduleLoading={scheduleLoading}
         startIndex={startIndex}
         endIndex={endIndex}
       />
     ),
-    [
-      scheduleData,
-      scheduleLoading,
-      startIndex,
-      endIndex,
-    ],
+    [scheduleData, scheduleLoading, startIndex, endIndex],
   );
 
   const stationPicker = useMemo(
@@ -287,37 +193,21 @@ export default function MetroMap() {
       <StationPicker
         startIndex={startIndex}
         endIndex={endIndex}
-        onStartChange={
-          setStartIndex
-        }
-        onEndChange={
-          setEndIndex
-        }
+        onStartChange={setStartIndex}
+        onEndChange={setEndIndex}
         stations={stations}
       />
     ),
-    [
-      startIndex,
-      endIndex,
-      stations,
-      setStartIndex,
-      setEndIndex,
-    ],
+    [startIndex, endIndex, stations, setStartIndex, setEndIndex],
   );
 
   if (error) {
-    return (
-      <p className="text-red text-center">
-        Error: {error}
-      </p>
-    );
+    return <p className="text-red text-center">Error: {error}</p>;
   }
 
   return (
     <>
-      {loading && (
-        <RouteFallback />
-      )}
+      {loading && <RouteFallback />}
 
       <div className="absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-3xl">
         {loading ? (
@@ -343,33 +233,19 @@ export default function MetroMap() {
         >
           <ThemeMapContent
             key={themeVersion}
-            themeVersion={
-              themeVersion
-            }
-            currentTheme={
-              currentTheme
-            }
+            themeVersion={themeVersion}
+            currentTheme={currentTheme}
             tileUrl={tileUrl}
             stations={stations}
             startIndex={startIndex}
             endIndex={endIndex}
             isOverMd={isOverMd}
-            onSetStart={
-              handleSetStart
-            }
-            onSetEnd={
-              handleSetEnd
-            }
-            focusPosition={
-              focusPosition
-            }
+            onSetStart={handleSetStart}
+            onSetEnd={handleSetEnd}
+            focusPosition={focusPosition}
             routes={routes}
-            scheduleData={
-              scheduleData
-            }
-            isReversed={
-              isReversed
-            }
+            scheduleData={scheduleData}
+            isReversed={isReversed}
           />
         </MapContainer>
       </div>

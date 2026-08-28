@@ -26,9 +26,7 @@ interface ThemeContextValue {
   themeVersion: number;
 }
 
-const ThemeContext = createContext<ThemeContextValue | undefined>(
-  undefined,
-);
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const getInitialTheme = (): Theme => {
   if (typeof window === "undefined") {
@@ -37,10 +35,7 @@ const getInitialTheme = (): Theme => {
 
   const storedTheme = localStorage.getItem(STORAGE_KEY);
 
-  if (
-    storedTheme &&
-    THEME_NAMES.includes(storedTheme as Theme)
-  ) {
+  if (storedTheme && THEME_NAMES.includes(storedTheme as Theme)) {
     return storedTheme as Theme;
   }
 
@@ -60,66 +55,41 @@ export const applyTheme = (theme: Theme) => {
 
   const variables = getThemeCSSVariables(theme);
 
-  Object.entries(variables).forEach(
-    ([property, value]) => {
-      if (value !== undefined) {
-        root.style.setProperty(
-          property,
-          String(value),
-        );
-      }
-    },
-  );
+  Object.entries(variables).forEach(([property, value]) => {
+    if (value !== undefined) {
+      root.style.setProperty(property, String(value));
+    }
+  });
 
   root.style.colorScheme = definition.mode;
 
-  localStorage.setItem(
-    STORAGE_KEY,
-    theme,
-  );
+  localStorage.setItem(STORAGE_KEY, theme);
 };
 
-export function ThemeProviderMode({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  const [theme, setThemeState] =
-    useState<Theme>(getInitialTheme);
+export function ThemeProviderMode({ children }: { children: ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
 
-  const [themeVersion, setThemeVersion] =
-    useState(0);
+  const [themeVersion, setThemeVersion] = useState(0);
 
-  const themeDefinition = useMemo(
-    () => getThemeDefinition(theme),
-    [theme],
-  );
+  const themeDefinition = useMemo(() => getThemeDefinition(theme), [theme]);
 
-  const themeData = useMemo(
-    () => THEMES[theme],
-    [theme],
-  );
+  const themeData = useMemo(() => THEMES[theme], [theme]);
 
-  const setTheme = useCallback(
-    (nextTheme: Theme) => {
-      if (!THEME_NAMES.includes(nextTheme)) {
-        return;
+  const setTheme = useCallback((nextTheme: Theme) => {
+    if (!THEME_NAMES.includes(nextTheme)) {
+      return;
+    }
+
+    setThemeState((previousTheme) => {
+      if (previousTheme === nextTheme) {
+        return previousTheme;
       }
 
-      setThemeState((previousTheme) => {
-        if (previousTheme === nextTheme) {
-          return previousTheme;
-        }
-        
-        return nextTheme;
-      });
+      return nextTheme;
+    });
 
-      setThemeVersion(
-        (version) => version + 1,
-      );
-    },
-    [],
-  );
+    setThemeVersion((version) => version + 1);
+  }, []);
 
   useEffect(() => {
     applyTheme(theme);
@@ -133,19 +103,11 @@ export function ThemeProviderMode({
       themeData,
       themeVersion,
     }),
-    [
-      theme,
-      setTheme,
-      themeDefinition,
-      themeData,
-      themeVersion,
-    ],
+    [theme, setTheme, themeDefinition, themeData, themeVersion],
   );
 
   return (
-    <ThemeContext.Provider value={value}>
-      {children}
-    </ThemeContext.Provider>
+    <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
 
@@ -153,9 +115,7 @@ export function useThemeApp() {
   const context = useContext(ThemeContext);
 
   if (!context) {
-    throw new Error(
-      "useThemeApp must be used inside ThemeProviderMode",
-    );
+    throw new Error("useThemeApp must be used inside ThemeProviderMode");
   }
 
   return context;
