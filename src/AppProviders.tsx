@@ -2,10 +2,15 @@ import { useMemo } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import { BrowserRouter } from "react-router-dom";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
+
 import App from "./App";
 import { getTheme } from "./theme";
-import { ThemeProviderMode } from "./components/themes/ThemeContext";
-import { useThemeApp } from "./components/themes/themeState";
+
+import {
+  ThemeProviderMode,
+  useThemeApp,
+} from "./components/themes/ThemeContext";
+
 import { AccessibilityProvider } from "./components/themes/AccessibilityContext";
 import ColorVisionFilters from "./components/themes/ColorVisionFilters";
 import MapFilters from "./components/map/MapFilters";
@@ -14,10 +19,8 @@ import BottomPanel from "./components/BottomPanel";
 function MuiThemeProvider({ children }: { children: React.ReactNode }) {
   const { theme } = useThemeApp();
 
-  // getTheme builds a full MUI theme object; without memoising, every render
-  // of this provider hands a new theme identity to the entire component tree.
   const muiTheme = useMemo(() => getTheme(theme), [theme]);
-
+  console.log(muiTheme);
   return <ThemeProvider theme={muiTheme}>{children}</ThemeProvider>;
 }
 
@@ -37,11 +40,15 @@ export default function AppProviders() {
                   autoHideDelay: 300,
                 },
               }}
-              style={{ height: "100vh" }}
+              style={{
+                height: "100vh",
+              }}
               defer
+              id="map-gta"
             >
               <App />
             </OverlayScrollbarsComponent>
+
             <BottomPanel />
           </BrowserRouter>
         </MuiThemeProvider>

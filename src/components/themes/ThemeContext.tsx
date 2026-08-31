@@ -1,45 +1,132 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { THEME_META, ThemeContext, isTheme, type Theme } from "./themeState";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
-export function ThemeProviderMode({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(() => {
-    const saved = localStorage.getItem("theme");
+import {
+  THEME_NAMES,
+  THEMES,
+  getThemeCSSVariables,
+  getThemeDefinition,
+  type Theme,
+} from "./themeRegistry";
 
-    if (isTheme(saved)) return saved;
+const STORAGE_KEY = "theme";
 
-    return window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light";
+interface ThemeContextValue {
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
+  themeDefinition: ReturnType<typeof getThemeDefinition>;
+  themeData: (typeof THEMES)[Theme];
+  themeVersion: number;
+}
+
+const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+
+const getInitialTheme = (): Theme => {
+  if (typeof window === "undefined") {
+    return "light";
+  }
+
+  const storedTheme = localStorage.getItem(STORAGE_KEY);
+
+  if (storedTheme && THEME_NAMES.includes(storedTheme as Theme)) {
+    return storedTheme as Theme;
+  }
+
+  return "light";
+};
+
+export const applyTheme = (theme: Theme) => {
+  if (typeof document === "undefined") {
+    return;
+  }
+
+  const root = document.documentElement;
+  const definition = getThemeDefinition(theme);
+
+  root.classList.remove(...THEME_NAMES);
+  root.classList.add(theme);
+
+  root.setAttribute("data-theme", theme);
+
+  const variables = getThemeCSSVariables(theme);
+
+  Object.entries(variables).forEach(([property, value]) => {
+    if (value !== undefined) {
+      root.style.setProperty(property, String(value));
+    }
   });
 
-  const meta = THEME_META[theme];
+  root.style.colorScheme = definition.mode;
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
+  localStorage.setItem(STORAGE_KEY, theme);
+};
 
-    document.documentElement.classList.toggle("dark", meta.isDark);
+export function ThemeProviderMode({ children }: { children: ReactNode }) {
+  const [theme, setThemeState] = useState<Theme>(getInitialTheme);
 
-    localStorage.setItem("theme", theme);
-  }, [theme, meta.isDark]);
+  const [themeVersion, setThemeVersion] = useState(0);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((current) => (THEME_META[current].isDark ? "light" : "dark"));
+  const themeDefinition = useMemo(() => getThemeDefinition(theme), [theme]);
+
+  const themeData = useMemo(() => THEMES[theme], [theme]);
+
+  const setTheme = useCallback((nextTheme: Theme) => {
+    if (!THEME_NAMES.includes(nextTheme)) {
+      return;
+    }
+
+    setThemeState((previousTheme) => {
+      if (previousTheme === nextTheme) {
+        return previousTheme;
+      }
+
+      return nextTheme;
+    });
+
+    setThemeVersion((version) => version + 1);
   }, []);
 
-  // Every consumer of this context re-renders whenever the value identity
-  // changes, so it is memoised on the theme rather than rebuilt each render.
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
   const value = useMemo(
     () => ({
       theme,
-      meta,
-      isDark: meta.isDark,
       setTheme,
-      toggleTheme,
+      themeDefinition,
+      themeData,
+      themeVersion,
     }),
-    [theme, meta, toggleTheme],
+    [theme, setTheme, themeDefinition, themeData, themeVersion],
   );
 
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
 }
+
+export function useThemeApp() {
+  const context = useContext(ThemeContext);
+
+  if (!context) {
+    throw new Error("useThemeApp must be used inside ThemeProviderMode");
+  }
+
+  return context;
+}
+
+export const getCurrentTheme = (): Theme => {
+  return getInitialTheme();
+};
+
+export { THEME_NAMES, THEMES };
+
+export type { Theme };

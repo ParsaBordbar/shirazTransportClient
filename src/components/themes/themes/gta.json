@@ -1,0 +1,52 @@
+{
+  "id": "gta",
+  "name": "جی‌تی‌ای",
+  "mode": "light",
+  "mapFilter": "map-gta",
+  "mapURL": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "meta": {
+    "description": "نقشه‌ی لس سانتوس",
+    "author": "Default",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#d9dfd0",
+    "accent": "#e8a33d",
+    "accentSoft": "#f5c173",
+    "text": {
+      "primary": "#2b2f24",
+      "secondary": "#5f6656"
+    },
+    "surface": {
+      "background": "rgba(247, 249, 242, 0.72)",
+      "backgroundHover": "rgba(247, 249, 242, 0.94)",
+      "border": "rgba(51,56,44,0.18)",
+      "shadow": "0 8px 24px rgba(51,56,44,0.1)"
+    },
+    "chip": {
+      "background": "rgba(160, 183, 111, 0.18)"
+    },
+    "background": "rgba(160, 183, 111, 0.06)",
+    "route": {
+      "start": "#e8a33d",
+      "end": "#a0b76f",
+      "full": "#f5c173",
+      "segment": "#e8a33d"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#e8a33d",
+      "light": "#f5c173",
+      "dark": "#c07f22",
+      "contrastText": "#2b2f24"
+    },
+    "secondary": {
+      "main": "#a0b76f",
+      "light": "#b8ca91",
+      "dark": "#7f9651",
+      "contrastText": "#2b2f24"
+    },
+    "divider": "rgba(51,56,44,0.18)"
+  }
+}

@@ -79,14 +79,18 @@ const StationMarker = memo(function StationMarker({
         className="station-tooltip border-none! flex items-center !rounded-xl gap-1"
         permanent={permanentTooltip}
       >
-        <Typography className="sm:text-sm! text-xs! !font-semibold">
+        <Typography className="sm:text-sm! dark:text-white text-xs! !font-semibold">
           {station.name}
         </Typography>
         {isStart && (
-          <Typography className="sm:text-sm! text-xs!">مبدا</Typography>
+          <Typography className="sm:text-sm! dark:text-white text-xs!">
+            مبدا
+          </Typography>
         )}
         {isEnd && (
-          <Typography className="sm:text-sm! text-xs!">مقصد</Typography>
+          <Typography className="sm:text-sm! dark:text-white text-xs!">
+            مقصد
+          </Typography>
         )}
       </Tooltip>
 

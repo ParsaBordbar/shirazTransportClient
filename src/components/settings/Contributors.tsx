@@ -68,7 +68,7 @@ export default function Contributors() {
         target="_blank"
         rel="noreferrer noopener"
         aria-label="مشاهده‌ی مخزن در گیت‌هاب"
-        className="glass flex size-10 shrink-0 items-center justify-center rounded-full"
+        className="glass-surface flex size-10 shrink-0 items-center justify-center rounded-full"
       >
         <Github className="size-4 text-black dark:text-white" />
       </a>

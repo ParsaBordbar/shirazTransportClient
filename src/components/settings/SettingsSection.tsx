@@ -13,7 +13,7 @@ export default function SettingsSection({
   children,
 }: SettingsSectionProps) {
   return (
-    <section className="glass-surface overflow-hidden rounded-2xl">
+    <section className="glass-surface shadow-none! overflow-hidden rounded-2xl">
       <div className="flex flex-row-reverse items-center gap-2 p-4">
         <Icon className="size-4 shrink-0 text-black/70 dark:text-[#9fb3cc]" />
 
