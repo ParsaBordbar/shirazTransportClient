@@ -86,21 +86,22 @@ export default function TodayCalendarCard({
         </div>
         {/* Status */}
         <div
-          className={`flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[8px] font-medium sm:gap-1 sm:px-2 sm:py-0.5 sm:text-[9px] lg:px-2.5 lg:py-1 lg:text-[10px] ${isOpen
-            ? "bg-emerald-500/15 text-emerald-400"
-            : "bg-rose-500/15 text-rose-400"
-            }`}
+          className={`flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[8px] font-medium sm:gap-1 sm:px-2 sm:py-0.5 sm:text-[9px] lg:px-2.5 lg:py-1 lg:text-[10px] ${
+            isOpen
+              ? "bg-emerald-500/15 text-emerald-400"
+              : "bg-rose-500/15 text-rose-400"
+          }`}
         >
           <CircleDot
-            className={`h-1.5 w-1.5 sm:h-2 sm:w-2 ${isOpen ? "animate-pulse" : ""
-              }`}
+            className={`h-1.5 w-1.5 sm:h-2 sm:w-2 ${
+              isOpen ? "animate-pulse" : ""
+            }`}
             fill="currentColor"
           />
 
           <span className="text-xs sm:text-sm">{isOpen ? "باز" : "بسته"}</span>
         </div>
       </div>
-
     </div>
   );
 }

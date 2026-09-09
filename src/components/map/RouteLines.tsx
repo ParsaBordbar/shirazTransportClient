@@ -5,7 +5,6 @@ import type { LatLngExpression } from "leaflet";
 import type { ScheduleResponse } from "../../types/type";
 import { useAccessibility } from "../themes/accessibilityState";
 
-
 const WEIGHTS = {
   normal: [4, 6],
   highContrast: [7, 10],

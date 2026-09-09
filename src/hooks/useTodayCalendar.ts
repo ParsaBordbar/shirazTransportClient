@@ -37,7 +37,7 @@ interface UseTodayCalendarResult {
 }
 
 export function useTodayCalendar(
-  options: UseTodayCalendarOptions = {}
+  options: UseTodayCalendarOptions = {},
 ): UseTodayCalendarResult {
   const { refetchInterval = 0, enabled = true } = options;
 

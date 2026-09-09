@@ -20,7 +20,6 @@ import StationMarkers from "../components/map/StationMarkers";
 import RouteLines from "../components/map/RouteLines";
 import BoundaryRestrictor from "../components/map/BoundaryRestrictor";
 import FlyToStation from "../components/map/FlyToStation";
-import { CalendarDays, Clock, TrainFront, CircleDot } from "lucide-react";
 
 import { stationToLatLng } from "../utils/station";
 import { useTodayCalendar } from "../hooks/useTodayCalendar";
@@ -102,7 +101,11 @@ export default function MetroMap() {
     loading: scheduleLoading,
   } = useGetSchedule();
 
-  const { data: dataCalandarToday, isLoading: isLoadingClandarToday, error: calandarTodayError, refetch } = useTodayCalendar({ refetchInterval: 60_000 })
+  const {
+    data: dataCalandarToday,
+    isLoading: isLoadingClandarToday,
+    refetch,
+  } = useTodayCalendar({ refetchInterval: 60_000 });
 
   const {
     routes,
@@ -158,7 +161,7 @@ export default function MetroMap() {
   );
 
   useEffect(() => {
-    refetch()
+    refetch();
     fetchStations();
   }, [fetchStations]);
 
@@ -210,7 +213,6 @@ export default function MetroMap() {
   if (error) {
     return <p className="text-red text-center">Error: {error}</p>;
   }
-
 
   return (
     <>
