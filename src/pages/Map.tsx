@@ -114,7 +114,11 @@ export default function MetroMap() {
     setStartIndex,
     setEndIndex,
     isReversed,
-  } = useMetroRoute(stations, fetchSchedule, dataCalandarToday?.holiday ?? false);
+  } = useMetroRoute(
+    stations,
+    fetchSchedule,
+    dataCalandarToday?.holiday ?? false,
+  );
 
   const [focusPosition, setFocusPosition] = useState<LatLngExpression | null>(
     null,
