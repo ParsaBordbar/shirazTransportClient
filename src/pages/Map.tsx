@@ -20,8 +20,11 @@ import StationMarkers from "../components/map/StationMarkers";
 import RouteLines from "../components/map/RouteLines";
 import BoundaryRestrictor from "../components/map/BoundaryRestrictor";
 import FlyToStation from "../components/map/FlyToStation";
+import { CalendarDays, Clock, TrainFront, CircleDot } from "lucide-react";
 
 import { stationToLatLng } from "../utils/station";
+import { useTodayCalendar } from "../hooks/useTodayCalendar";
+import TodayCalendarCard from "../components/map/TodayCalendarCard";
 
 const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
 
@@ -99,6 +102,8 @@ export default function MetroMap() {
     loading: scheduleLoading,
   } = useGetSchedule();
 
+  const { data: dataCalandarToday, isLoading: isLoadingClandarToday, error: calandarTodayError, refetch } = useTodayCalendar({ refetchInterval: 60_000 })
+
   const {
     routes,
     startIndex,
@@ -153,6 +158,7 @@ export default function MetroMap() {
   );
 
   useEffect(() => {
+    refetch()
     fetchStations();
   }, [fetchStations]);
 
@@ -205,21 +211,28 @@ export default function MetroMap() {
     return <p className="text-red text-center">Error: {error}</p>;
   }
 
+
   return (
     <>
       {loading && <RouteFallback />}
 
-      <div className="absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-3xl">
+      <div className="absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-4xl">
         {loading ? (
           <div className="glass flex h-12 w-full items-center justify-between gap-3 rounded-xl px-3">
             <Skeleton className="h-3 w-28 rounded" />
             <Skeleton className="h-3 w-20 rounded" />
           </div>
         ) : (
-          <>
+          <div className="w-full flex flex-wrap items-center gap-3">
             {distanceInfo}
             {stationPicker}
-          </>
+            <div className="w-full md:min-w-4/12 ">
+              <TodayCalendarCard
+                data={dataCalandarToday}
+                isLoading={isLoadingClandarToday}
+              />
+            </div>
+          </div>
         )}
       </div>
 
