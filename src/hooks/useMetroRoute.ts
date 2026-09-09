@@ -11,6 +11,7 @@ export function useMetroRoute(
   // Third argument is the API's `holiday` flag, not a direction flag — the
   // previous name (`reversed`) made the hardcoded `false` below read as a bug.
   fetchSchedule: (fromId: string, toId: string, holiday: boolean) => void,
+  isHoliday: boolean,
 ) {
   const [startIndex, setStartIndex] = useState<number | null>(null);
   const [endIndex, setEndIndex] = useState<number | null>(null);
@@ -26,7 +27,7 @@ export function useMetroRoute(
 
     if (!from || !to) return;
 
-    fetchSchedule(from.id, to.id, false);
+    fetchSchedule(from.id, to.id, isHoliday);
   }, [hasSelection, startIndex, endIndex, stations, fetchSchedule]);
 
   // The full line is only recomputed when the station list itself changes;
