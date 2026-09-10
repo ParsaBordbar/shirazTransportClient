@@ -19,6 +19,7 @@ import StationPicker from "../components/map/StationPicker";
 import StationMarkers from "../components/map/StationMarkers";
 import RouteLines from "../components/map/RouteLines";
 import BoundaryRestrictor from "../components/map/BoundaryRestrictor";
+import MarkerScale from "../components/map/MarkerScale";
 import FlyToStation from "../components/map/FlyToStation";
 import VectorBaseLayer from "../components/map/VectorBaseLayer";
 import { supportsWebGL } from "../map/webgl";
@@ -77,6 +78,8 @@ function ThemeMapContent({
       )}
 
       <BoundaryRestrictor />
+
+      <MarkerScale />
 
       <FlyToStation position={focusPosition} />
 
