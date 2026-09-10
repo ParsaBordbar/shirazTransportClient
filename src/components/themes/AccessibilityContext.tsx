@@ -6,6 +6,7 @@ import {
   type AccessibilityState,
   type ColorVision,
   type Contrast,
+  type OneHand,
   type TextScale,
 } from "./accessibilityState";
 
@@ -23,6 +24,7 @@ export function AccessibilityProvider({
     root.dataset.textScale = state.textScale;
     root.dataset.boldText = state.boldText ? "on" : "off";
     root.dataset.contrast = state.contrast;
+    root.dataset.oneHand = state.oneHand;
     root.dataset.braille = state.braille ? "on" : "off";
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -56,6 +58,11 @@ export function AccessibilityProvider({
     [update],
   );
 
+  const setOneHand = useCallback(
+    (mode: OneHand) => update("oneHand", mode),
+    [update],
+  );
+
   const setBraille = useCallback(
     (enabled: boolean) => update("braille", enabled),
     [update],
@@ -68,9 +75,18 @@ export function AccessibilityProvider({
       setTextScale,
       setBoldText,
       setContrast,
+      setOneHand,
       setBraille,
     }),
-    [state, setColorVision, setTextScale, setBoldText, setContrast, setBraille],
+    [
+      state,
+      setColorVision,
+      setTextScale,
+      setBoldText,
+      setContrast,
+      setOneHand,
+      setBraille,
+    ],
   );
 
   return (

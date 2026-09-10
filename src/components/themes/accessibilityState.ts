@@ -11,9 +11,12 @@ export const TEXT_SCALES = ["normal", "large", "xlarge", "xxlarge"] as const;
 
 export const CONTRAST_MODES = ["normal", "high", "soft"] as const;
 
+export const ONE_HAND_MODES = ["off", "right", "left"] as const;
+
 export type ColorVision = (typeof COLOR_VISION_MODES)[number];
 export type TextScale = (typeof TEXT_SCALES)[number];
 export type Contrast = (typeof CONTRAST_MODES)[number];
+export type OneHand = (typeof ONE_HAND_MODES)[number];
 
 export const COLOR_VISION_META: Record<
   ColorVision,
@@ -44,11 +47,21 @@ export const CONTRAST_META: Record<
   soft: { label: "راحتی چشم", description: "نور گرم و ملایم برای خستگی چشم" },
 };
 
+export const ONE_HAND_META: Record<
+  OneHand,
+  { label: string; description: string }
+> = {
+  off: { label: "خاموش", description: "چیدمان معمولی" },
+  right: { label: "دست راست", description: "کنترل‌ها پایین و سمت راست" },
+  left: { label: "دست چپ", description: "کنترل‌ها پایین و سمت چپ" },
+};
+
 export interface AccessibilityState {
   colorVision: ColorVision;
   textScale: TextScale;
   boldText: boolean;
   contrast: Contrast;
+  oneHand: OneHand;
   braille: boolean;
 }
 
@@ -57,6 +70,7 @@ export const DEFAULTS: AccessibilityState = {
   textScale: "normal",
   boldText: false,
   contrast: "normal",
+  oneHand: "off",
   braille: false,
 };
 
@@ -92,6 +106,7 @@ export const readStored = (): AccessibilityState => {
         parsed.contrast ?? (parsed.highContrast ? "high" : undefined),
         DEFAULTS.contrast,
       ),
+      oneHand: oneOf(ONE_HAND_MODES, parsed.oneHand, DEFAULTS.oneHand),
       braille: Boolean(parsed.braille),
     };
   } catch {
@@ -104,6 +119,7 @@ type AccessibilityContextType = AccessibilityState & {
   setTextScale: (scale: TextScale) => void;
   setBoldText: (enabled: boolean) => void;
   setContrast: (mode: Contrast) => void;
+  setOneHand: (mode: OneHand) => void;
   setBraille: (enabled: boolean) => void;
 };
 

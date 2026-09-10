@@ -1,4 +1,4 @@
-import { Contrast, Eye, Palette, Type, Users } from "lucide-react";
+import { Contrast, Eye, Hand, Palette, Type, Users } from "lucide-react";
 
 import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 
@@ -11,6 +11,8 @@ import {
   COLOR_VISION_MODES,
   CONTRAST_META,
   CONTRAST_MODES,
+  ONE_HAND_META,
+  ONE_HAND_MODES,
   TEXT_SCALE_META,
   TEXT_SCALES,
   useAccessibility,
@@ -33,6 +35,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
     setColorVision,
     contrast,
     setContrast,
+    oneHand,
+    setOneHand,
   } = useAccessibility();
 
   const themes: Theme[] = [
@@ -157,6 +161,25 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
               />
             ))}
           </div>
+        </SettingsSection>
+
+        <SettingsSection title="استفاده با یک دست" icon={Hand}>
+          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
+            {ONE_HAND_MODES.map((mode) => (
+              <OptionButton
+                key={mode}
+                active={oneHand === mode}
+                label={ONE_HAND_META[mode].label}
+                description={ONE_HAND_META[mode].description}
+                onClick={() => setOneHand(mode)}
+              />
+            ))}
+          </div>
+
+          <p className="px-4 pb-4 text-right text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
+            روی گوشی، انتخاب مسیر، دکمه‌های بزرگ‌نمایی و منو در دسترس انگشت شست
+            قرار می‌گیرند و دکمه‌ها بزرگ‌تر می‌شوند.
+          </p>
         </SettingsSection>
 
         <SettingsSection title="مشارکت‌کنندگان" icon={Users}>

@@ -28,7 +28,7 @@ const BottomPanel = () => {
   return (
     <nav
       aria-label="ناوبری اصلی"
-      className="fixed z-10 bottom-4 left-1/2 -translate-x-1/2 flex justify-center items-center gap-2"
+      className="bottom-nav fixed z-10 bottom-4 left-1/2 -translate-x-1/2 flex justify-center items-center gap-2"
     >
       <SettingsButton />
       {items.map(({ label, icon, path }) => (
