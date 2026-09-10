@@ -267,7 +267,7 @@
 .hud-marker__glyph {
   position: relative;
   font-family: "Estedad", Arial, sans-serif;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 700;
   line-height: 1;
   color: currentColor;

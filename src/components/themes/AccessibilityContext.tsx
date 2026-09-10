@@ -20,6 +20,7 @@ export function AccessibilityProvider({
 
     root.dataset.colorVision = state.colorVision;
     root.dataset.textScale = state.textScale;
+    root.dataset.boldText = state.boldText ? "on" : "off";
     root.dataset.contrast = state.highContrast ? "high" : "normal";
     root.dataset.braille = state.braille ? "on" : "off";
 
@@ -44,6 +45,11 @@ export function AccessibilityProvider({
     [update],
   );
 
+  const setBoldText = useCallback(
+    (enabled: boolean) => update("boldText", enabled),
+    [update],
+  );
+
   const setHighContrast = useCallback(
     (enabled: boolean) => update("highContrast", enabled),
     [update],
@@ -54,17 +60,23 @@ export function AccessibilityProvider({
     [update],
   );
 
-  // Memoised so the map layers (which read colorVision/highContrast) only
-  // re-render when a setting actually changes.
   const value = useMemo(
     () => ({
       ...state,
       setColorVision,
       setTextScale,
+      setBoldText,
       setHighContrast,
       setBraille,
     }),
-    [state, setColorVision, setTextScale, setHighContrast, setBraille],
+    [
+      state,
+      setColorVision,
+      setTextScale,
+      setBoldText,
+      setHighContrast,
+      setBraille,
+    ],
   );
 
   return (

@@ -7,7 +7,7 @@ export const COLOR_VISION_MODES = [
   "tritan",
 ] as const;
 
-export const TEXT_SCALES = ["normal", "large", "xlarge"] as const;
+export const TEXT_SCALES = ["normal", "large", "xlarge", "xxlarge"] as const;
 
 export type ColorVision = (typeof COLOR_VISION_MODES)[number];
 export type TextScale = (typeof TEXT_SCALES)[number];
@@ -29,11 +29,13 @@ export const TEXT_SCALE_META: Record<
   normal: { label: "عادی", description: "۱۰۰٪" },
   large: { label: "بزرگ", description: "۱۱۵٪" },
   xlarge: { label: "خیلی بزرگ", description: "۱۳۰٪" },
+  xxlarge: { label: "بسیار بزرگ", description: "۱۵۰٪" },
 };
 
 export interface AccessibilityState {
   colorVision: ColorVision;
   textScale: TextScale;
+  boldText: boolean;
   highContrast: boolean;
   braille: boolean;
 }
@@ -41,11 +43,19 @@ export interface AccessibilityState {
 export const DEFAULTS: AccessibilityState = {
   colorVision: "none",
   textScale: "normal",
+  boldText: false,
   highContrast: false,
   braille: false,
 };
 
 export const STORAGE_KEY = "accessibility";
+
+const oneOf = <T extends readonly string[]>(
+  values: T,
+  value: unknown,
+  fallback: T[number],
+): T[number] =>
+  values.includes(value as T[number]) ? (value as T[number]) : fallback;
 
 export const readStored = (): AccessibilityState => {
   try {
@@ -56,14 +66,13 @@ export const readStored = (): AccessibilityState => {
     const parsed = JSON.parse(raw) as Partial<AccessibilityState>;
 
     return {
-      colorVision: COLOR_VISION_MODES.includes(
-        parsed.colorVision as ColorVision,
-      )
-        ? (parsed.colorVision as ColorVision)
-        : DEFAULTS.colorVision,
-      textScale: TEXT_SCALES.includes(parsed.textScale as TextScale)
-        ? (parsed.textScale as TextScale)
-        : DEFAULTS.textScale,
+      colorVision: oneOf(
+        COLOR_VISION_MODES,
+        parsed.colorVision,
+        DEFAULTS.colorVision,
+      ),
+      textScale: oneOf(TEXT_SCALES, parsed.textScale, DEFAULTS.textScale),
+      boldText: Boolean(parsed.boldText),
       highContrast: Boolean(parsed.highContrast),
       braille: Boolean(parsed.braille),
     };
@@ -75,6 +84,7 @@ export const readStored = (): AccessibilityState => {
 type AccessibilityContextType = AccessibilityState & {
   setColorVision: (mode: ColorVision) => void;
   setTextScale: (scale: TextScale) => void;
+  setBoldText: (enabled: boolean) => void;
   setHighContrast: (enabled: boolean) => void;
   setBraille: (enabled: boolean) => void;
 };

@@ -2,13 +2,7 @@ import { Palette, Type, Users } from "lucide-react";
 
 import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 
-// import {
-//   TEXT_SCALES,
-//   TEXT_SCALE_META,
-//   useAccessibility,
-// } from "../themes/AccessibilityContext";
-
-import SettingsSection, { OptionButton } from "./SettingsSection";
+import SettingsSection, { OptionButton, ToggleRow } from "./SettingsSection";
 
 import Contributors from "./Contributors";
 import ModalTheme from "../Modal";
@@ -26,7 +20,7 @@ interface SettingsModalProps {
 export default function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { theme, setTheme } = useThemeApp();
 
-  const { textScale, setTextScale } = useAccessibility();
+  const { textScale, setTextScale, boldText, setBoldText } = useAccessibility();
 
   const themes: Theme[] = [
     "light",
@@ -96,8 +90,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
           </div>
         </SettingsSection>
 
-        <SettingsSection title="اندازه‌ی متن" icon={Type}>
-          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
+        <SettingsSection title="متن" icon={Type}>
+          <div className="grid grid-cols-2 gap-2.5 p-4 sm:grid-cols-4 sm:gap-2">
             {TEXT_SCALES.map((scale) => (
               <OptionButton
                 key={scale}
@@ -107,6 +101,15 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                 onClick={() => setTextScale(scale)}
               />
             ))}
+          </div>
+
+          <div className="px-4 pb-4">
+            <ToggleRow
+              label="متن ضخیم"
+              description="خوانایی بیشتر با نوشته‌های پررنگ‌تر"
+              checked={boldText}
+              onChange={setBoldText}
+            />
           </div>
         </SettingsSection>
 

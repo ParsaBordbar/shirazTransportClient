@@ -18,6 +18,24 @@
   font-size: 130%;
 }
 
+[data-text-scale="xxlarge"] {
+  font-size: 150%;
+}
+
+[data-text-scale]:not([data-text-scale="normal"]) .leaflet-tooltip,
+[data-text-scale]:not([data-text-scale="normal"]) .leaflet-popup-content {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+[data-bold-text="on"] body,
+[data-bold-text="on"] .MuiTypography-root,
+[data-bold-text="on"] button,
+[data-bold-text="on"] input,
+[data-bold-text="on"] .leaflet-tooltip {
+  font-weight: 700;
+}
+
 [data-contrast="high"] {
   --surface-bg: #ffffff;
   --surface-bg-hover: #eef1f5;
