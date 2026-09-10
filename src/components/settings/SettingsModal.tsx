@@ -1,18 +1,18 @@
-import { Palette, Type, Users } from "lucide-react";
+import { Contrast, Eye, Hand, Palette, Type, Users } from "lucide-react";
 
 import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 
-// import {
-//   TEXT_SCALES,
-//   TEXT_SCALE_META,
-//   useAccessibility,
-// } from "../themes/AccessibilityContext";
-
-import SettingsSection, { OptionButton } from "./SettingsSection";
+import SettingsSection, { OptionButton, ToggleRow } from "./SettingsSection";
 
 import Contributors from "./Contributors";
 import ModalTheme from "../Modal";
 import {
+  COLOR_VISION_META,
+  COLOR_VISION_MODES,
+  CONTRAST_META,
+  CONTRAST_MODES,
+  ONE_HAND_META,
+  ONE_HAND_MODES,
   TEXT_SCALE_META,
   TEXT_SCALES,
   useAccessibility,
@@ -26,7 +26,18 @@ interface SettingsModalProps {
 export default function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { theme, setTheme } = useThemeApp();
 
-  const { textScale, setTextScale } = useAccessibility();
+  const {
+    textScale,
+    setTextScale,
+    boldText,
+    setBoldText,
+    colorVision,
+    setColorVision,
+    contrast,
+    setContrast,
+    oneHand,
+    setOneHand,
+  } = useAccessibility();
 
   const themes: Theme[] = [
     "light",
@@ -96,8 +107,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
           </div>
         </SettingsSection>
 
-        <SettingsSection title="اندازه‌ی متن" icon={Type}>
-          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
+        <SettingsSection title="متن" icon={Type}>
+          <div className="grid grid-cols-2 gap-2.5 p-4 sm:grid-cols-4 sm:gap-2">
             {TEXT_SCALES.map((scale) => (
               <OptionButton
                 key={scale}
@@ -108,6 +119,67 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
               />
             ))}
           </div>
+
+          <div className="px-4 pb-4">
+            <ToggleRow
+              label="متن ضخیم"
+              description="خوانایی بیشتر با نوشته‌های پررنگ‌تر"
+              checked={boldText}
+              onChange={setBoldText}
+            />
+          </div>
+        </SettingsSection>
+
+        <SettingsSection title="دید رنگی" icon={Eye}>
+          <div className="grid grid-cols-2 gap-2.5 p-4 sm:grid-cols-4 sm:gap-2">
+            {COLOR_VISION_MODES.map((mode) => (
+              <OptionButton
+                key={mode}
+                active={colorVision === mode}
+                label={COLOR_VISION_META[mode].label}
+                description={COLOR_VISION_META[mode].description}
+                onClick={() => setColorVision(mode)}
+              />
+            ))}
+          </div>
+
+          <p className="px-4 pb-4 text-right text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
+            رنگ‌های نقشه اصلاح می‌شوند و مسیر و ایستگاه‌ها با شکل و الگو هم از
+            هم متمایز می‌شوند.
+          </p>
+        </SettingsSection>
+
+        <SettingsSection title="کنتراست و راحتی چشم" icon={Contrast}>
+          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
+            {CONTRAST_MODES.map((mode) => (
+              <OptionButton
+                key={mode}
+                active={contrast === mode}
+                label={CONTRAST_META[mode].label}
+                description={CONTRAST_META[mode].description}
+                onClick={() => setContrast(mode)}
+              />
+            ))}
+          </div>
+        </SettingsSection>
+
+        <SettingsSection title="استفاده با یک دست" icon={Hand}>
+          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
+            {ONE_HAND_MODES.map((mode) => (
+              <OptionButton
+                key={mode}
+                active={oneHand === mode}
+                label={ONE_HAND_META[mode].label}
+                description={ONE_HAND_META[mode].description}
+                onClick={() => setOneHand(mode)}
+              />
+            ))}
+          </div>
+
+          <p className="px-4 pb-4 text-right text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
+            روی گوشی، انتخاب مسیر، دکمه‌های بزرگ‌نمایی و منو در دسترس انگشت شست
+            قرار می‌گیرند و دکمه‌ها بزرگ‌تر می‌شوند.
+          </p>
         </SettingsSection>
 
         <SettingsSection title="مشارکت‌کنندگان" icon={Users}>

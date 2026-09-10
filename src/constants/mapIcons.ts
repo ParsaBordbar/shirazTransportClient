@@ -1,16 +1,30 @@
-import { DivIcon, Icon } from "leaflet";
+import { DivIcon } from "leaflet";
 
 const createIcon = (
   url: string,
+  role: string,
   size: [number, number],
   anchor: [number, number],
-) => new Icon({ iconUrl: url, iconSize: size, iconAnchor: anchor });
+) =>
+  new DivIcon({
+    className: "img-marker-wrapper",
+    html: `<img class="img-marker img-marker--${role}" src="${url}" alt="" style="--anchor-x:${anchor[0]}px;--anchor-y:${anchor[1]}px" />`,
+    iconSize: size,
+    iconAnchor: anchor,
+  });
+
+const stationDot = new DivIcon({
+  className: "station-dot-wrapper",
+  html: `<span class="station-dot"></span>`,
+  iconSize: [22, 22],
+  iconAnchor: [11, 11],
+});
 
 export const icons = {
-  default: createIcon("/svgs/blue-mark.svg", [40, 40], [12, 40]),
-  start: createIcon("/svgs/green-mark.svg", [40, 40], [12, 40]),
-  end: createIcon("/svgs/red-mark.svg", [40, 40], [12, 40]),
-  bus: createIcon("/svgs/bus.svg", [40, 40], [20, 20]),
+  default: stationDot,
+  start: createIcon("/svgs/green-mark.svg", "start", [40, 40], [12, 40]),
+  end: createIcon("/svgs/red-mark.svg", "end", [40, 40], [12, 40]),
+  bus: createIcon("/svgs/bus.svg", "bus", [40, 40], [20, 20]),
 };
 
 export type IconRole = "default" | "start" | "end" | "bus";

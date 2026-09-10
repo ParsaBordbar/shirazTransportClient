@@ -9,20 +9,29 @@ import {
 } from "react";
 
 import {
+  DEFAULT_THEME,
   THEME_NAMES,
   THEMES,
-  getThemeCSSVariables,
-  getThemeDefinition,
-  type Theme,
-} from "./themeRegistry";
+  getAppTheme,
+  isThemeId,
+  type AppTheme,
+  type ThemeId,
+} from "./createAppTheme";
+import type { ThemeDefinition } from "./theme.types";
 
 const STORAGE_KEY = "theme";
+
+/** Kept as an alias so existing imports (`type Theme`) keep working. */
+export type Theme = ThemeId;
 
 interface ThemeContextValue {
   theme: Theme;
   setTheme: (theme: Theme) => void;
-  themeDefinition: ReturnType<typeof getThemeDefinition>;
-  themeData: (typeof THEMES)[Theme];
+  /** Everything derived from the theme JSON (CSS vars, MUI theme, map). */
+  appTheme: AppTheme;
+  themeDefinition: ThemeDefinition;
+  /** @deprecated alias of `themeDefinition`. */
+  themeData: ThemeDefinition;
   themeVersion: number;
 }
 
@@ -30,16 +39,12 @@ const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 const getInitialTheme = (): Theme => {
   if (typeof window === "undefined") {
-    return "light";
+    return DEFAULT_THEME;
   }
 
   const storedTheme = localStorage.getItem(STORAGE_KEY);
 
-  if (storedTheme && THEME_NAMES.includes(storedTheme as Theme)) {
-    return storedTheme as Theme;
-  }
-
-  return "light";
+  return isThemeId(storedTheme) ? storedTheme : DEFAULT_THEME;
 };
 
 export const applyTheme = (theme: Theme) => {
@@ -48,16 +53,14 @@ export const applyTheme = (theme: Theme) => {
   }
 
   const root = document.documentElement;
-  const definition = getThemeDefinition(theme);
+  const { definition, cssVariables } = getAppTheme(theme);
 
   root.classList.remove(...THEME_NAMES);
   root.classList.add(theme);
 
   root.setAttribute("data-theme", theme);
 
-  const variables = getThemeCSSVariables(theme);
-
-  Object.entries(variables).forEach(([property, value]) => {
+  Object.entries(cssVariables).forEach(([property, value]) => {
     if (value !== undefined) {
       root.style.setProperty(property, String(value));
     }
@@ -73,12 +76,10 @@ export function ThemeProviderMode({ children }: { children: ReactNode }) {
 
   const [themeVersion, setThemeVersion] = useState(0);
 
-  const themeDefinition = useMemo(() => getThemeDefinition(theme), [theme]);
-
-  const themeData = useMemo(() => THEMES[theme], [theme]);
+  const appTheme = useMemo(() => getAppTheme(theme), [theme]);
 
   const setTheme = useCallback((nextTheme: Theme) => {
-    if (!THEME_NAMES.includes(nextTheme)) {
+    if (!isThemeId(nextTheme)) {
       return;
     }
 
@@ -101,11 +102,12 @@ export function ThemeProviderMode({ children }: { children: ReactNode }) {
     () => ({
       theme,
       setTheme,
-      themeDefinition,
-      themeData,
+      appTheme,
+      themeDefinition: appTheme.definition,
+      themeData: appTheme.definition,
       themeVersion,
     }),
-    [theme, setTheme, themeDefinition, themeData, themeVersion],
+    [theme, setTheme, appTheme, themeVersion],
   );
 
   return (
@@ -129,4 +131,4 @@ export const getCurrentTheme = (): Theme => {
 
 export { THEME_NAMES, THEMES };
 
-export type { Theme };
+export type { AppTheme, ThemeId };

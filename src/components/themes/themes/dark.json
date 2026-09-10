@@ -2,8 +2,18 @@
   "id": "dark",
   "name": "تاریک",
   "mode": "dark",
-  "mapFilter": "map-duotone-dark",
-  "mapURL": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  "map": {
+    "style": "dark-matter",
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": {
+      "type": "duotone",
+      "from": "#0a1628",
+      "to": "#5c7fa8",
+      "slope": 8,
+      "intercept": -0.25
+    }
+  },
   "meta": {
     "description": "آبی نیمه‌شب",
     "author": "Default",
@@ -31,7 +41,7 @@
       "start": "#0072b2",
       "end": "#d55e00",
       "full": "#56b4e9",
-      "segment": "#0a1628"
+      "segment": "#f5a524"
     }
   },
   "mui": {

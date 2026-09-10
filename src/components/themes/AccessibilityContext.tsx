@@ -5,6 +5,8 @@ import {
   STORAGE_KEY,
   type AccessibilityState,
   type ColorVision,
+  type Contrast,
+  type OneHand,
   type TextScale,
 } from "./accessibilityState";
 
@@ -20,7 +22,9 @@ export function AccessibilityProvider({
 
     root.dataset.colorVision = state.colorVision;
     root.dataset.textScale = state.textScale;
-    root.dataset.contrast = state.highContrast ? "high" : "normal";
+    root.dataset.boldText = state.boldText ? "on" : "off";
+    root.dataset.contrast = state.contrast;
+    root.dataset.oneHand = state.oneHand;
     root.dataset.braille = state.braille ? "on" : "off";
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -44,8 +48,18 @@ export function AccessibilityProvider({
     [update],
   );
 
-  const setHighContrast = useCallback(
-    (enabled: boolean) => update("highContrast", enabled),
+  const setBoldText = useCallback(
+    (enabled: boolean) => update("boldText", enabled),
+    [update],
+  );
+
+  const setContrast = useCallback(
+    (mode: Contrast) => update("contrast", mode),
+    [update],
+  );
+
+  const setOneHand = useCallback(
+    (mode: OneHand) => update("oneHand", mode),
     [update],
   );
 
@@ -54,17 +68,25 @@ export function AccessibilityProvider({
     [update],
   );
 
-  // Memoised so the map layers (which read colorVision/highContrast) only
-  // re-render when a setting actually changes.
   const value = useMemo(
     () => ({
       ...state,
       setColorVision,
       setTextScale,
-      setHighContrast,
+      setBoldText,
+      setContrast,
+      setOneHand,
       setBraille,
     }),
-    [state, setColorVision, setTextScale, setHighContrast, setBraille],
+    [
+      state,
+      setColorVision,
+      setTextScale,
+      setBoldText,
+      setContrast,
+      setOneHand,
+      setBraille,
+    ],
   );
 
   return (

@@ -59,11 +59,13 @@ const StationMarker = memo(function StationMarker({
 
   const handleSetStart = useCallback(() => {
     onSetStart(index);
+    setSelectedStation(null);
     onAfterAction();
   }, [onSetStart, index, onAfterAction]);
 
   const handleSetEnd = useCallback(() => {
     onSetEnd(index);
+    setSelectedStation(null);
     onAfterAction();
   }, [onSetEnd, index, onAfterAction]);
 

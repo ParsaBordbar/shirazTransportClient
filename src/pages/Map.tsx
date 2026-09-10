@@ -19,7 +19,11 @@ import StationPicker from "../components/map/StationPicker";
 import StationMarkers from "../components/map/StationMarkers";
 import RouteLines from "../components/map/RouteLines";
 import BoundaryRestrictor from "../components/map/BoundaryRestrictor";
+import MarkerScale from "../components/map/MarkerScale";
 import FlyToStation from "../components/map/FlyToStation";
+import VectorBaseLayer from "../components/map/VectorBaseLayer";
+import { supportsWebGL } from "../map/webgl";
+import type { AppThemeMap } from "../components/themes/createAppTheme";
 
 import { stationToLatLng } from "../utils/station";
 import { useTodayCalendar } from "../hooks/useTodayCalendar";
@@ -30,7 +34,7 @@ const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
 interface ThemeMapContentProps {
   themeVersion: number;
   currentTheme: string;
-  tileUrl: string;
+  mapConfig: AppThemeMap;
   stations: any[];
   startIndex: number | null;
   endIndex: number | null;
@@ -46,7 +50,7 @@ interface ThemeMapContentProps {
 function ThemeMapContent({
   themeVersion,
   currentTheme,
-  tileUrl,
+  mapConfig,
   stations,
   startIndex,
   endIndex,
@@ -60,13 +64,22 @@ function ThemeMapContent({
 }: ThemeMapContentProps) {
   return (
     <Fragment key={themeVersion}>
-      <TileLayer
-        key={`${currentTheme}-${tileUrl}-${themeVersion}`}
-        url={tileUrl}
-        attribution='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/">CARTO</a>'
-      />
+      {mapConfig.style && supportsWebGL() ? (
+        <VectorBaseLayer
+          key={`${currentTheme}-${mapConfig.style}-${themeVersion}`}
+          styleId={mapConfig.style}
+        />
+      ) : (
+        <TileLayer
+          key={`${currentTheme}-${mapConfig.tiles}-${themeVersion}`}
+          url={mapConfig.tiles}
+          attribution={mapConfig.attribution}
+        />
+      )}
 
       <BoundaryRestrictor />
+
+      <MarkerScale />
 
       <FlyToStation position={focusPosition} />
 
@@ -89,9 +102,9 @@ function ThemeMapContent({
 }
 
 export default function MetroMap() {
-  const { theme: currentTheme, themeData, themeVersion } = useThemeApp();
+  const { theme: currentTheme, appTheme, themeVersion } = useThemeApp();
 
-  const tileUrl = themeData.mapURL;
+  const themeData = appTheme.definition;
 
   const { data: stations, fetchStations, error, loading } = useGetStations();
 
@@ -222,7 +235,7 @@ export default function MetroMap() {
     <>
       {loading && <RouteFallback />}
 
-      <div className="absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-4xl">
+      <div className="map-hud absolute flex flex-wrap gap-2 top-4 left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-4xl">
         {loading ? (
           <div className="glass flex h-12 w-full items-center justify-between gap-3 rounded-xl px-3">
             <Skeleton className="h-3 w-28 rounded" />
@@ -254,7 +267,7 @@ export default function MetroMap() {
             key={themeVersion}
             themeVersion={themeVersion}
             currentTheme={currentTheme}
-            tileUrl={tileUrl}
+            mapConfig={appTheme.map}
             stations={stations}
             startIndex={startIndex}
             endIndex={endIndex}

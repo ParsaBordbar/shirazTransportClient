@@ -2,8 +2,25 @@
   "id": "persepolis",
   "name": "تخت‌جمشید",
   "mode": "light",
-  "mapFilter": "map-persepolis",
-  "mapURL": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "map": {
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": {
+      "type": "lut",
+      "pairs": [
+        ["#f2efe9", "#e6d8b8"],
+        ["#e0dfdd", "#dbc9a4"],
+        ["#c8d7ab", "#9aa86a"],
+        ["#aad3df", "#4b83b5"],
+        ["#f9b29c", "#c8973f"],
+        ["#fbd6a5", "#d4a95e"],
+        ["#f7f9be", "#e8cd8e"],
+        ["#d4d4d3", "#c4ae86"],
+        ["#ffffff", "#fbf3e2"],
+        ["#000000", "#3b2f1e"]
+      ]
+    }
+  },
   "meta": {
     "description": "سنگ‌آهک و لاجورد",
     "author": "Default",

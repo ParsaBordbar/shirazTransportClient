@@ -2,8 +2,25 @@
   "id": "gta",
   "name": "جی‌تی‌ای",
   "mode": "light",
-  "mapFilter": "map-gta",
-  "mapURL": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "map": {
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": {
+      "type": "lut",
+      "pairs": [
+        ["#f2efe9", "#d9dfd0"],
+        ["#e0dfdd", "#cfd3cd"],
+        ["#c8d7ab", "#a0b76f"],
+        ["#aad3df", "#8fc1de"],
+        ["#f9b29c", "#f2eab0"],
+        ["#fbd6a5", "#f5efc0"],
+        ["#f7f9be", "#fcfddb"],
+        ["#d4d4d3", "#c2c2c2"],
+        ["#ffffff", "#ffffff"],
+        ["#000000", "#33382c"]
+      ]
+    }
+  },
   "meta": {
     "description": "نقشه‌ی لس سانتوس",
     "author": "Default",
