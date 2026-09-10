@@ -2,8 +2,8 @@
 // Jalaali <-> Gregorian conversion (based on the well-known jalaali algorithm)
 
 const breaks = [
-  -61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097,
-  2192, 2262, 2324, 2394, 2456, 3178,
+  -61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192,
+  2262, 2324, 2394, 2456, 3178,
 ];
 
 function div(a: number, b: number) {
@@ -48,13 +48,7 @@ function jalCal(jy: number) {
 
 function jalaaliToJulianDayNo(jy: number, jm: number, jd: number) {
   const r = jalCal(jy);
-  return (
-    g2d(r.gy, 3, r.march) +
-    (jm - 1) * 31 -
-    div(jm, 7) * (jm - 7) +
-    jd -
-    1
-  );
+  return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
 }
 
 function g2d(gy: number, gm: number, gd: number) {

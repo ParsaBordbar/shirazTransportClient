@@ -81,13 +81,14 @@ export default function PersianCalendar({
   const [pendingSelectToday, setPendingSelectToday] = useState<boolean>(false);
 
   // Default selected day detail state
-  const [selectedDayDetail, setSelectedDayDetail] = useState<CalendarDay | null>(null);
+  const [selectedDayDetail, setSelectedDayDetail] =
+    useState<CalendarDay | null>(null);
 
   // Helper function to handle day selection with optional custom year/month overrides
   const handleSelect = (
     day: CalendarDay | null,
     year = viewYear,
-    month = viewMonth
+    month = viewMonth,
   ) => {
     if (!day) return;
     const selected: JalaaliDate = {
@@ -126,7 +127,7 @@ export default function PersianCalendar({
             headers: {
               accept: "application/json",
             },
-          }
+          },
         );
 
         if (!response.ok) {
@@ -257,7 +258,9 @@ export default function PersianCalendar({
 
         <div className="flex-1 text-center text-sm font-semibold text-gray-800 sm:text-base dark:text-gray-100">
           {isLoading ? (
-            <span className="animate-pulse text-gray-400">در حال دریافت...</span>
+            <span className="animate-pulse text-gray-400">
+              در حال دریافت...
+            </span>
           ) : (
             `${monthData?.month_name ?? ""} ${viewYear}`
           )}
@@ -295,12 +298,15 @@ export default function PersianCalendar({
         <div className="py-8 text-center text-xs text-red-500">{error}</div>
       ) : (
         <div
-          className={`grid grid-cols-7 gap-1 transition-opacity ${isLoading ? "opacity-50 pointer-events-none" : "opacity-100"
-            }`}
+          className={`grid grid-cols-7 gap-1 transition-opacity ${
+            isLoading ? "opacity-50 pointer-events-none" : "opacity-100"
+          }`}
         >
           {cells.map((cell, i) => {
             if (!cell) {
-              return <div key={`empty-${i}`} className="aspect-square w-full" />;
+              return (
+                <div key={`empty-${i}`} className="aspect-square w-full" />
+              );
             }
 
             const active = isSelected(cell);
@@ -308,7 +314,7 @@ export default function PersianCalendar({
 
             return (
               <Button
-                variant={active ? "contained" : 'text'}
+                variant={active ? "contained" : "text"}
                 key={cell.date}
                 type="button"
                 onClick={() => handleSelect(cell)}
@@ -319,7 +325,9 @@ export default function PersianCalendar({
                     : cell.holiday
                       ? "text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/30"
                       : "text-gray-700 hover:bg-gray-100 dark:text-gray-200 dark:hover:bg-gray-800",
-                  isToday && !active ? "ring-1 ring-inset ring-blue-500 font-bold" : "",
+                  isToday && !active
+                    ? "ring-1 ring-inset ring-blue-500 font-bold"
+                    : "",
                 ].join(" ")}
               >
                 <span>{cell.jalali_day}</span>
@@ -342,10 +350,11 @@ export default function PersianCalendar({
               {selectedDayDetail.jalali_day} {monthData?.month_name} {viewYear}
             </span>
             <span
-              className={`text-[10px] ${selectedDayDetail.holiday
-                ? "text-red-700 dark:text-red-300"
-                : "text-gray-700 dark:text-gray-300"
-                }`}
+              className={`text-[10px] ${
+                selectedDayDetail.holiday
+                  ? "text-red-700 dark:text-red-300"
+                  : "text-gray-700 dark:text-gray-300"
+              }`}
             >
               {selectedDayDetail.holiday ? "تعطیل رسمی" : "روزکاری"}
             </span>
