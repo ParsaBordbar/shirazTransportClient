@@ -186,8 +186,12 @@
     justify-content: flex-start;
   }
 
-  [data-one-hand]:not([data-one-hand="off"]) .leaflet-top.leaflet-left {
+  .leaflet-top.leaflet-left {
     top: auto;
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+
+  [data-one-hand]:not([data-one-hand="off"]) .leaflet-top.leaflet-left {
     bottom: 38vh;
   }
 
