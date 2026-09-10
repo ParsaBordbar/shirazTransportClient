@@ -9,8 +9,11 @@ export const COLOR_VISION_MODES = [
 
 export const TEXT_SCALES = ["normal", "large", "xlarge", "xxlarge"] as const;
 
+export const CONTRAST_MODES = ["normal", "high", "soft"] as const;
+
 export type ColorVision = (typeof COLOR_VISION_MODES)[number];
 export type TextScale = (typeof TEXT_SCALES)[number];
+export type Contrast = (typeof CONTRAST_MODES)[number];
 
 export const COLOR_VISION_META: Record<
   ColorVision,
@@ -32,11 +35,20 @@ export const TEXT_SCALE_META: Record<
   xxlarge: { label: "بسیار بزرگ", description: "۱۵۰٪" },
 };
 
+export const CONTRAST_META: Record<
+  Contrast,
+  { label: string; description: string }
+> = {
+  normal: { label: "عادی", description: "نمایش پیش‌فرض" },
+  high: { label: "کنتراست بالا", description: "لبه‌ها و متن واضح‌تر" },
+  soft: { label: "راحتی چشم", description: "نور گرم و ملایم برای خستگی چشم" },
+};
+
 export interface AccessibilityState {
   colorVision: ColorVision;
   textScale: TextScale;
   boldText: boolean;
-  highContrast: boolean;
+  contrast: Contrast;
   braille: boolean;
 }
 
@@ -44,7 +56,7 @@ export const DEFAULTS: AccessibilityState = {
   colorVision: "none",
   textScale: "normal",
   boldText: false,
-  highContrast: false,
+  contrast: "normal",
   braille: false,
 };
 
@@ -63,7 +75,9 @@ export const readStored = (): AccessibilityState => {
 
     if (!raw) return DEFAULTS;
 
-    const parsed = JSON.parse(raw) as Partial<AccessibilityState>;
+    const parsed = JSON.parse(raw) as Partial<AccessibilityState> & {
+      highContrast?: boolean;
+    };
 
     return {
       colorVision: oneOf(
@@ -73,7 +87,11 @@ export const readStored = (): AccessibilityState => {
       ),
       textScale: oneOf(TEXT_SCALES, parsed.textScale, DEFAULTS.textScale),
       boldText: Boolean(parsed.boldText),
-      highContrast: Boolean(parsed.highContrast),
+      contrast: oneOf(
+        CONTRAST_MODES,
+        parsed.contrast ?? (parsed.highContrast ? "high" : undefined),
+        DEFAULTS.contrast,
+      ),
       braille: Boolean(parsed.braille),
     };
   } catch {
@@ -85,7 +103,7 @@ type AccessibilityContextType = AccessibilityState & {
   setColorVision: (mode: ColorVision) => void;
   setTextScale: (scale: TextScale) => void;
   setBoldText: (enabled: boolean) => void;
-  setHighContrast: (enabled: boolean) => void;
+  setContrast: (mode: Contrast) => void;
   setBraille: (enabled: boolean) => void;
 };
 

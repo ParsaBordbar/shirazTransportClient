@@ -58,28 +58,33 @@
 [data-contrast="high"] {
   --surface-bg: #ffffff;
   --surface-bg-hover: #eef1f5;
-  /* --surface-border: #1a1a1a; */
+  --surface-border: #1a1a1a;
   --surface-shadow: 0 2px 0 #1a1a1a;
   --chip-bg: #e6e9ee;
   --bg: #ffffff;
+  --text-primary: #000000;
+  --text-secondary: #2a2a2a;
 }
 
 [data-contrast="high"].dark {
   --surface-bg: #05080f;
   --surface-bg-hover: #12203a;
-  /* --surface-border: #ffffff; */
+  --surface-border: #ffffff;
   --surface-shadow: 0 2px 0 #000000;
   --chip-bg: #101a2c;
   --bg: #05080f;
+  --text-primary: #ffffff;
+  --text-secondary: #d6dde8;
 }
 
 [data-contrast="high"] .glass,
+[data-contrast="high"] .glass-surface,
 [data-contrast="high"] .station-popup .leaflet-popup-content-wrapper,
 [data-contrast="high"] .leaflet-tooltip.station-tooltip,
 [data-contrast="high"] .MuiPaper-root {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-width: 2px !important;
+  border: 2px solid var(--surface-border) !important;
 }
 
 [data-contrast="high"] body {
@@ -88,6 +93,43 @@
 
 [data-contrast="high"].dark body {
   color: #ffffff;
+}
+
+[data-contrast="high"]
+  :where(a, button, [role="button"], input, [tabindex]):focus-visible {
+  outline-width: 4px;
+  outline-color: currentColor;
+}
+
+[data-contrast="high"] .hud-marker__plate {
+  border-width: 3px;
+}
+
+[data-contrast="soft"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: rgb(255 176 96 / 0.22);
+  mix-blend-mode: multiply;
+}
+
+[data-contrast="soft"] {
+  --surface-shadow: none;
+}
+
+[data-contrast="soft"] .hud-marker {
+  filter: none;
+}
+
+[data-contrast="soft"] .hud-marker--bus .hud-marker__plate,
+[data-contrast="soft"] .hud-marker--neon .hud-marker__ticks {
+  animation: none;
+}
+
+[data-contrast="soft"] .leaflet-tile-pane {
+  opacity: 0.85;
 }
 
 [data-braille="on"] body,

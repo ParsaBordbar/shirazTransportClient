@@ -1,4 +1,4 @@
-import { Eye, Palette, Type, Users } from "lucide-react";
+import { Contrast, Eye, Palette, Type, Users } from "lucide-react";
 
 import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 
@@ -9,6 +9,8 @@ import ModalTheme from "../Modal";
 import {
   COLOR_VISION_META,
   COLOR_VISION_MODES,
+  CONTRAST_META,
+  CONTRAST_MODES,
   TEXT_SCALE_META,
   TEXT_SCALES,
   useAccessibility,
@@ -29,6 +31,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
     setBoldText,
     colorVision,
     setColorVision,
+    contrast,
+    setContrast,
   } = useAccessibility();
 
   const themes: Theme[] = [
@@ -139,6 +143,20 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
             رنگ‌های نقشه اصلاح می‌شوند و مسیر و ایستگاه‌ها با شکل و الگو هم از
             هم متمایز می‌شوند.
           </p>
+        </SettingsSection>
+
+        <SettingsSection title="کنتراست و راحتی چشم" icon={Contrast}>
+          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-3 sm:gap-2">
+            {CONTRAST_MODES.map((mode) => (
+              <OptionButton
+                key={mode}
+                active={contrast === mode}
+                label={CONTRAST_META[mode].label}
+                description={CONTRAST_META[mode].description}
+                onClick={() => setContrast(mode)}
+              />
+            ))}
+          </div>
         </SettingsSection>
 
         <SettingsSection title="مشارکت‌کنندگان" icon={Users}>

@@ -5,6 +5,7 @@ import {
   STORAGE_KEY,
   type AccessibilityState,
   type ColorVision,
+  type Contrast,
   type TextScale,
 } from "./accessibilityState";
 
@@ -21,7 +22,7 @@ export function AccessibilityProvider({
     root.dataset.colorVision = state.colorVision;
     root.dataset.textScale = state.textScale;
     root.dataset.boldText = state.boldText ? "on" : "off";
-    root.dataset.contrast = state.highContrast ? "high" : "normal";
+    root.dataset.contrast = state.contrast;
     root.dataset.braille = state.braille ? "on" : "off";
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -50,8 +51,8 @@ export function AccessibilityProvider({
     [update],
   );
 
-  const setHighContrast = useCallback(
-    (enabled: boolean) => update("highContrast", enabled),
+  const setContrast = useCallback(
+    (mode: Contrast) => update("contrast", mode),
     [update],
   );
 
@@ -66,17 +67,10 @@ export function AccessibilityProvider({
       setColorVision,
       setTextScale,
       setBoldText,
-      setHighContrast,
+      setContrast,
       setBraille,
     }),
-    [
-      state,
-      setColorVision,
-      setTextScale,
-      setBoldText,
-      setHighContrast,
-      setBraille,
-    ],
+    [state, setColorVision, setTextScale, setBoldText, setContrast, setBraille],
   );
 
   return (

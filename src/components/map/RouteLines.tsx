@@ -19,9 +19,9 @@ interface RouteLinesProps {
 }
 
 function RouteLines({ routes, scheduleData, isReversed }: RouteLinesProps) {
-  const { highContrast, colorVision } = useAccessibility();
+  const { contrast, colorVision } = useAccessibility();
 
-  const weights = highContrast ? WEIGHTS.highContrast : WEIGHTS.normal;
+  const weights = contrast === "high" ? WEIGHTS.highContrast : WEIGHTS.normal;
 
   const patterned = colorVision !== "none";
 
