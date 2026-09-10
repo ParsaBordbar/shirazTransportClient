@@ -2,6 +2,7 @@ import { Box, Button, Chip, Stack, Typography } from "@mui/material";
 import { MapPin, Navigation2, Repeat, SquareM } from "lucide-react";
 
 import type { Station, WheelchairAccess } from "../../types/type";
+import { lineLabel } from "../../utils/station";
 
 import StationPathsSection from "../stations/StationPathsSection";
 import StationNeighborhoodsSection from "../stations/StationNeighborhoodsSection";
@@ -10,24 +11,15 @@ interface StationActionsProps {
   station: Station;
   isStart: boolean;
   isEnd: boolean;
-  onSetStart: () => void;
-  onSetEnd: () => void;
+  onSetStart?: () => void;
+  onSetEnd?: () => void;
 }
 
 const WHEELCHAIR_LABEL: Record<WheelchairAccess, string> = {
   yes: "دسترسی کامل با ویلچر",
   limited: "دسترسی محدود با ویلچر",
   no: "بدون دسترسی با ویلچر",
-};
-
-const lineLabel = (lineId: string) => {
-  const digits = lineId.replace(/\D/g, "");
-
-  if (!digits) return lineId;
-
-  const persian = digits.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
-
-  return `خط ${persian}`;
+  planned: "دسترسی با ویلچر در برنامه",
 };
 
 export default function StationActions({
@@ -170,110 +162,112 @@ export default function StationActions({
 
         <StationNeighborhoodsSection neighborhoods={station.neighborhoods} />
       </Box>
-      <Stack direction="row" spacing={0} className="flex items-center gap-4">
-        <Button
-          component="button"
-          type="button"
-          onClick={onSetStart}
-          aria-pressed={isStart}
-          sx={{
-            flex: 1,
-            minWidth: 0,
-
-            border: 0,
-            cursor: "pointer",
-
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-
-            gap: 0.75,
-
-            height: 46,
-            px: 1,
-
-            borderRadius: 2.5,
-
-            color: "text.primary",
-
-            backgroundColor: isStart ? "var(--chip-bg)" : "transparent",
-
-            transition: "background-color 0.2s ease, transform 0.15s ease",
-
-            "&:hover": {
-              backgroundColor: "var(--chip-bg)",
-            },
-
-            "&:active": {
-              transform: "scale(0.97)",
-            },
-          }}
-        >
-          <Navigation2 size={18} strokeWidth={2.3} />
-
-          <Typography
-            component="span"
+      {onSetStart && onSetEnd && (
+        <Stack direction="row" spacing={0} className="flex items-center gap-4">
+          <Button
+            component="button"
+            type="button"
+            onClick={onSetStart}
+            aria-pressed={isStart}
             sx={{
-              fontSize: 12,
-              fontWeight: 600,
-              whiteSpace: "nowrap",
+              flex: 1,
+              minWidth: 0,
+
+              border: 0,
+              cursor: "pointer",
+
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+
+              gap: 0.75,
+
+              height: 46,
+              px: 1,
+
+              borderRadius: 2.5,
+
+              color: "text.primary",
+
+              backgroundColor: isStart ? "var(--chip-bg)" : "transparent",
+
+              transition: "background-color 0.2s ease, transform 0.15s ease",
+
+              "&:hover": {
+                backgroundColor: "var(--chip-bg)",
+              },
+
+              "&:active": {
+                transform: "scale(0.97)",
+              },
             }}
           >
-            {isStart ? "مبدأ انتخاب شد" : "انتخاب مبدأ"}
-          </Typography>
-        </Button>
-        <Box
-          component="button"
-          type="button"
-          onClick={onSetEnd}
-          aria-pressed={isEnd}
-          sx={{
-            flex: 1,
-            minWidth: 0,
+            <Navigation2 size={18} strokeWidth={2.3} />
 
-            border: 0,
-            cursor: "pointer",
-
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-
-            gap: 0.75,
-
-            height: 46,
-            px: 1,
-
-            borderRadius: 2.5,
-
-            color: "text.primary",
-
-            backgroundColor: isEnd ? "var(--chip-bg)" : "transparent",
-
-            transition: "background-color 0.2s ease, transform 0.15s ease",
-
-            "&:hover": {
-              backgroundColor: "var(--chip-bg)",
-            },
-
-            "&:active": {
-              transform: "scale(0.97)",
-            },
-          }}
-        >
-          <MapPin size={18} strokeWidth={2.3} />
-
-          <Typography
-            component="span"
+            <Typography
+              component="span"
+              sx={{
+                fontSize: 12,
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {isStart ? "مبدأ انتخاب شد" : "انتخاب مبدأ"}
+            </Typography>
+          </Button>
+          <Box
+            component="button"
+            type="button"
+            onClick={onSetEnd}
+            aria-pressed={isEnd}
             sx={{
-              fontSize: 12,
-              fontWeight: 600,
-              whiteSpace: "nowrap",
+              flex: 1,
+              minWidth: 0,
+
+              border: 0,
+              cursor: "pointer",
+
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+
+              gap: 0.75,
+
+              height: 46,
+              px: 1,
+
+              borderRadius: 2.5,
+
+              color: "text.primary",
+
+              backgroundColor: isEnd ? "var(--chip-bg)" : "transparent",
+
+              transition: "background-color 0.2s ease, transform 0.15s ease",
+
+              "&:hover": {
+                backgroundColor: "var(--chip-bg)",
+              },
+
+              "&:active": {
+                transform: "scale(0.97)",
+              },
             }}
           >
-            {isEnd ? "مقصد انتخاب شد" : "انتخاب مقصد"}
-          </Typography>
-        </Box>
-      </Stack>
+            <MapPin size={18} strokeWidth={2.3} />
+
+            <Typography
+              component="span"
+              sx={{
+                fontSize: 12,
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {isEnd ? "مقصد انتخاب شد" : "انتخاب مقصد"}
+            </Typography>
+          </Box>
+        </Stack>
+      )}
     </Box>
   );
 }

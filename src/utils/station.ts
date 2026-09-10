@@ -8,3 +8,42 @@ export const stationToLatLng = (station: Station): LatLngExpression => [
   parseFloat(String(station.lat)),
   parseFloat(String(station.lon)),
 ];
+
+const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+
+export const lineLabel = (lineId: string) => {
+  const digits = lineId.replace(/\D/g, "");
+
+  if (!digits) return lineId;
+
+  return `خط ${digits.replace(/\d/g, (d) => PERSIAN_DIGITS[Number(d)])}`;
+};
+
+export const groupByLine = (stations: Station[]) => {
+  const byLine = new Map<string, Station[]>();
+
+  for (const station of stations) {
+    const list = byLine.get(station.line_id) ?? [];
+    list.push(station);
+    byLine.set(station.line_id, list);
+  }
+
+  for (const list of byLine.values()) {
+    list.sort((a, b) => a.order - b.order);
+  }
+
+  return byLine;
+};
+
+export const stationsBetween = (
+  line: Station[],
+  from: Station,
+  to: Station,
+) => {
+  const lo = Math.min(from.order, to.order);
+  const hi = Math.max(from.order, to.order);
+
+  const slice = line.filter((s) => s.order >= lo && s.order <= hi);
+
+  return from.order <= to.order ? slice : slice.reverse();
+};

@@ -7,8 +7,9 @@ import type { LatLngExpression } from "leaflet";
 import { useMediaQuery, useTheme } from "@mui/material";
 
 import useGetStations from "../hooks/useGetStations";
+import useGetLines from "../hooks/useGetLines";
 import useGetSchedule from "../hooks/useGetSchedule";
-import { useMetroRoute } from "../hooks/useMetroRoute";
+import { useMetroRoute, type Transfer } from "../hooks/useMetroRoute";
 
 import { useThemeApp } from "../components/themes/ThemeContext";
 
@@ -18,12 +19,15 @@ import DistanceInfo from "../components/map/DistanceInfo";
 import StationPicker from "../components/map/StationPicker";
 import StationMarkers from "../components/map/StationMarkers";
 import RouteLines from "../components/map/RouteLines";
+import LinePath from "../components/map/LinePath";
 import BoundaryRestrictor from "../components/map/BoundaryRestrictor";
 import MarkerScale from "../components/map/MarkerScale";
 import FlyToStation from "../components/map/FlyToStation";
 import VectorBaseLayer from "../components/map/VectorBaseLayer";
 import { supportsWebGL } from "../map/webgl";
 import type { AppThemeMap } from "../components/themes/createAppTheme";
+import type { LineId, ScheduleResponse, Station } from "../types/type";
+import { createLineDot } from "../constants/mapIcons";
 
 import { stationToLatLng } from "../utils/station";
 import { useTodayCalendar } from "../hooks/useTodayCalendar";
@@ -31,37 +35,56 @@ import TodayCalendarCard from "../components/map/TodayCalendarCard";
 
 const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
 
+const PRIMARY_LINE: LineId = "line1";
+const SECONDARY_LINE: LineId = "line2";
+
+const SECONDARY_LINE_COLOR = "var(--route-line2)";
+
 interface ThemeMapContentProps {
   themeVersion: number;
   currentTheme: string;
   mapConfig: AppThemeMap;
-  stations: any[];
-  startIndex: number | null;
-  endIndex: number | null;
+  primaryStations: Station[];
+  secondaryStations: Station[];
+  startId: string | null;
+  endId: string | null;
   isOverMd: boolean;
-  onSetStart: (index: number) => void;
-  onSetEnd: (index: number) => void;
+  onSetStart: (id: string) => void;
+  onSetEnd: (id: string) => void;
   focusPosition: LatLngExpression | null;
-  routes: any;
-  scheduleData: any;
-  isReversed: boolean;
+  legs: LatLngExpression[][];
+  busPath: LatLngExpression[] | null;
+  transfer: Transfer | null;
+  scheduleData: ScheduleResponse | null;
 }
 
 function ThemeMapContent({
   themeVersion,
   currentTheme,
   mapConfig,
-  stations,
-  startIndex,
-  endIndex,
+  primaryStations,
+  secondaryStations,
+  startId,
+  endId,
   isOverMd,
   onSetStart,
   onSetEnd,
   focusPosition,
-  routes,
+  legs,
+  busPath,
+  transfer,
   scheduleData,
-  isReversed,
 }: ThemeMapContentProps) {
+  const secondaryIcon = useMemo(() => createLineDot(SECONDARY_LINE_COLOR), []);
+
+  const secondaryMarkers = useMemo(
+    () =>
+      secondaryStations.filter(
+        (station) => !station.interchange_with?.includes(PRIMARY_LINE),
+      ),
+    [secondaryStations],
+  );
+
   return (
     <Fragment key={themeVersion}>
       {mapConfig.style && supportsWebGL() ? (
@@ -83,19 +106,40 @@ function ThemeMapContent({
 
       <FlyToStation position={focusPosition} />
 
+      <LinePath
+        stations={secondaryStations}
+        color={SECONDARY_LINE_COLOR}
+        halo
+        patternWhenColorBlind
+      />
+
+      <LinePath stations={primaryStations} color="var(--route-full)" />
+
+      <RouteLines
+        legs={legs}
+        busPath={busPath}
+        scheduleData={scheduleData}
+        transfer={transfer}
+      />
+
       <StationMarkers
-        stations={stations}
-        startIndex={startIndex}
-        endIndex={endIndex}
+        stations={secondaryMarkers}
+        startId={startId}
+        endId={endId}
         isOverMd={isOverMd}
         onSetStart={onSetStart}
         onSetEnd={onSetEnd}
+        defaultIcon={secondaryIcon}
+        showLine
       />
 
-      <RouteLines
-        routes={routes}
-        scheduleData={scheduleData}
-        isReversed={isReversed}
+      <StationMarkers
+        stations={primaryStations}
+        startId={startId}
+        endId={endId}
+        isOverMd={isOverMd}
+        onSetStart={onSetStart}
+        onSetEnd={onSetEnd}
       />
     </Fragment>
   );
@@ -104,9 +148,27 @@ function ThemeMapContent({
 export default function MetroMap() {
   const { theme: currentTheme, appTheme, themeVersion } = useThemeApp();
 
-  const themeData = appTheme.definition;
+  const {
+    data: primaryStations,
+    fetchStations: fetchPrimaryStations,
+    error,
+    loading,
+  } = useGetStations(PRIMARY_LINE);
 
-  const { data: stations, fetchStations, error, loading } = useGetStations();
+  const { data: secondaryStations, fetchStations: fetchSecondaryStations } =
+    useGetStations(SECONDARY_LINE);
+
+  const { fetchLines } = useGetLines();
+
+  const stations = useMemo(
+    () => [
+      ...primaryStations,
+      ...secondaryStations.filter(
+        (station) => !station.interchange_with?.includes(PRIMARY_LINE),
+      ),
+    ],
+    [primaryStations, secondaryStations],
+  );
 
   const {
     data: scheduleData,
@@ -121,17 +183,24 @@ export default function MetroMap() {
   } = useTodayCalendar({ refetchInterval: 60_000 });
 
   const {
-    routes,
-    startIndex,
-    endIndex,
-    setStartIndex,
-    setEndIndex,
-    isReversed,
+    startId,
+    endId,
+    setStartId,
+    setEndId,
+    start,
+    end,
+    legs,
+    busPath,
+    transfer,
+    trip,
+    tripLoading,
   } = useMetroRoute(
     stations,
     fetchSchedule,
     dataCalandarToday?.holiday ?? false,
   );
+
+  const hasSelection = Boolean(start && end && start.id !== end.id);
 
   const [focusPosition, setFocusPosition] = useState<LatLngExpression | null>(
     null,
@@ -145,86 +214,80 @@ export default function MetroMap() {
 
   const isOverMd = useMediaQuery(muiTheme.breakpoints.up("md"));
 
-  useEffect(() => {
-    console.log("Theme changed:", currentTheme);
-
-    console.log("Theme version:", themeVersion);
-
-    console.log("Theme data:", themeData);
-
-    console.log("MUI theme:", muiTheme);
-  }, [currentTheme, themeVersion, themeData, muiTheme]);
-
   const handleSetStart = useCallback(
-    (index: number) => {
-      if (index === endIndex) {
-        setEndIndex(null);
+    (id: string) => {
+      if (id === endId) {
+        setEndId(null);
       }
 
-      setStartIndex(index);
+      setStartId(id);
     },
-    [endIndex, setEndIndex, setStartIndex],
+    [endId, setEndId, setStartId],
   );
 
   const handleSetEnd = useCallback(
-    (index: number) => {
-      if (index === startIndex) {
-        setStartIndex(null);
+    (id: string) => {
+      if (id === startId) {
+        setStartId(null);
       }
 
-      setEndIndex(index);
+      setEndId(id);
     },
-    [startIndex, setStartIndex, setEndIndex],
+    [startId, setStartId, setEndId],
   );
 
   useEffect(() => {
     refetch();
-    fetchStations();
-  }, [fetchStations]);
+    fetchPrimaryStations();
+    fetchSecondaryStations();
+    fetchLines();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fetchPrimaryStations, fetchSecondaryStations, fetchLines]);
 
   useEffect(() => {
     if (!requestedStationId || stations.length === 0) {
       return;
     }
 
-    const index = stations.findIndex(
-      (station) => String(station.id) === requestedStationId,
+    const station = stations.find(
+      (candidate) => String(candidate.id) === requestedStationId,
     );
 
-    if (index === -1) {
+    if (!station) {
       return;
     }
 
-    setStartIndex(index);
+    setStartId(station.id);
 
-    setFocusPosition(stationToLatLng(stations[index]));
+    setFocusPosition(stationToLatLng(station));
 
     setSearchParams({}, { replace: true });
-  }, [requestedStationId, stations, setStartIndex, setSearchParams]);
+  }, [requestedStationId, stations, setStartId, setSearchParams]);
 
   const distanceInfo = useMemo(
     () => (
       <DistanceInfo
         scheduleData={scheduleData}
         scheduleLoading={scheduleLoading}
-        startIndex={startIndex}
-        endIndex={endIndex}
+        trip={trip}
+        tripLoading={tripLoading}
+        hasSelection={hasSelection}
       />
     ),
-    [scheduleData, scheduleLoading, startIndex, endIndex],
+    [scheduleData, scheduleLoading, trip, tripLoading, hasSelection],
   );
 
   const stationPicker = useMemo(
     () => (
       <StationPicker
-        startIndex={startIndex}
-        endIndex={endIndex}
-        onStartChange={setStartIndex}
-        onEndChange={setEndIndex}
+        startId={startId}
+        endId={endId}
+        onStartChange={setStartId}
+        onEndChange={setEndId}
         stations={stations}
       />
     ),
-    [startIndex, endIndex, stations, setStartIndex, setEndIndex],
+    [startId, endId, stations, setStartId, setEndId],
   );
 
   if (error) {
@@ -268,16 +331,18 @@ export default function MetroMap() {
             themeVersion={themeVersion}
             currentTheme={currentTheme}
             mapConfig={appTheme.map}
-            stations={stations}
-            startIndex={startIndex}
-            endIndex={endIndex}
+            primaryStations={primaryStations}
+            secondaryStations={secondaryStations}
+            startId={startId}
+            endId={endId}
             isOverMd={isOverMd}
             onSetStart={handleSetStart}
             onSetEnd={handleSetEnd}
             focusPosition={focusPosition}
-            routes={routes}
+            legs={legs}
+            busPath={busPath}
+            transfer={transfer}
             scheduleData={scheduleData}
-            isReversed={isReversed}
           />
         </MapContainer>
       </div>

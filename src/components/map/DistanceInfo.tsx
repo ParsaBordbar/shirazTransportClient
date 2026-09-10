@@ -1,29 +1,32 @@
 import { memo } from "react";
-import { Clock, TrainFront } from "lucide-react";
+import { Clock, Repeat, TrainFront } from "lucide-react";
 import Skeleton from "../Skeleton";
 import RouteReview from "./RouteReview";
-import type { ScheduleResponse } from "../../types/type";
+import type { ScheduleResponse, TripResponse } from "../../types/type";
 import { getActiveSchedule, getNextSchedule } from "../../utils/schedule";
+import { lineLabel } from "../../utils/station";
 
 interface DistanceInfoProps {
   scheduleData: ScheduleResponse | null;
   scheduleLoading: boolean;
-  startIndex: number | null;
-  endIndex: number | null;
+  trip: TripResponse | null;
+  tripLoading: boolean;
+  hasSelection: boolean;
 }
 
 function DistanceInfo({
   scheduleData,
   scheduleLoading,
-  startIndex,
-  endIndex,
+  trip,
+  tripLoading,
+  hasSelection,
 }: DistanceInfoProps) {
-  if (startIndex == null || endIndex == null) return null;
+  if (!hasSelection) return null;
 
   // Loading is checked before the data guard: on the first route selection
   // scheduleData is still null while the request is in flight, so testing it
   // first made this skeleton unreachable.
-  if (scheduleLoading || !scheduleData) {
+  if (scheduleLoading || tripLoading || !scheduleData) {
     return (
       <div className="glass flex h-12 w-full items-center justify-between gap-3 rounded-xl px-3">
         <Skeleton className="h-3 w-24 rounded" />
@@ -35,6 +38,8 @@ function DistanceInfo({
 
   const activeSchedule = getActiveSchedule(scheduleData.schedule);
   const nextSchedule = getNextSchedule(scheduleData.schedule);
+
+  const minutes = trip ? trip.total_minutes : scheduleData.tripDuration;
 
   return (
     <div className="flex items-center gap-2 w-full">
@@ -50,13 +55,22 @@ function DistanceInfo({
           <Clock className="max-md:size-4 dark:text-white text-black" />
         </li>
 
+        {trip && trip.transfers > 0 && (
+          <li className="flex items-center flex-row gap-1.5">
+            <p className="font-semibold dark:text-white text-black md:text-base text-sm whitespace-nowrap">
+              {trip.lines_used.map(lineLabel).join(" ← ")}
+            </p>
+            <Repeat className="max-md:size-4 dark:text-white text-black" />
+          </li>
+        )}
+
         <li className="flex items-center flex-row gap-1.5">
           <section className="flex items-center gap-1">
             <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-base text-sm">
               دقیقه
             </p>
             <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-base text-sm">
-              {scheduleData.tripDuration}
+              {minutes}
             </p>
           </section>
           <TrainFront className="dark:text-white text-black max-md:size-4" />

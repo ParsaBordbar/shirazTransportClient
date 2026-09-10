@@ -41,7 +41,8 @@
       "start": "#3f8fd0",
       "end": "#79c0f5",
       "full": "#ffffff",
-      "segment": "#3f8fd0"
+      "segment": "#3f8fd0",
+      "line2": "#ff8a1f"
     }
   },
   "mui": {

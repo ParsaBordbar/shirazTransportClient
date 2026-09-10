@@ -1,70 +1,136 @@
 import { useEffect, useMemo, useState } from "react";
 import type { LatLngExpression } from "leaflet";
-import type { Station } from "../types/type";
+import type { LineId, Station, TripStep } from "../types/type";
 import { smoothPath } from "../utils/geometry";
-import { stationToLatLng } from "../utils/station";
+import {
+  groupByLine,
+  stationsBetween,
+  stationToLatLng,
+} from "../utils/station";
+import useGetTrip from "./useGetTrip";
 
-const NO_ROUTES: LatLngExpression[][] = [];
+const NO_LEGS: LatLngExpression[][] = [];
+
+export interface Transfer {
+  station: Station;
+  fromLine: LineId;
+  toLine: LineId;
+}
+
+const rideSteps = (steps: TripStep[]) =>
+  steps.filter(
+    (step) => step.kind === "ride" && (step.station_ids?.length ?? 0) > 1,
+  );
 
 export function useMetroRoute(
   stations: Station[],
-  // Third argument is the API's `holiday` flag, not a direction flag — the
-  // previous name (`reversed`) made the hardcoded `false` below read as a bug.
   fetchSchedule: (fromId: string, toId: string, holiday: boolean) => void,
   isHoliday: boolean,
 ) {
-  const [startIndex, setStartIndex] = useState<number | null>(null);
-  const [endIndex, setEndIndex] = useState<number | null>(null);
+  const [startId, setStartId] = useState<string | null>(null);
+  const [endId, setEndId] = useState<string | null>(null);
 
-  const hasSelection =
-    startIndex !== null && endIndex !== null && startIndex !== endIndex;
+  const {
+    data: trip,
+    fetchTrip,
+    reset: resetTrip,
+    loading: tripLoading,
+  } = useGetTrip();
 
-  useEffect(() => {
-    if (!hasSelection) return;
-
-    const from = stations[startIndex];
-    const to = stations[endIndex];
-
-    if (!from || !to) return;
-
-    fetchSchedule(from.id, to.id, isHoliday);
-  }, [hasSelection, startIndex, endIndex, stations, fetchSchedule]);
-
-  // The full line is only recomputed when the station list itself changes;
-  // smoothPath is the most expensive call on this page.
-  const fullPath = useMemo(
-    () =>
-      stations.length > 0 ? smoothPath(stations.map(stationToLatLng)) : null,
+  const byId = useMemo(
+    () => new Map(stations.map((station) => [station.id, station])),
     [stations],
   );
 
-  const segmentPath = useMemo(() => {
-    if (!hasSelection || stations.length === 0) return null;
+  const byLine = useMemo(() => groupByLine(stations), [stations]);
 
-    const from = Math.min(startIndex, endIndex);
-    const to = Math.max(startIndex, endIndex);
+  const start = startId ? byId.get(startId) : undefined;
+  const end = endId ? byId.get(endId) : undefined;
 
-    return smoothPath(stations.slice(from, to + 1).map(stationToLatLng));
-  }, [hasSelection, startIndex, endIndex, stations]);
+  const hasSelection = Boolean(start && end && start.id !== end.id);
+  const sameLine = hasSelection && start!.line_id === end!.line_id;
 
-  // Derived rather than stored in state: the previous version drove this
-  // through four effects, so every selection change cost several extra renders
-  // and handed Leaflet a new array identity each time.
-  const routes = useMemo<LatLngExpression[][]>(() => {
-    if (!fullPath) return NO_ROUTES;
+  useEffect(() => {
+    if (!hasSelection) {
+      resetTrip();
+      return;
+    }
 
-    return segmentPath ? [fullPath, segmentPath] : [fullPath];
-  }, [fullPath, segmentPath]);
+    if (sameLine) {
+      resetTrip();
+      fetchSchedule(start!.id, end!.id, isHoliday);
+      return;
+    }
 
-  const isReversed =
-    startIndex !== null && endIndex !== null && startIndex > endIndex;
+    fetchTrip(start!.id, end!.id, isHoliday);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    hasSelection,
+    sameLine,
+    startId,
+    endId,
+    isHoliday,
+    fetchSchedule,
+    fetchTrip,
+    resetTrip,
+  ]);
+
+  useEffect(() => {
+    if (!trip || sameLine) return;
+
+    const [firstLeg] = rideSteps(trip.steps);
+
+    if (firstLeg) fetchSchedule(firstLeg.from, firstLeg.to, isHoliday);
+  }, [trip, sameLine, isHoliday, fetchSchedule]);
+
+  const legs = useMemo<LatLngExpression[][]>(() => {
+    if (!hasSelection) return NO_LEGS;
+
+    if (sameLine) {
+      const line = byLine.get(start!.line_id);
+
+      if (!line) return NO_LEGS;
+
+      return [
+        smoothPath(stationsBetween(line, start!, end!).map(stationToLatLng)),
+      ];
+    }
+
+    if (!trip) return NO_LEGS;
+
+    return rideSteps(trip.steps).map((step) =>
+      smoothPath(
+        step
+          .station_ids!.map((id) => byId.get(id))
+          .filter((s): s is Station => Boolean(s))
+          .map(stationToLatLng),
+      ),
+    );
+  }, [hasSelection, sameLine, start, end, byLine, byId, trip]);
+
+  const transfer = useMemo<Transfer | null>(() => {
+    if (sameLine || !trip || trip.steps.length < 2) return null;
+
+    const [first, second] = trip.steps;
+    const station = byId.get(first.to) ?? byId.get(second.from);
+
+    return station
+      ? { station, fromLine: first.line, toLine: second.line }
+      : null;
+  }, [sameLine, trip, byId]);
 
   return {
-    routes,
-    startIndex,
-    endIndex,
-    setStartIndex,
-    setEndIndex,
-    isReversed,
+    startId,
+    endId,
+    setStartId,
+    setEndId,
+    start: start ?? null,
+    end: end ?? null,
+    sameLine,
+    legs,
+    busPath: legs[0] ?? null,
+    transfer,
+    trip: sameLine ? null : trip,
+    tripLoading: !sameLine && tripLoading,
   };
 }

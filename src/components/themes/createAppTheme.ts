@@ -129,6 +129,8 @@ const validateDefinition = (file: string, raw: unknown): ThemeDefinition => {
   return raw as unknown as ThemeDefinition;
 };
 
+const DEFAULT_LINE2_COLOR = "#ff4fa3";
+
 const buildCSSVariables = (
   { colors }: ThemeDefinition,
   filterId: string | null,
@@ -155,6 +157,7 @@ const buildCSSVariables = (
     "--end-color": colors.route.end,
     "--route-full": colors.route.full,
     "--route-segment": colors.route.segment,
+    "--route-line2": colors.route.line2 ?? DEFAULT_LINE2_COLOR,
 
     "--map-filter": filterId ? `url(#${filterId})` : "none",
   }) as CSSProperties;

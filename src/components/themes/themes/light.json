@@ -34,7 +34,8 @@
       "start": "#07af57",
       "end": "#d64545",
       "full": "#6366f1",
-      "segment": "#07af57"
+      "segment": "#07af57",
+      "line2": "#e0338f"
     }
   },
   "mui": {

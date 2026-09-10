@@ -5,68 +5,57 @@ import Tooltips from "../Tooltips";
 import type { Station } from "../../types/type";
 
 interface StationPickerProps {
-  startIndex: number | null;
-  endIndex: number | null;
-  onStartChange: (index: number | null) => void;
-  onEndChange: (index: number | null) => void;
+  startId: string | null;
+  endId: string | null;
+  onStartChange: (id: string | null) => void;
+  onEndChange: (id: string | null) => void;
   stations: Station[];
 }
 
 function StationPicker({
-  startIndex,
-  endIndex,
+  startId,
+  endId,
   onStartChange,
   onEndChange,
   stations,
 }: StationPickerProps) {
-  // The selected names are pure functions of the indices, so they no longer
-  // live in state behind a pair of effects (which cost an extra render per
-  // selection and could show a stale name for one frame).
-  const start = startIndex !== null ? (stations[startIndex]?.name ?? "") : "";
-  const end = endIndex !== null ? (stations[endIndex]?.name ?? "") : "";
+  const byId = useMemo(
+    () => new Map(stations.map((station) => [station.id, station])),
+    [stations],
+  );
 
-  // Name -> index, so selecting is a hash lookup instead of a linear scan.
-  const indexByName = useMemo(() => {
-    const map = new Map<string, number>();
-
-    stations.forEach((station, index) => map.set(station.name, index));
-
-    return map;
-  }, [stations]);
+  const startName = startId ? (byId.get(startId)?.name ?? "") : "";
+  const endName = endId ? (byId.get(endId)?.name ?? "") : "";
 
   const handleStartSelect = useCallback(
-    (name: string) => {
-      const index = indexByName.get(name);
-
-      if (index !== undefined && index !== endIndex) onStartChange(index);
+    (id: string) => {
+      if (id !== endId) onStartChange(id);
     },
-    [indexByName, endIndex, onStartChange],
+    [endId, onStartChange],
   );
 
   const handleEndSelect = useCallback(
-    (name: string) => {
-      const index = indexByName.get(name);
-
-      if (index !== undefined && index !== startIndex) onEndChange(index);
+    (id: string) => {
+      if (id !== startId) onEndChange(id);
     },
-    [indexByName, startIndex, onEndChange],
+    [startId, onEndChange],
   );
 
   const handleSwap = useCallback(() => {
-    if (startIndex !== null && endIndex !== null) {
-      onEndChange(startIndex);
-      onStartChange(endIndex);
+    if (startId !== null && endId !== null) {
+      onEndChange(startId);
+      onStartChange(endId);
     }
-  }, [startIndex, endIndex, onStartChange, onEndChange]);
+  }, [startId, endId, onStartChange, onEndChange]);
 
   const startStations = useMemo(
-    () => stations.filter((_, index) => index !== endIndex),
-    [stations, endIndex],
+    () => stations.filter((station) => station.id !== endId),
+    [stations, endId],
   );
 
   const endStations = useMemo(
-    () => stations.filter((_, index) => index !== startIndex),
-    [stations, startIndex],
+    () => stations.filter((station) => station.id !== startId),
+    [stations, startId],
   );
 
   return (
@@ -74,7 +63,8 @@ function StationPicker({
       <Selector.Stations
         stations={startStations}
         label="مبدا"
-        selected={start}
+        selected={startId ?? undefined}
+        selectedLabel={startName}
         onChange={handleStartSelect}
       />
       <Tooltips.Glass title="تعویض مبدا و مقصد">
@@ -88,7 +78,8 @@ function StationPicker({
       <Selector.Stations
         stations={endStations}
         label="مقصد"
-        selected={end}
+        selected={endId ?? undefined}
+        selectedLabel={endName}
         onChange={handleEndSelect}
       />
     </div>

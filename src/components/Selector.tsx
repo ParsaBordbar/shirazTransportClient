@@ -1,18 +1,25 @@
-import { memo, useCallback, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { Menu, MenuItem } from "@mui/material";
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown } from "lucide-react";
+import { lineLabel } from "../utils/station";
 
 const StationSelector = memo(function StationSelector({
   label,
   onChange,
   selected,
+  selectedLabel,
   stations,
 }: SelectorProps) {
   const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined);
   const open = Boolean(anchorEl);
-  const value = selected ? selected : `ایستگاه ${label}`;
+  const value = selectedLabel || `ایستگاه ${label}`;
+
+  const multiLine = useMemo(
+    () => new Set(stations.map((s) => s.line_id)).size > 1,
+    [stations],
+  );
 
   const handleOpen = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     setMenuWidth(e.currentTarget.offsetWidth);
@@ -22,8 +29,8 @@ const StationSelector = memo(function StationSelector({
   const handleClose = useCallback(() => setAnchorEl(null), []);
 
   const handleSelect = useCallback(
-    (value: string) => {
-      onChange?.(value);
+    (id: string) => {
+      onChange?.(id);
       setAnchorEl(null);
     },
     [onChange],
@@ -77,12 +84,13 @@ const StationSelector = memo(function StationSelector({
         {stations.map((option: Station) => (
           <MenuItem
             key={option.id}
-            onClick={() => handleSelect(option.name)}
-            selected={option.name === selected}
+            onClick={() => handleSelect(option.id)}
+            selected={option.id === selected}
             sx={{
               justifyContent: "flex-end",
               textAlign: "right",
               fontWeight: 600,
+              gap: 1,
               fontSize: { xs: "0.75rem", sm: "0.875rem", md: "1rem" },
               color: "inherit",
               "&:hover": {
@@ -90,6 +98,15 @@ const StationSelector = memo(function StationSelector({
               },
             }}
           >
+            {multiLine && (
+              <span className="text-[0.7em] opacity-60 whitespace-nowrap">
+                {option.interchange
+                  ? [option.line_id, ...(option.interchange_with ?? [])]
+                      .map(lineLabel)
+                      .join(" · ")
+                  : lineLabel(option.line_id)}
+              </span>
+            )}
             {option.name}
           </MenuItem>
         ))}

@@ -7,7 +7,6 @@ import {
   PartyPopper,
   BriefcaseBusiness,
 } from "lucide-react";
-import "react-multi-date-picker/styles/layouts/mobile.css";
 import type { TodayCalendarResponse } from "../../hooks/useTodayCalendar";
 import PersianCalendar, { type JalaaliDate } from "../PersianCalendar";
 import Tooltips from "../Tooltips";
@@ -118,17 +117,19 @@ export default function TodayCalendarCard({
           {/* Status */}
           <div className="flex items-center gap-1.5">
             <div
-              className={`flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[8px] font-medium sm:gap-1 sm:px-2 sm:py-0.5 sm:text-[9px] lg:px-2.5 lg:py-1 lg:text-[10px] ${isOpen
-                ? "bg-emerald-500/15 text-emerald-400"
-                : "bg-rose-500/15 text-rose-400"
-                }`}
+              className={`flex shrink-0 items-center gap-1 rounded-full px-1.5 py-0.5 text-[8px] font-medium sm:gap-1 sm:px-2 sm:py-0.5 sm:text-[9px] lg:px-2.5 lg:py-1 lg:text-[10px] ${
+                isOpen
+                  ? "bg-emerald-500/15 text-emerald-400"
+                  : "bg-rose-500/15 text-rose-400"
+              }`}
             >
               <span className="text-xs sm:text-sm">
                 {isOpen ? "باز" : "بسته"}
               </span>
               <CircleDot
-                className={`h-1.5 w-1.5 sm:h-2 sm:w-2 ${isOpen ? "animate-pulse" : ""
-                  }`}
+                className={`h-1.5 w-1.5 sm:h-2 sm:w-2 ${
+                  isOpen ? "animate-pulse" : ""
+                }`}
                 fill="currentColor"
               />
             </div>
@@ -140,12 +141,12 @@ export default function TodayCalendarCard({
                   </span>
                   <PartyPopper className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
                 </>
-              ) : <>
-                <span className="truncate text-xs sm:text-sm">
-                  روزکاری
-                </span>
-                <BriefcaseBusiness className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-              </>}
+              ) : (
+                <>
+                  <span className="truncate text-xs sm:text-sm">روزکاری</span>
+                  <BriefcaseBusiness className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                </>
+              )}
             </div>
           </div>
         </div>

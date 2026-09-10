@@ -1,33 +1,35 @@
 import { memo, useCallback, useMemo, useState } from "react";
 import { Marker, Tooltip, useMap } from "react-leaflet";
 import { Typography } from "@mui/material";
+import type { DivIcon, LatLngExpression } from "leaflet";
 import { getIcons } from "../../constants/mapIcons";
 import { useAccessibility } from "../themes/accessibilityState";
-import { stationToLatLng } from "../../utils/station";
+import { lineLabel, stationToLatLng } from "../../utils/station";
 import StationActions from "./StationActions";
 import type { Station } from "../../types/type";
-import type { LatLngExpression } from "leaflet";
 import ModalTheme from "../Modal";
 
 interface StationMarkersProps {
   stations: Station[];
-  startIndex: number | null;
-  endIndex: number | null;
+  startId: string | null;
+  endId: string | null;
   isOverMd: boolean;
-  onSetStart: (index: number) => void;
-  onSetEnd: (index: number) => void;
+  onSetStart: (id: string) => void;
+  onSetEnd: (id: string) => void;
+  defaultIcon?: DivIcon;
+  showLine?: boolean;
 }
 
 interface StationMarkerProps {
   station: Station;
   position: LatLngExpression;
-  index: number;
   isStart: boolean;
   isEnd: boolean;
   permanentTooltip: boolean;
-  icon: ReturnType<typeof getIcons>[keyof ReturnType<typeof getIcons>];
-  onSetStart: (index: number) => void;
-  onSetEnd: (index: number) => void;
+  showLine: boolean;
+  icon: DivIcon;
+  onSetStart: (id: string) => void;
+  onSetEnd: (id: string) => void;
   onAfterAction: () => void;
 }
 
@@ -38,52 +40,56 @@ interface StationMarkerProps {
 const StationMarker = memo(function StationMarker({
   station,
   position,
-  index,
   isStart,
   isEnd,
   permanentTooltip,
+  showLine,
   icon,
   onSetStart,
   onSetEnd,
   onAfterAction,
 }: StationMarkerProps) {
-  const [selectedStation, setSelectedStation] = useState<Station | null>(null);
-
-  const handleStationClick = (station: Station) => {
-    setSelectedStation(station);
-  };
-
-  const handleCloseStation = () => {
-    setSelectedStation(null);
-  };
+  const [open, setOpen] = useState(false);
 
   const handleSetStart = useCallback(() => {
-    onSetStart(index);
-    setSelectedStation(null);
+    onSetStart(station.id);
+    setOpen(false);
     onAfterAction();
-  }, [onSetStart, index, onAfterAction]);
+  }, [onSetStart, station.id, onAfterAction]);
 
   const handleSetEnd = useCallback(() => {
-    onSetEnd(index);
-    setSelectedStation(null);
+    onSetEnd(station.id);
+    setOpen(false);
     onAfterAction();
-  }, [onSetEnd, index, onAfterAction]);
+  }, [onSetEnd, station.id, onAfterAction]);
+
+  const lines = station.interchange
+    ? [station.line_id, ...(station.interchange_with ?? [])]
+    : [station.line_id];
 
   return (
     <Marker
       position={position}
       icon={icon}
-      eventHandlers={{
-        click: () => handleStationClick(station),
-      }}
+      eventHandlers={{ click: () => setOpen(true) }}
     >
       <Tooltip
-        className="station-tooltip border-none! flex items-center !rounded-xl gap-1"
+        key={permanentTooltip ? "permanent" : "hover"}
+        className={`station-tooltip border-none! flex items-center !rounded-xl gap-1 ${
+          permanentTooltip ? "station-tooltip--permanent" : ""
+        }`}
         permanent={permanentTooltip}
+        direction="top"
+        offset={[0, -8]}
       >
         <Typography className="sm:text-sm! dark:text-white text-xs! !font-semibold">
           {station.name}
         </Typography>
+        {(showLine || station.interchange) && (
+          <Typography className="station-tooltip__line dark:text-white text-xs!">
+            {lines.map(lineLabel).join(" · ")}
+          </Typography>
+        )}
         {isStart && (
           <Typography className="sm:text-sm! dark:text-white text-xs!">
             مبدا
@@ -98,13 +104,13 @@ const StationMarker = memo(function StationMarker({
 
       <ModalTheme.Glass
         style={{ padding: "20px" }}
-        open={selectedStation !== null}
-        onClose={handleCloseStation}
+        open={open}
+        onClose={() => setOpen(false)}
         hideScroll
       >
-        {selectedStation && (
+        {open && (
           <StationActions
-            station={selectedStation}
+            station={station}
             isStart={isStart}
             isEnd={isEnd}
             onSetStart={handleSetStart}
@@ -118,11 +124,13 @@ const StationMarker = memo(function StationMarker({
 
 function StationMarkers({
   stations,
-  startIndex,
-  endIndex,
+  startId,
+  endId,
   isOverMd,
   onSetStart,
   onSetEnd,
+  defaultIcon,
+  showLine = false,
 }: StationMarkersProps) {
   const { colorVision } = useAccessibility();
 
@@ -142,16 +150,16 @@ function StationMarkers({
           key={station.id}
           station={station}
           position={positions[i]}
-          index={i}
-          isStart={i === startIndex}
-          isEnd={i === endIndex}
+          isStart={station.id === startId}
+          isEnd={station.id === endId}
           permanentTooltip={!isOverMd}
+          showLine={showLine}
           icon={
-            i === startIndex
+            station.id === startId
               ? icons.start
-              : i === endIndex
+              : station.id === endId
                 ? icons.end
-                : icons.default
+                : (defaultIcon ?? icons.default)
           }
           onSetStart={onSetStart}
           onSetEnd={onSetEnd}

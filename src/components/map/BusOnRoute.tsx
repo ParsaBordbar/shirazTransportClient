@@ -14,10 +14,9 @@ import { useThemeApp } from "../themes/ThemeContext";
 interface BusOnRouteProps {
   path: LatLngExpression[];
   schedule: { departure: string; arrival: string }[];
-  isReversed: boolean;
 }
 
-function BusOnRoute({ path, schedule, isReversed }: BusOnRouteProps) {
+function BusOnRoute({ path, schedule }: BusOnRouteProps) {
   const [position, setPosition] = useState<LatLngExpression | null>(null);
 
   const { theme } = useThemeApp();
@@ -29,7 +28,7 @@ function BusOnRoute({ path, schedule, isReversed }: BusOnRouteProps) {
     const updatePosition = () => {
       const activeSchedule = getActiveSchedule(schedule);
       const nextSchedule = getNextSchedule(schedule);
-      const correctPath = isReversed ? [...path].reverse() : path;
+      const correctPath = path;
 
       if (!activeSchedule) {
         setPosition(
@@ -59,7 +58,7 @@ function BusOnRoute({ path, schedule, isReversed }: BusOnRouteProps) {
       clearTimeout(timeout);
       if (interval) clearInterval(interval);
     };
-  }, [path, schedule, isReversed]);
+  }, [path, schedule]);
 
   const icon = useMemo(
     () => getIcons(colorVision !== "none").bus,

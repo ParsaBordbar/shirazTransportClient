@@ -20,7 +20,19 @@ export interface Line {
   stations: Station[];
 }
 
-export type WheelchairAccess = "yes" | "no" | "limited";
+export interface LineInfo {
+  id: LineId;
+  number: number;
+  name: string;
+  name_en: string;
+  color: string;
+  status: "operational" | "under_construction" | "planned" | string;
+  from: string;
+  to: string;
+  station_count: number;
+}
+
+export type WheelchairAccess = "yes" | "no" | "limited" | "planned";
 
 export interface Station {
   id: string;
@@ -36,6 +48,38 @@ export interface Station {
   landmarks: string[];
   street_access: string[];
   neighborhoods: string[];
+}
+
+export type TripStepKind = "ride" | "transfer" | string;
+
+export interface TripStep {
+  kind: TripStepKind;
+  line: LineId;
+  line_name: string;
+  line_color: string;
+  from: string;
+  to: string;
+  from_name_fa: string;
+  to_name_fa: string;
+  stops: number;
+  minutes: number;
+  direction: string;
+  station_ids?: string[];
+}
+
+export interface TripResponse {
+  origin: string;
+  destination: string;
+  origin_name: string;
+  destination_name: string;
+  total_stops: number;
+  transfers: number;
+  total_minutes: number;
+  ride_minutes: number;
+  transfer_minutes: number;
+  lines_used: LineId[];
+  path: string[];
+  steps: TripStep[];
 }
 
 export interface ApiError {
@@ -72,5 +116,6 @@ export interface SelectorProps {
   to?: boolean;
   initialSelect?: string;
   selected?: string;
+  selectedLabel?: string;
   stations: Station[];
 }

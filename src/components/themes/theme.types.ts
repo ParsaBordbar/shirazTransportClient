@@ -29,6 +29,7 @@ export interface ThemeColors {
     end: string;
     full: string;
     segment: string;
+    line2?: string;
   };
 }
 
