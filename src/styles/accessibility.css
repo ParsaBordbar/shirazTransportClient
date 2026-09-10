@@ -49,6 +49,7 @@
 
 @media (max-width: 767px) {
   .bottom-nav {
+    width: max-content;
     max-width: calc(100vw - 1.5rem);
     flex-wrap: wrap;
   }
