@@ -55,7 +55,7 @@
 .glass {
   background-color: var(--bg);
   /* border: 1px solid var(--surface-border); */
-  box-shadow: var(--surface-shadow);
+  /* box-shadow: var(--surface-shadow); */
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
 }
