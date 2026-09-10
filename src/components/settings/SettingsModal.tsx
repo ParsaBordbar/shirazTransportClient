@@ -1,4 +1,4 @@
-import { Palette, Type, Users } from "lucide-react";
+import { Eye, Palette, Type, Users } from "lucide-react";
 
 import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 
@@ -7,6 +7,8 @@ import SettingsSection, { OptionButton, ToggleRow } from "./SettingsSection";
 import Contributors from "./Contributors";
 import ModalTheme from "../Modal";
 import {
+  COLOR_VISION_META,
+  COLOR_VISION_MODES,
   TEXT_SCALE_META,
   TEXT_SCALES,
   useAccessibility,
@@ -20,7 +22,14 @@ interface SettingsModalProps {
 export default function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { theme, setTheme } = useThemeApp();
 
-  const { textScale, setTextScale, boldText, setBoldText } = useAccessibility();
+  const {
+    textScale,
+    setTextScale,
+    boldText,
+    setBoldText,
+    colorVision,
+    setColorVision,
+  } = useAccessibility();
 
   const themes: Theme[] = [
     "light",
@@ -111,6 +120,25 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
               onChange={setBoldText}
             />
           </div>
+        </SettingsSection>
+
+        <SettingsSection title="دید رنگی" icon={Eye}>
+          <div className="grid grid-cols-2 gap-2.5 p-4 sm:grid-cols-4 sm:gap-2">
+            {COLOR_VISION_MODES.map((mode) => (
+              <OptionButton
+                key={mode}
+                active={colorVision === mode}
+                label={COLOR_VISION_META[mode].label}
+                description={COLOR_VISION_META[mode].description}
+                onClick={() => setColorVision(mode)}
+              />
+            ))}
+          </div>
+
+          <p className="px-4 pb-4 text-right text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
+            رنگ‌های نقشه اصلاح می‌شوند و مسیر و ایستگاه‌ها با شکل و الگو هم از
+            هم متمایز می‌شوند.
+          </p>
         </SettingsSection>
 
         <SettingsSection title="مشارکت‌کنندگان" icon={Users}>

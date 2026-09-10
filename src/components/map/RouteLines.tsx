@@ -10,6 +10,8 @@ const WEIGHTS = {
   highContrast: [7, 10],
 } as const;
 
+const SEGMENT_DASH = "2 14";
+
 interface RouteLinesProps {
   routes: LatLngExpression[][];
   scheduleData: ScheduleResponse | null;
@@ -17,11 +19,11 @@ interface RouteLinesProps {
 }
 
 function RouteLines({ routes, scheduleData, isReversed }: RouteLinesProps) {
-  const { highContrast } = useAccessibility();
+  const { highContrast, colorVision } = useAccessibility();
 
-  // Hoisted to module constants so the weight pair keeps a stable identity and
-  // PathLine's effect does not tear down and re-add the polyline each render.
   const weights = highContrast ? WEIGHTS.highContrast : WEIGHTS.normal;
+
+  const patterned = colorVision !== "none";
 
   return (
     <>
@@ -31,6 +33,7 @@ function RouteLines({ routes, scheduleData, isReversed }: RouteLinesProps) {
           coords={coords}
           color={i === 0 ? "var(--route-full)" : "var(--route-segment)"}
           weight={i === 0 ? weights[0] : weights[1]}
+          dashArray={patterned && i !== 0 ? SEGMENT_DASH : undefined}
         />
       ))}
       {routes[1] &&

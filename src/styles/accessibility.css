@@ -10,6 +10,25 @@
   filter: url(#daltonize-tritan);
 }
 
+[data-color-vision]:not([data-color-vision="none"])
+  .hud-marker--start
+  .hud-marker__plate {
+  border-style: solid;
+}
+
+[data-color-vision]:not([data-color-vision="none"])
+  .hud-marker--end
+  .hud-marker__plate {
+  border-style: dashed;
+}
+
+[data-color-vision]:not([data-color-vision="none"])
+  .hud-marker--bus
+  .hud-marker__plate {
+  border-style: double;
+  border-width: 3px;
+}
+
 [data-text-scale="large"] {
   font-size: 115%;
 }

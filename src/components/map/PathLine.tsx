@@ -6,9 +6,15 @@ interface PathLineProps {
   coords: LatLngExpression[];
   color?: string;
   weight?: number;
+  dashArray?: string;
 }
 
-function PathLine({ coords, color = "red", weight = 8 }: PathLineProps) {
+function PathLine({
+  coords,
+  color = "red",
+  weight = 8,
+  dashArray,
+}: PathLineProps) {
   const map = useMap();
 
   useEffect(() => {
@@ -20,12 +26,13 @@ function PathLine({ coords, color = "red", weight = 8 }: PathLineProps) {
       opacity: 1,
       lineJoin: "round",
       lineCap: "round",
+      dashArray,
     }).addTo(map);
 
     return () => {
       map.removeLayer(polyline);
     };
-  }, [coords, map, color, weight]);
+  }, [coords, map, color, weight, dashArray]);
 
   return null;
 }
