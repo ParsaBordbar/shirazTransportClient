@@ -347,7 +347,7 @@ export default function PersianCalendar({
                 : "text-gray-700 dark:text-gray-300"
                 }`}
             >
-              {selectedDayDetail.holiday ? "مترو در دسترس نیست" : "مترو در دسترس است"}
+              {selectedDayDetail.holiday ? "تعطیل رسمی" : "روزکاری"}
             </span>
           </div>
 
