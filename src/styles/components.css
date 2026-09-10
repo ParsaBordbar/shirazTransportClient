@@ -369,29 +369,17 @@
   border-right-color: var(--surface-border);
 }
 
-[data-theme="dark"] .leaflet-tile-pane {
-  filter: url(#map-duotone-dark);
+/* --map-filter is set per theme by the theme creator (createAppTheme.ts). */
+.leaflet-tile-pane {
+  filter: var(--map-filter, none);
 }
 
-[data-theme="cyberpunk"] .leaflet-tile-pane {
-  filter: url(#map-duotone-cyberpunk);
-}
-
-[data-theme="watchdogs"] .leaflet-tile-pane {
-  filter: url(#map-duotone-watchdogs);
-}
-
-[data-theme="gta"] .leaflet-tile-pane {
-  filter: url(#map-gta);
-}
-
-[data-theme="persepolis"] .leaflet-tile-pane,
 [data-theme="persepolis"] .app-bg-image-light {
-  filter: url(#map-persepolis);
+  filter: var(--map-filter, none);
 }
 
 [data-theme="watchdogs"] .app-bg-image {
-  filter: url(#map-duotone-watchdogs);
+  filter: var(--map-filter, none);
 }
 
 .skeleton {

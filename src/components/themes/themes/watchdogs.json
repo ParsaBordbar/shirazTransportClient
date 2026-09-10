@@ -2,8 +2,18 @@
   "id": "watchdogs",
   "name": "واچ‌داگز",
   "mode": "dark",
-  "mapFilter": "map-duotone-watchdogs",
-  "mapURL": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  "map": {
+    "style": "dark-matter",
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": {
+      "type": "duotone",
+      "from": "#16191b",
+      "to": "#cfd8dc",
+      "slope": 9,
+      "intercept": -0.28
+    }
+  },
   "meta": {
     "description": "شهر خاکستری",
     "author": "Default",

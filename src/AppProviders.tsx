@@ -1,10 +1,8 @@
-import { useMemo } from "react";
 import { ThemeProvider } from "@mui/material/styles";
 import { BrowserRouter } from "react-router-dom";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 
 import App from "./App";
-import { getTheme } from "./theme";
 
 import {
   ThemeProviderMode,
@@ -17,11 +15,9 @@ import MapFilters from "./components/map/MapFilters";
 import BottomPanel from "./components/BottomPanel";
 
 function MuiThemeProvider({ children }: { children: React.ReactNode }) {
-  const { theme } = useThemeApp();
+  const { appTheme } = useThemeApp();
 
-  const muiTheme = useMemo(() => getTheme(theme), [theme]);
-  console.log(muiTheme);
-  return <ThemeProvider theme={muiTheme}>{children}</ThemeProvider>;
+  return <ThemeProvider theme={appTheme.mui}>{children}</ThemeProvider>;
 }
 
 export default function AppProviders() {

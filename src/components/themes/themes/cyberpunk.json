@@ -2,8 +2,18 @@
   "id": "cyberpunk",
   "name": "سایبرپانک",
   "mode": "dark",
-  "mapFilter": "map-duotone-cyberpunk",
-  "mapURL": "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
+  "map": {
+    "style": "dark-matter",
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": {
+      "type": "duotone",
+      "from": "#0a1628",
+      "to": "#d6b352",
+      "slope": 8,
+      "intercept": -0.25
+    }
+  },
   "meta": {
     "description": "خیابان‌های طلایی",
     "author": "Default",

@@ -2,8 +2,11 @@
   "id": "light",
   "name": "روشن",
   "mode": "light",
-  "mapFilter": null,
-  "mapURL": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+  "map": {
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": null
+  },
   "meta": {
     "description": "پس‌زمینه روشن",
     "author": "Default",
