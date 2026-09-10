@@ -1,6 +1,6 @@
-# Shiraz Transport Client
+# Shiraz Metro Client
 
-This is the official repo for the Shiraz Transport client app(s).
+This is the officail repo for ShirazMetro Client app(s).
 
 ## Devs Guide
 
