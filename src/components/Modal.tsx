@@ -1,5 +1,13 @@
-import type { ReactNode, CSSProperties } from "react";
-import { Dialog, Button, useMediaQuery, useTheme, Box } from "@mui/material";
+import { forwardRef, type ReactNode, type CSSProperties } from "react";
+import {
+  Dialog,
+  Button,
+  useMediaQuery,
+  useTheme,
+  Box,
+  Slide,
+} from "@mui/material";
+import type { TransitionProps } from "@mui/material/transitions";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
 
 interface GlassModalProps {
@@ -11,6 +19,13 @@ interface GlassModalProps {
   size?: "xs" | "sm" | "md" | "lg";
 }
 
+const SlideUp = forwardRef(function SlideUp(
+  props: TransitionProps & { children: React.ReactElement },
+  ref: React.Ref<unknown>,
+) {
+  return <Slide direction="up" ref={ref} {...props} />;
+});
+
 function Glass({
   open,
   onClose,
@@ -21,15 +36,15 @@ function Glass({
 }: GlassModalProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
-  console.log(hideScroll);
+
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      fullScreen={isMobile}
       fullWidth
       maxWidth={size}
       scroll="paper"
+      slots={isMobile ? { transition: SlideUp } : undefined}
       slotProps={{
         backdrop: {
           sx: {
@@ -38,10 +53,19 @@ function Glass({
             WebkitBackdropFilter: "blur(8px)",
           },
         },
+        container: {
+          sx: {
+            alignItems: {
+              xs: "flex-end",
+              sm: "center",
+            },
+          },
+        },
         paper: {
           sx: {
+            width: "100%",
             maxHeight: {
-              xs: "100%",
+              xs: "calc(100dvh - 40px)",
               sm: "calc(100vh - 48px)",
             },
             m: {
@@ -49,8 +73,12 @@ function Glass({
               sm: 3,
             },
             borderRadius: {
-              xs: 0,
+              xs: "28px 28px 0 0",
               sm: 5,
+            },
+            pb: {
+              xs: "env(safe-area-inset-bottom)",
+              sm: 0,
             },
             overflow: "hidden",
             background: "var(--bg)",
@@ -64,6 +92,23 @@ function Glass({
         },
       }}
     >
+      {isMobile && (
+        <Box
+          aria-hidden="true"
+          sx={{
+            width: 40,
+            height: 5,
+            borderRadius: 999,
+            mx: "auto",
+            mb: 1.5,
+            mt: -1,
+            flexShrink: 0,
+            backgroundColor: "var(--text-secondary)",
+            opacity: 0.5,
+          }}
+        />
+      )}
+
       {hideScroll ? (
         <Box
           sx={{
@@ -83,7 +128,7 @@ function Glass({
               autoHideDelay: 300,
             },
           }}
-          style={{ height: "100vh" }}
+          style={{ maxHeight: "100%" }}
           defer
         >
           <Box
