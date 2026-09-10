@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Github } from "lucide-react";
 
-const REPO = "ParsaBordbar/shirazMetroClient";
+const REPO = "ParsaBordbar/shiraz-transport";
 const REPO_URL = `https://github.com/${REPO}`;
 const CACHE_KEY = "contributors";
 const CACHE_TTL = 24 * 60 * 60 * 1000;

@@ -18,9 +18,9 @@ export default defineConfig({
       ],
 
       manifest: {
-        name: "Shiraz Metro",
-        short_name: "ShirazMetro",
-        description: "Shiraz Metro map and station explorer",
+        name: "Shiraz Transport",
+        short_name: "ShirazTransport",
+        description: "Shiraz public transport map, stations and schedules",
         theme_color: "#0f172a",
         background_color: "#000000",
         display: "standalone",
