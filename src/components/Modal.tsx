@@ -76,10 +76,6 @@ function Glass({
               xs: "28px 28px 0 0",
               sm: 5,
             },
-            pb: {
-              xs: "env(safe-area-inset-bottom)",
-              sm: 0,
-            },
             overflow: "hidden",
             background: "var(--bg)",
             backdropFilter: "blur(24px) saturate(160%)",
@@ -92,7 +88,7 @@ function Glass({
         },
       }}
     >
-      {isMobile && (
+      {/* {isMobile && (
         <Box
           aria-hidden="true"
           sx={{
@@ -107,7 +103,7 @@ function Glass({
             opacity: 0.5,
           }}
         />
-      )}
+      )} */}
 
       {hideScroll ? (
         <Box
