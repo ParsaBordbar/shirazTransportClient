@@ -47,6 +47,18 @@
   line-height: 1.5;
 }
 
+@media (max-width: 767px) {
+  .bottom-nav {
+    max-width: calc(100vw - 1.5rem);
+    flex-wrap: wrap;
+  }
+
+  .bottom-nav > * {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
 [data-bold-text="on"] body,
 [data-bold-text="on"] .MuiTypography-root,
 [data-bold-text="on"] button,
@@ -154,18 +166,23 @@
   }
 
   [data-one-hand]:not([data-one-hand="off"]) .bottom-nav {
+    --tw-translate-x: 0px;
+    --tw-translate-y: 0px;
     transform: none;
+    translate: none;
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
   }
 
   [data-one-hand="right"] .bottom-nav {
     left: auto;
     right: 0.75rem;
+    justify-content: flex-end;
   }
 
   [data-one-hand="left"] .bottom-nav {
     left: 0.75rem;
     right: auto;
+    justify-content: flex-start;
   }
 
   [data-one-hand]:not([data-one-hand="off"]) .leaflet-top.leaflet-left {
