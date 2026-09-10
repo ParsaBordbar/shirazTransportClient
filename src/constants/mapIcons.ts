@@ -13,8 +13,15 @@ const createIcon = (
     iconAnchor: anchor,
   });
 
+const stationDot = new DivIcon({
+  className: "station-dot-wrapper",
+  html: `<span class="station-dot"></span>`,
+  iconSize: [22, 22],
+  iconAnchor: [11, 11],
+});
+
 export const icons = {
-  default: createIcon("/svgs/blue-mark.svg", "default", [40, 40], [12, 40]),
+  default: stationDot,
   start: createIcon("/svgs/green-mark.svg", "start", [40, 40], [12, 40]),
   end: createIcon("/svgs/red-mark.svg", "end", [40, 40], [12, 40]),
   bus: createIcon("/svgs/bus.svg", "bus", [40, 40], [20, 20]),
