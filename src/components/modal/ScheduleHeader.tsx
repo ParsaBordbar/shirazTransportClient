@@ -1,4 +1,4 @@
-import { Box, duration, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import type { TripResponse } from "../../types/type";
 import TripStepsList from "../map/TripStepsList";
 
@@ -6,14 +6,14 @@ interface ScheduleHeaderProps {
   startStation: string;
   destinationStation: string;
   trip?: TripResponse | null;
-  duration: number
+  duration: number;
 }
 
 export default function ScheduleHeader({
   startStation,
   destinationStation,
   trip,
-  duration
+  duration,
 }: ScheduleHeaderProps) {
   return (
     <Box
@@ -40,15 +40,15 @@ export default function ScheduleHeader({
         >
           <TripStepsList steps={trip.steps} />
         </Box>
-      ) :
+      ) : (
         <Box
           sx={{
             width: "100%",
             backgroundColor: "action.hover",
             display: "flex",
             alignItems: "center",
-            flexDirection: 'column',
-            justifyContent: 'center',
+            flexDirection: "column",
+            justifyContent: "center",
             gap: 0.5,
             px: { xs: 1.5, sm: 2 },
             py: { xs: 1.25, sm: 1.5 },
@@ -81,7 +81,7 @@ export default function ScheduleHeader({
             {duration} دقیقه
           </Typography>
         </Box>
-      }
+      )}
     </Box>
   );
 }
