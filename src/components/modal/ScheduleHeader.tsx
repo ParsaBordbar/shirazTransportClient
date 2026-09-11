@@ -6,9 +6,7 @@ interface ScheduleHeaderProps {
   trip?: TripResponse | null;
 }
 
-export default function ScheduleHeader({
-  trip,
-}: ScheduleHeaderProps) {
+export default function ScheduleHeader({ trip }: ScheduleHeaderProps) {
   return (
     <Box
       component={"div"}

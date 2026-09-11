@@ -69,9 +69,7 @@ export default function ReviewPath({ data, trip }: ReviewPathProps) {
   return (
     <>
       <Box sx={{ flexShrink: 0 }}>
-        <ScheduleHeader
-          trip={trip}
-        />
+        <ScheduleHeader trip={trip} />
       </Box>
       <Box
         sx={{

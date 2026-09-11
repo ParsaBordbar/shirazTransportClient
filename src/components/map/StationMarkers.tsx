@@ -68,7 +68,7 @@ const StationMarker = memo(function StationMarker({
     ? [station.line_id, ...(station.interchange_with ?? [])]
     : [station.line_id];
 
-  console.log(lines)
+  console.log(lines);
   return (
     <Marker
       position={position}
@@ -77,8 +77,9 @@ const StationMarker = memo(function StationMarker({
     >
       <Tooltip
         key={permanentTooltip ? "permanent" : "hover"}
-        className={`station-tooltip border-none! flex items-center !rounded-xl gap-1 ${permanentTooltip ? "station-tooltip--permanent" : ""
-          }`}
+        className={`station-tooltip border-none! flex items-center !rounded-xl gap-1 ${
+          permanentTooltip ? "station-tooltip--permanent" : ""
+        }`}
         permanent={permanentTooltip}
         direction="top"
         offset={[0, -8]}

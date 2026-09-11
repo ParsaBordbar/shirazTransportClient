@@ -3,35 +3,35 @@ import type { TripStep } from "../../types/type";
 import TripStepItem from "./TripStepItem";
 
 interface TripStepsListProps {
-    steps: TripStep[];
+  steps: TripStep[];
 }
 
 export default function TripStepsList({ steps }: TripStepsListProps) {
-    const rideSteps = steps.filter(
-        (step) => step.kind === "ride" && (step.station_ids?.length ?? 0) > 1,
-    );
+  const rideSteps = steps.filter(
+    (step) => step.kind === "ride" && (step.station_ids?.length ?? 0) > 1,
+  );
 
-    return (
-        <Box
-            component="ul"
-            sx={{
-                display: "flex",
-                flexDirection: "column",
-                m: 0,
-                p: 0,
-                listStyle: "none",
-            }}
-        >
-            {rideSteps.map((step, index) => (
-                <TripStepItem
-                    key={`${step.line}-${step.from}-${step.to}-${index}`}
-                    step={step}
-                    isTransferAfter={
-                        index < rideSteps.length - 1 &&
-                        rideSteps[index + 1].line !== step.line
-                    }
-                />
-            ))}
-        </Box>
-    );
+  return (
+    <Box
+      component="ul"
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        m: 0,
+        p: 0,
+        listStyle: "none",
+      }}
+    >
+      {rideSteps.map((step, index) => (
+        <TripStepItem
+          key={`${step.line}-${step.from}-${step.to}-${index}`}
+          step={step}
+          isTransferAfter={
+            index < rideSteps.length - 1 &&
+            rideSteps[index + 1].line !== step.line
+          }
+        />
+      ))}
+    </Box>
+  );
 }
