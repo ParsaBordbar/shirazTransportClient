@@ -8,6 +8,7 @@ import { lineLabel, stationToLatLng } from "../../utils/station";
 import StationActions from "./StationActions";
 import type { Station } from "../../types/type";
 import ModalTheme from "../Modal";
+import { RefreshCw } from "lucide-react";
 
 interface StationMarkersProps {
   stations: Station[];
@@ -75,15 +76,15 @@ const StationMarker = memo(function StationMarker({
     >
       <Tooltip
         key={permanentTooltip ? "permanent" : "hover"}
-        className={`station-tooltip border-none! flex items-center !rounded-xl gap-1 ${
-          permanentTooltip ? "station-tooltip--permanent" : ""
-        }`}
+        className={`station-tooltip border-none! flex items-center !rounded-xl gap-1 ${permanentTooltip ? "station-tooltip--permanent" : ""
+          }`}
         permanent={permanentTooltip}
         direction="top"
         offset={[0, -8]}
       >
-        <Typography className="sm:text-sm! dark:text-white text-xs! !font-semibold">
+        <Typography className="sm:text-sm! flex items-center gap-0.5 dark:text-white text-xs! !font-semibold">
           {station.name}
+          {station.interchange && <RefreshCw className="size-4" />}
         </Typography>
         {(showLine || station.interchange) && (
           <Typography className="station-tooltip__line dark:text-white text-xs!">

@@ -108,7 +108,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         </SettingsSection>
 
         <SettingsSection title="متن" icon={Type}>
-          <div className="grid grid-cols-2 gap-2.5 p-4 sm:grid-cols-4 sm:gap-2">
+          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:gap-2">
             {TEXT_SCALES.map((scale) => (
               <OptionButton
                 key={scale}
@@ -131,7 +131,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         </SettingsSection>
 
         <SettingsSection title="دید رنگی" icon={Eye}>
-          <div className="grid grid-cols-2 gap-2.5 p-4 sm:grid-cols-4 sm:gap-2">
+          <div className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2 sm:gap-2">
             {COLOR_VISION_MODES.map((mode) => (
               <OptionButton
                 key={mode}
@@ -145,7 +145,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
 
           <p className="px-4 pb-4 text-right text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
             رنگ‌های نقشه اصلاح می‌شوند و مسیر و ایستگاه‌ها با شکل و الگو هم از
-            هم متمایز می‌شوند.
+            هم متمایز می‌شوند
           </p>
         </SettingsSection>
 
@@ -178,7 +178,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
 
           <p className="px-4 pb-4 text-right text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
             روی گوشی، انتخاب مسیر، دکمه‌های بزرگ‌نمایی و منو در دسترس انگشت شست
-            قرار می‌گیرند و دکمه‌ها بزرگ‌تر می‌شوند.
+            قرار می‌گیرند و دکمه‌ها بزرگ‌تر می‌شوند
           </p>
         </SettingsSection>
 

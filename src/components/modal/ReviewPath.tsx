@@ -1,14 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Box } from "@mui/material";
-import type { ScheduleResponse } from "../../types/type";
+import type { ScheduleResponse, TripResponse } from "../../types/type";
 import ScheduleHeader from "./ScheduleHeader";
 import ScheduleList from "./ScheduleList";
 
 interface ReviewPathProps {
   data: ScheduleResponse;
+  trip: TripResponse | null;
 }
 
-export default function ReviewPath({ data }: ReviewPathProps) {
+export default function ReviewPath({ data, trip }: ReviewPathProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const parseTime = (time: string) => {
@@ -69,8 +70,7 @@ export default function ReviewPath({ data }: ReviewPathProps) {
     <>
       <Box sx={{ flexShrink: 0 }}>
         <ScheduleHeader
-          startStation={data.startStation}
-          destinationStation={data.destinationStation}
+          trip={trip}
         />
       </Box>
       <Box

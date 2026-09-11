@@ -35,7 +35,7 @@ function RouteLines({
   const weight = contrast === "high" ? WEIGHTS.highContrast : WEIGHTS.normal;
 
   const patterned = colorVision !== "none";
-
+  console.log(legs)
   return (
     <>
       {legs.map((coords, i) => (
@@ -62,7 +62,7 @@ function RouteLines({
           zIndexOffset={1000}
           interactive={false}
         >
-          <Tooltip
+          {/* <Tooltip
             permanent
             direction="top"
             offset={[0, -16]}
@@ -75,7 +75,7 @@ function RouteLines({
             <span className="transfer-tooltip__detail">
               از {lineLabel(transfer.fromLine)} به {lineLabel(transfer.toLine)}
             </span>
-          </Tooltip>
+          </Tooltip> */}
         </Marker>
       )}
     </>
