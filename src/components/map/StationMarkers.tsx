@@ -68,6 +68,7 @@ const StationMarker = memo(function StationMarker({
     ? [station.line_id, ...(station.interchange_with ?? [])]
     : [station.line_id];
 
+  console.log(lines)
   return (
     <Marker
       position={position}
@@ -86,11 +87,9 @@ const StationMarker = memo(function StationMarker({
           {station.name}
           {station.interchange && <RefreshCw className="size-4" />}
         </Typography>
-        {(showLine || station.interchange) && (
-          <Typography className="station-tooltip__line dark:text-white text-xs!">
-            {lines.map(lineLabel).join(" · ")}
-          </Typography>
-        )}
+        <Typography className="station-tooltip__line dark:text-white text-xs!">
+          {lines.map(lineLabel).join(" · ")}
+        </Typography>
         {isStart && (
           <Typography className="sm:text-sm! dark:text-white text-xs!">
             مبدا
