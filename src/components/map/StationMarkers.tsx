@@ -67,7 +67,6 @@ const StationMarker = memo(function StationMarker({
     ? [station.line_id, ...(station.interchange_with ?? [])]
     : [station.line_id];
 
-  console.log(lines);
   return (
     <Marker
       position={position}

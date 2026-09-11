@@ -66,10 +66,18 @@ export default function ReviewPath({ data, trip }: ReviewPathProps) {
     };
   }, [open, nextIndex]);
 
+  const startLabel = trip ? trip.origin_name : data.startStation;
+  const destinationLabel = trip ? trip.destination_name : data.destinationStation;
+  console.log(data)
   return (
     <>
       <Box sx={{ flexShrink: 0 }}>
-        <ScheduleHeader trip={trip} />
+        <ScheduleHeader
+          startStation={startLabel}
+          destinationStation={destinationLabel}
+          duration={data.tripDuration}
+          trip={trip}
+        />
       </Box>
       <Box
         sx={{

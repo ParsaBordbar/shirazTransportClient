@@ -11,7 +11,6 @@ export default function TripStepItem({
   step,
   isTransferAfter,
 }: TripStepItemProps) {
-  console.log(step);
   return (
     <>
       <Box component="li" sx={{ position: "relative" }}>
