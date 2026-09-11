@@ -1,116 +1,79 @@
-import { useEffect, useState } from "react";
 import { Github } from "lucide-react";
 
-const REPO = "ParsaBordbar/shirazMetroClient";
-const REPO_URL = `https://github.com/${REPO}`;
-const CACHE_KEY = "contributors";
-const CACHE_TTL = 24 * 60 * 60 * 1000;
+const REPO_URL = "https://github.com/ParsaBordbar/shirazMetroClient";
 
-interface Contributor {
-  login: string;
-  avatar_url: string;
-  html_url: string;
-  contributions: number;
+interface Member {
+  name: string;
+  role: string;
+  photo: string;
 }
 
-const readCache = (): Contributor[] | null => {
-  try {
-    const raw = localStorage.getItem(CACHE_KEY);
-
-    if (!raw) return null;
-
-    const { at, list } = JSON.parse(raw) as {
-      at: number;
-      list: Contributor[];
-    };
-
-    if (Date.now() - at > CACHE_TTL) return null;
-
-    return list;
-  } catch {
-    return null;
-  }
-};
+const TEAM: Member[] = [
+  {
+    name: "پارسا بردبار",
+    role: "بک‌اند و فرانت‌اند",
+    photo: "/contributors/parsa-bordbar.webp",
+  },
+  {
+    name: "سید محمدامین مساوات",
+    role: "فرانت‌اند",
+    photo: "/contributors/mohammadamin-mosavat.webp",
+  },
+  {
+    name: "سروش باقریه",
+    role: "استقرار و CI/CD",
+    photo: "/contributors/soroush-bagherieh.webp",
+  },
+  {
+    name: "علیرضا سعاتمند",
+    role: "تست و نوآوری",
+    photo: "/contributors/alireza-saadatmand.webp",
+  },
+  {
+    name: "صادق قاسمی",
+    role: "تست و نوآوری",
+    photo: "/contributors/sadegh-ghasemi.webp",
+  },
+];
 
 export default function Contributors() {
-  const [contributors, setContributors] = useState<Contributor[]>(
-    () => readCache() ?? [],
-  );
-
-  useEffect(() => {
-    if (readCache()) return;
-
-    let cancelled = false;
-
-    fetch(`https://api.github.com/repos/${REPO}/contributors?per_page=12`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((list: Contributor[]) => {
-        if (cancelled || !Array.isArray(list)) return;
-
-        setContributors(list);
-
-        localStorage.setItem(
-          CACHE_KEY,
-          JSON.stringify({ at: Date.now(), list }),
-        );
-      })
-      .catch(() => undefined);
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
   return (
-    <div className="flex flex-row-reverse items-center gap-3 px-4 pb-4 sm:px-5 sm:pb-5">
+    <div className="flex flex-col gap-3 px-4 pb-4 sm:px-5 sm:pb-5">
+      <ul className="flex flex-col gap-2">
+        {TEAM.map(({ name, role, photo }) => (
+          <li
+            key={name}
+            className="glass-surface flex flex-row-reverse items-center gap-3 rounded-2xl px-3 py-2"
+          >
+            <img
+              src={photo}
+              alt=""
+              width={44}
+              height={44}
+              loading="lazy"
+              className="size-11 shrink-0 rounded-full border border-[var(--surface-border)] object-cover"
+            />
+            <span className="flex min-w-0 flex-1 flex-col items-end leading-tight">
+              <span className="truncate text-sm font-bold text-black dark:text-white">
+                {name}
+              </span>
+              <span className="truncate text-xs text-black/60 dark:text-[#9fb3cc]">
+                {role}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
       <a
         href={REPO_URL}
         target="_blank"
         rel="noreferrer noopener"
-        aria-label="مشاهده‌ی مخزن در گیت‌هاب"
-        className="glass-surface flex size-10 shrink-0 items-center justify-center rounded-full"
+        className="glass-surface flex flex-row-reverse items-center justify-end gap-2 self-end rounded-full px-3 py-1.5 text-xs font-semibold text-black dark:text-white"
       >
-        <Github className="size-4 text-black dark:text-white" />
+        <Github className="size-4" />
+        مخزن در گیت‌هاب
       </a>
-
-      {contributors.length > 0 && (
-        <ul className="flex flex-row-reverse flex-wrap items-center gap-2">
-          {contributors.map(
-            ({ login, avatar_url, html_url, contributions }) => (
-              <li key={login} className="flex items-center gap-1">
-                <a
-                  href={html_url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  title={`${login}`}
-                  aria-label={`${login}`}
-                  className=""
-                >
-                  <p className="text-right text-base font-medium text-black dark:text-[#9fb3cc]">
-                    {login}
-                  </p>
-                </a>
-                <a
-                  href={html_url}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  title={`${login} — ${contributions} کامیت`}
-                  aria-label={`${login}، ${contributions} کامیت`}
-                >
-                  <img
-                    src={avatar_url}
-                    alt=""
-                    width={32}
-                    height={32}
-                    loading="lazy"
-                    className="size-8 rounded-full border border-[var(--surface-border)]"
-                  />
-                </a>
-              </li>
-            ),
-          )}
-        </ul>
-      )}
     </div>
   );
 }

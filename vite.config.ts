@@ -11,18 +11,14 @@ export default defineConfig({
     VitePWA({
       registerType: "autoUpdate",
 
-      includeAssets: [
-        "favicon.ico",
-        "metro-icon.svg",
-        "apple-touch-icon-180x180.png",
-      ],
+      includeAssets: ["favicon.ico", "apple-touch-icon-180x180.png"],
 
       manifest: {
-        name: "Shiraz Metro",
-        short_name: "ShirazMetro",
-        description: "Shiraz Metro map and station explorer",
-        theme_color: "#0f172a",
-        background_color: "#000000",
+        name: "Shiraz Transport",
+        short_name: "ShirazTransport",
+        description: "Shiraz metro and bus map, routes and timetables",
+        theme_color: "#0b1f4d",
+        background_color: "#0b1f4d",
         display: "standalone",
         orientation: "portrait",
         scope: "/",
