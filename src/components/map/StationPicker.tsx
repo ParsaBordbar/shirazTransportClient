@@ -3,6 +3,7 @@ import { ArrowLeftRight } from "lucide-react";
 import Selector from "../Selector";
 import Tooltips from "../Tooltips";
 import type { Station } from "../../types/type";
+import { Box } from "@mui/material";
 
 interface StationPickerProps {
   startId: string | null;
@@ -59,7 +60,7 @@ function StationPicker({
   );
 
   return (
-    <div className="w-full glass p-1 md:p-3 border-none! rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
+    <Box component={'div'} className="w-full glass p-1 md:p-3 border-none! rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4">
       <Selector.Stations
         stations={startStations}
         label="مبدا"
@@ -82,7 +83,7 @@ function StationPicker({
         selectedLabel={endName}
         onChange={handleEndSelect}
       />
-    </div>
+    </Box>
   );
 }
 
