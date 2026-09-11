@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Clock, RefreshCw, Repeat, TrainFront } from "lucide-react";
+import { Clock, TrainFront } from "lucide-react";
 import Skeleton from "../Skeleton";
 import RouteReview from "./RouteReview";
 import type { ScheduleResponse, TripResponse } from "../../types/type";

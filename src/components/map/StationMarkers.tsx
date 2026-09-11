@@ -44,7 +44,6 @@ const StationMarker = memo(function StationMarker({
   isStart,
   isEnd,
   permanentTooltip,
-  showLine,
   icon,
   onSetStart,
   onSetEnd,
