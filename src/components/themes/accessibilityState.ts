@@ -7,7 +7,8 @@ export const COLOR_VISION_MODES = [
   "tritan",
 ] as const;
 
-export const TEXT_SCALES = ["normal", "large", "xlarge", "xxlarge"] as const;
+// export const TEXT_SCALES = ["normal", "large", "xlarge", "xxlarge"] as const;
+export const TEXT_SCALES = ["normal", "large"] as const;
 
 export const CONTRAST_MODES = ["normal", "high", "soft"] as const;
 
@@ -34,8 +35,8 @@ export const TEXT_SCALE_META: Record<
 > = {
   normal: { label: "عادی", description: "۱۰۰٪" },
   large: { label: "بزرگ", description: "۱۱۵٪" },
-  xlarge: { label: "خیلی بزرگ", description: "۱۳۰٪" },
-  xxlarge: { label: "بسیار بزرگ", description: "۱۵۰٪" },
+  // xlarge: { label: "خیلی بزرگ", description: "۱۳۰٪" },
+  // xxlarge: { label: "بسیار بزرگ", description: "۱۵۰٪" },
 };
 
 export const CONTRAST_META: Record<
@@ -44,7 +45,7 @@ export const CONTRAST_META: Record<
 > = {
   normal: { label: "عادی", description: "نمایش پیش‌فرض" },
   high: { label: "کنتراست بالا", description: "لبه‌ها و متن واضح‌تر" },
-  soft: { label: "راحتی چشم", description: "نور گرم و ملایم برای خستگی چشم" },
+  soft: { label: "راحتی چشم", description: "نور گرم و ملایم" },
 };
 
 export const ONE_HAND_META: Record<

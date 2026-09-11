@@ -93,7 +93,7 @@ export function ToggleRow({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="glass flex min-h-11 w-full flex-row-reverse items-center
+      className="glass-surface flex min-h-11 w-full flex-row-reverse items-center
         justify-between gap-3 rounded-xl px-3 py-2.5 text-sm sm:px-4 sm:py-3"
     >
       <span className="flex min-w-0 flex-col items-end">

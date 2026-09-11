@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Clock, Repeat, TrainFront } from "lucide-react";
+import { Clock, TrainFront } from "lucide-react";
 import Skeleton from "../Skeleton";
 import RouteReview from "./RouteReview";
 import type { ScheduleResponse, TripResponse } from "../../types/type";
@@ -60,7 +60,6 @@ function DistanceInfo({
             <p className="font-semibold dark:text-white text-black md:text-base text-sm whitespace-nowrap">
               {trip.lines_used.map(lineLabel).join(" ← ")}
             </p>
-            <Repeat className="max-md:size-4 dark:text-white text-black" />
           </li>
         )}
 
@@ -77,7 +76,7 @@ function DistanceInfo({
         </li>
       </ul>
 
-      <RouteReview data={scheduleData} />
+      <RouteReview data={scheduleData} trip={trip} />
     </div>
   );
 }

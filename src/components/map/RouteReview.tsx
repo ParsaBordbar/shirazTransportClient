@@ -2,10 +2,15 @@ import { useState, useCallback } from "react";
 import { Navigation2 } from "lucide-react";
 import ModalTheme from "../Modal";
 import Tooltips from "../Tooltips";
-import type { ScheduleResponse } from "../../types/type";
+import type { ScheduleResponse, TripResponse } from "../../types/type";
 import ReviewPath from "../modal/ReviewPath";
 
-export default function RouteReview({ data }: { data: ScheduleResponse }) {
+interface RouteReviewProps {
+  data: ScheduleResponse;
+  trip: TripResponse | null;
+}
+
+export default function RouteReview({ data, trip }: RouteReviewProps) {
   const [open, setOpen] = useState(false);
 
   const handleOpen = useCallback(() => setOpen(true), []);
@@ -27,7 +32,7 @@ export default function RouteReview({ data }: { data: ScheduleResponse }) {
         onClose={handleClose}
         hideScroll
       >
-        <ReviewPath data={data} />
+        <ReviewPath data={data} trip={trip} />
       </ModalTheme.Glass>
     </>
   );

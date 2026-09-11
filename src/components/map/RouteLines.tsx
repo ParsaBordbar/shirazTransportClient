@@ -1,11 +1,10 @@
 import { memo } from "react";
-import { Marker, Tooltip } from "react-leaflet";
-import { Repeat } from "lucide-react";
+import { Marker } from "react-leaflet";
 import type { LatLngExpression } from "leaflet";
 import PathLine from "./PathLine";
 import BusOnRoute from "./BusOnRoute";
 import { transferIcon } from "../../constants/mapIcons";
-import { lineLabel, stationToLatLng } from "../../utils/station";
+import { stationToLatLng } from "../../utils/station";
 import { useAccessibility } from "../themes/accessibilityState";
 import type { ScheduleResponse } from "../../types/type";
 import type { Transfer } from "../../hooks/useMetroRoute";
@@ -35,7 +34,6 @@ function RouteLines({
   const weight = contrast === "high" ? WEIGHTS.highContrast : WEIGHTS.normal;
 
   const patterned = colorVision !== "none";
-
   return (
     <>
       {legs.map((coords, i) => (
@@ -62,7 +60,7 @@ function RouteLines({
           zIndexOffset={1000}
           interactive={false}
         >
-          <Tooltip
+          {/* <Tooltip
             permanent
             direction="top"
             offset={[0, -16]}
@@ -75,7 +73,7 @@ function RouteLines({
             <span className="transfer-tooltip__detail">
               از {lineLabel(transfer.fromLine)} به {lineLabel(transfer.toLine)}
             </span>
-          </Tooltip>
+          </Tooltip> */}
         </Marker>
       )}
     </>
