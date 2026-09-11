@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-shot deploy for shiraz-transport.bbrand.ir. Run ON the server, as root.
+# One-shot deploy for shiraz-trasnport.bbrand.ir. Run ON the server, as root.
 #
 # First time:
 #   git clone https://github.com/ParsaBordbar/shirazMetroClient.git /opt/shiraz-transport
@@ -9,6 +9,7 @@
 #   cd /opt/shiraz-transport && sudo ./deploy/deploy.sh
 #
 # Env overrides:
+#   DOMAIN=...                  site hostname (default shiraz-trasnport.bbrand.ir)
 #   BRANCH=main                 git branch to deploy
 #   API_BASE_URL=https://...    written to .env.production (VITE_API_BASE_URL)
 #   CERTBOT_EMAIL=you@x.com     Let's Encrypt contact (omit → registered without email)
@@ -16,7 +17,7 @@
 #   FORCE_NGINX=1               overwrite the installed nginx site config
 set -euo pipefail
 
-DOMAIN="shiraz-transport.bbrand.ir"
+DOMAIN="${DOMAIN:-shiraz-trasnport.bbrand.ir}"
 WEB_ROOT="/var/www/shiraz-transport"
 BRANCH="${BRANCH:-main}"
 API_BASE_URL="${API_BASE_URL:-https://metro.bbrand.ir/api/v2}"
@@ -88,25 +89,36 @@ else
 fi
 ln -sf "$NGINX_DST" "/etc/nginx/sites-enabled/$DOMAIN.conf"
 rm -f /etc/nginx/sites-enabled/default
-nginx -t
-systemctl enable --now nginx >/dev/null
-systemctl reload nginx
+systemctl enable nginx >/dev/null 2>&1 || true
 
 # ---- TLS -----------------------------------------------------------------------
+# nginx conf references /etc/letsencrypt/live/$DOMAIN/. If missing, get it via
+# webroot (the :80 server block serves /.well-known/acme-challenge/ from here).
+mkdir -p /var/www/certbot
 if [ -d "/etc/letsencrypt/live/$DOMAIN" ]; then
-  log "TLS cert already present"
+  log "TLS cert present"
 else
-  log "requesting Let's Encrypt cert for $DOMAIN"
+  log "requesting Let's Encrypt cert for $DOMAIN (webroot)"
   if [ -n "${CERTBOT_EMAIL:-}" ]; then
     email_args=(-m "$CERTBOT_EMAIL")
   else
     email_args=(--register-unsafely-without-email)
   fi
-  if certbot --nginx -d "$DOMAIN" --non-interactive --agree-tos --redirect "${email_args[@]}"; then
-    systemctl reload nginx
-  else
-    printf '⚠ certbot failed — is DNS for %s pointing here? Site is up on http:// meanwhile.\n' "$DOMAIN" >&2
-  fi
+  # temporary :80-only site so nginx can start without the cert
+  cat > "$NGINX_DST" <<HTTP
+server {
+    listen 80;
+    server_name $DOMAIN;
+    location ^~ /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 503; }
+}
+HTTP
+  nginx -t && systemctl restart nginx
+  certbot certonly --webroot -w /var/www/certbot -d "$DOMAIN" --non-interactive --agree-tos "${email_args[@]}" \
+    || die "certbot failed — is DNS for $DOMAIN pointing here?"
+  cp "$NGINX_SRC" "$NGINX_DST"
 fi
+nginx -t
+systemctl reload nginx
 
 log "done → https://$DOMAIN  ($(git rev-parse --short HEAD))"
