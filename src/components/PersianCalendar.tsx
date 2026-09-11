@@ -2,6 +2,7 @@
 
 import { Button } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
+import { API_BASE_URL } from "../lib/apiClient";
 
 // --- API Types ---
 export interface CalendarDay {
@@ -122,7 +123,7 @@ export default function PersianCalendar({
       setError(null);
       try {
         const response = await fetch(
-          `https://dev-metro.bbrand.ir/api/v2/calendar/month?year=${viewYear}&month=${viewMonth}`,
+          `${API_BASE_URL}/calendar/month?year=${viewYear}&month=${viewMonth}`,
           {
             headers: {
               accept: "application/json",

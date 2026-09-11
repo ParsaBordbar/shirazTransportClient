@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { API_BASE_URL } from "../lib/apiClient";
 
 export interface TodayCalendarResponse {
   date: string;
@@ -20,7 +21,7 @@ export interface TodayCalendarResponse {
   minutes_until_close: number;
 }
 
-const ENDPOINT = "https://dev-metro.bbrand.ir/api/v2/calendar/today";
+const ENDPOINT = `${API_BASE_URL}/calendar/today`;
 
 interface UseTodayCalendarOptions {
   /** Re-fetch every N ms (e.g. 60_000 for 1 min). Omit/0 to disable polling. */

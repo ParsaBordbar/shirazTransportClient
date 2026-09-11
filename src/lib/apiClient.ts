@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const baseURL = import.meta.env.VITE_API_BASE_URL;
+const baseURL: string | undefined = import.meta.env.VITE_API_BASE_URL;
 
 if (!baseURL) {
   // Without a base URL, requests resolve against the dev server origin and
@@ -10,6 +10,9 @@ if (!baseURL) {
     "VITE_API_BASE_URL is not set. Copy .env.example to .env and set it.",
   );
 }
+
+/** API origin + version prefix, without a trailing slash. For raw `fetch` callers. */
+export const API_BASE_URL: string = baseURL.replace(/\/+$/, "");
 
 const apiClient = axios.create({
   baseURL,
