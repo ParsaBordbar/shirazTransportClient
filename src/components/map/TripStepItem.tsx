@@ -13,59 +13,60 @@ export default function TripStepItem({
 }: TripStepItemProps) {
   console.log(step);
   return (
-    <Box component="li" sx={{ position: "relative" }}>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: 1.5,
-          px: { xs: 1.5, sm: 2 },
-          py: { xs: 1.25, sm: 1.5 },
-          borderRadius: 3,
-          backgroundColor: "action.hover",
-          transition: "all 0.2s ease",
-        }}
-      >
+    <>
+      <Box component="li" sx={{ position: "relative" }}>
         <Box
           sx={{
-            flexShrink: 0,
-            width: { xs: 9, sm: 10 },
-            height: { xs: 9, sm: 10 },
-            borderRadius: "50%",
-            backgroundColor: step.line_color,
+            display: "flex",
+            alignItems: "center",
+            gap: 1.5,
+            px: { xs: 1.5, sm: 2 },
+            py: { xs: 1.25, sm: 1.5 },
+            borderRadius: 3,
+            backgroundColor: "action.hover",
+            transition: "all 0.2s ease",
           }}
-        />
-
-        <Box sx={{ flex: 1, minWidth: 0 }}>
-          <Typography
+        >
+          <Box
             sx={{
-              fontSize: { xs: "0.9rem", sm: "0.95rem" },
-              fontWeight: 700,
-              color: "text.primary",
-              direction: "rtl",
+              flexShrink: 0,
+              width: { xs: 9, sm: 10 },
+              height: { xs: 9, sm: 10 },
+              borderRadius: "50%",
+              backgroundColor: step.line_color,
             }}
-          >
-            {step.from_name_fa}
-            <Box component="span" sx={{ mx: 0.75, color: "text.disabled" }}>
-              →
-            </Box>
-            {step.to_name_fa}
-          </Typography>
+          />
 
-          <Typography
-            sx={{
-              mt: 0.25,
-              fontSize: { xs: "0.7rem", sm: "0.75rem" },
-              fontWeight: 500,
-              color: "text.secondary",
-              direction: "rtl",
-            }}
-          >
-            {step.minutes} دقیقه
-          </Typography>
+          <Box sx={{ flex: 1, minWidth: 0 }}>
+            <Typography
+              sx={{
+                fontSize: { xs: "0.9rem", sm: "0.95rem" },
+                fontWeight: 700,
+                color: "text.primary",
+                direction: "rtl",
+              }}
+            >
+              {step.from_name_fa}
+              <Box component="span" sx={{ mx: 0.75, color: "text.disabled" }}>
+                →
+              </Box>
+              {step.to_name_fa}
+            </Typography>
+
+            <Typography
+              sx={{
+                mt: 0.25,
+                fontSize: { xs: "0.7rem", sm: "0.75rem" },
+                fontWeight: 500,
+                color: "text.secondary",
+                direction: "rtl",
+              }}
+            >
+              {step.minutes} دقیقه
+            </Typography>
+          </Box>
         </Box>
       </Box>
-
       {isTransferAfter && (
         <Box
           sx={{
@@ -88,6 +89,6 @@ export default function TripStepItem({
           </Typography>
         </Box>
       )}
-    </Box>
+    </>
   );
 }

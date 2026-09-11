@@ -16,7 +16,7 @@ export default function TripStepsList({ steps }: TripStepsListProps) {
       component="ul"
       sx={{
         display: "flex",
-        flexDirection: "column",
+        flexDirection: "column-reverse",
         m: 0,
         p: 0,
         listStyle: "none",
