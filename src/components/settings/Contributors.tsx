@@ -1,7 +1,6 @@
-import { Github } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const REPO_URL = "https://github.com/ParsaBordbar/shirazMetroClient";
+// const REPO_URL = "https://github.com/ParsaBordbar/shirazMetroClient";
 
 interface Member {
   name: string;

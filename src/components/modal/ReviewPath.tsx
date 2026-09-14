@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Box, Chip, Stack } from "@mui/material";
+import { Box } from "@mui/material";
 import type { ScheduleResponse, TripResponse } from "../../types/type";
 import ScheduleHeader from "./ScheduleHeader";
 import ScheduleList from "./ScheduleList";

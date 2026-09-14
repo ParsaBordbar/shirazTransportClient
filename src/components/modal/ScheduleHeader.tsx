@@ -1,7 +1,7 @@
 import { Box, Typography, Chip, Stack } from "@mui/material";
 import type { TripResponse } from "../../types/type";
 import TripStepsList from "../map/TripStepsList";
-import { ArrowLeft, ArrowLeftRight, Clock, MapPin } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { toPersianDigits } from "../../utils/toPersianDigits";
 
 interface ScheduleHeaderProps {
