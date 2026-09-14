@@ -1,6 +1,8 @@
-import { Box, Typography } from "@mui/material";
+import { Box, Typography, Chip, Stack } from "@mui/material";
 import type { TripResponse } from "../../types/type";
 import TripStepsList from "../map/TripStepsList";
+import { ArrowLeft, ArrowLeftRight, Clock, MapPin } from "lucide-react";
+import { toPersianDigits } from "../../utils/toPersianDigits";
 
 interface ScheduleHeaderProps {
   startStation: string;
@@ -28,17 +30,57 @@ export default function ScheduleHeader({
       }}
       className="glass-surface p-4 rounded-2xl "
     >
-      {trip && trip.transfers > 0 ? (
+      {trip ? (
         <Box
           sx={{
             width: "100%",
-            mt: {
-              xs: 1.25,
-              sm: 1.5,
-            },
+            display: "flex",
+            flexDirection: "column",
+            gap: 1.25,
           }}
         >
-          <TripStepsList steps={trip.steps} />
+          <Typography
+            sx={{
+              fontSize: { xs: "0.8rem", sm: "0.9rem" },
+              fontWeight: 500,
+              color: "text.primary",
+              lineHeight: 1.8,
+            }}
+          >
+            {destinationStation} → {startStation}
+          </Typography>
+
+          <Stack
+            direction="row"
+            flexWrap="wrap"
+            justifyContent={"center"}
+            gap={1}
+          >
+            <Chip size="small" label={`مدت سفر: ${trip.total_minutes} دقیقه`} />
+            <Chip size="small" label={`ایستگاه‌ها: ${trip.total_stops}`} />
+            <Chip size="small" label={`تعویض خط: ${trip.transfers}`} />
+            <Chip
+              size="small"
+              label={`سوار بودن: ${trip.ride_minutes} دقیقه`}
+            />
+            {trip.transfers > 0 && (
+              <Chip
+                size="small"
+                label={`زمان تعویض: ${trip.transfer_minutes} دقیقه`}
+              />
+            )}
+          </Stack>
+
+          {trip.transfers > 0 && (
+            <Box
+              sx={{
+                width: "100%",
+                mt: { xs: 1.25, sm: 1.5 },
+              }}
+            >
+              <TripStepsList steps={trip.steps} />
+            </Box>
+          )}
         </Box>
       ) : (
         <Box
@@ -56,19 +98,37 @@ export default function ScheduleHeader({
             transition: "all 0.2s ease",
           }}
         >
-          <Typography
+          <Box
+            component={"div"}
             sx={{
-              fontSize: {
-                xs: "0.8rem",
-                sm: "0.9rem",
-              },
-              fontWeight: 500,
-              color: "text.primary",
-              lineHeight: 1.8,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 0.75,
             }}
           >
-            {destinationStation} → {startStation}
-          </Typography>
+            <Typography
+              sx={{
+                fontSize: { xs: "0.8rem", sm: "0.9rem" },
+                fontWeight: 500,
+                color: "text.primary",
+                lineHeight: 1.8,
+              }}
+            >
+              {destinationStation}
+            </Typography>
+            <ArrowLeft size={16} color="black" />
+            <Typography
+              sx={{
+                fontSize: { xs: "0.8rem", sm: "0.9rem" },
+                fontWeight: 500,
+                color: "text.primary",
+                lineHeight: 1.8,
+              }}
+            >
+              {startStation}
+            </Typography>
+          </Box>
           <Typography
             sx={{
               mt: 0.25,
@@ -78,7 +138,7 @@ export default function ScheduleHeader({
               direction: "rtl",
             }}
           >
-            {duration} دقیقه
+            {toPersianDigits(duration)} دقیقه
           </Typography>
         </Box>
       )}
