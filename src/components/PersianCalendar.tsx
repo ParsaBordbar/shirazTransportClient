@@ -3,6 +3,7 @@
 import { Button } from "@mui/material";
 import { useEffect, useMemo, useState } from "react";
 import { API_BASE_URL } from "../lib/apiClient";
+import { toPersianDigits } from "../utils/toPersianDigits";
 
 // --- API Types ---
 export interface CalendarDay {
@@ -263,7 +264,7 @@ export default function PersianCalendar({
               در حال دریافت...
             </span>
           ) : (
-            `${monthData?.month_name ?? ""} ${viewYear}`
+            `${monthData?.month_name ?? ""} ${toPersianDigits(viewYear)}`
           )}
         </div>
 
@@ -331,7 +332,7 @@ export default function PersianCalendar({
                     : "",
                 ].join(" ")}
               >
-                <span>{cell.jalali_day}</span>
+                <span>{toPersianDigits(cell.jalali_day)}</span>
 
                 {/* Holiday Indicator Dot */}
                 {cell.holiday && !active && (
@@ -348,7 +349,8 @@ export default function PersianCalendar({
         <div className="mt-3 rounded-xl bg-gray-50 p-2.5 text-xs text-gray-700 dark:text-white glass-surface">
           <div className="flex items-center justify-between font-semibold">
             <span>
-              {selectedDayDetail.jalali_day} {monthData?.month_name} {viewYear}
+              {toPersianDigits(selectedDayDetail.jalali_day)}{" "}
+              {monthData?.month_name} {toPersianDigits(viewYear)}
             </span>
             <span
               className={`text-[10px] ${
@@ -362,8 +364,8 @@ export default function PersianCalendar({
           </div>
 
           <div className="mt-1 flex justify-between text-[11px] text-gray-500 dark:text-gray-400">
-            <span>تاریخ میلادی: {selectedDayDetail.date}</span>
-            <span>{selectedDayDetail.weekday}</span>
+            <span>تاریخ میلادی: {toPersianDigits(selectedDayDetail.date)}</span>
+            <span>{toPersianDigits(selectedDayDetail.weekday)}</span>
           </div>
         </div>
       )}
