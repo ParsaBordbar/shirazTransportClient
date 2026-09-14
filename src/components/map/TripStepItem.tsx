@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
-import { Repeat } from "lucide-react";
+import { ArrowLeft, ArrowLeftRight } from "lucide-react";
 import type { TripStep } from "../../types/type";
+import { toPersianDigits } from "../../utils/toPersianDigits";
 
 interface TripStepItemProps {
   step: TripStep;
@@ -36,19 +37,29 @@ export default function TripStepItem({
             }}
           />
 
-          <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Box
+            sx={{
+              flex: 1,
+              minWidth: 0,
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "end",
+              gap: 0.25,
+            }}
+          >
             <Typography
               sx={{
                 fontSize: { xs: "0.9rem", sm: "0.95rem" },
                 fontWeight: 700,
                 color: "text.primary",
                 direction: "rtl",
+                display: "flex",
+                alignItems: "center",
+                gap: 0.75,
               }}
             >
               {step.from_name_fa}
-              <Box component="span" sx={{ mx: 0.75, color: "text.disabled" }}>
-                →
-              </Box>
+              <ArrowLeft size={16} opacity={0.6} />
               {step.to_name_fa}
             </Typography>
 
@@ -61,7 +72,7 @@ export default function TripStepItem({
                 direction: "rtl",
               }}
             >
-              {step.minutes} دقیقه
+              {toPersianDigits(step.minutes)} دقیقه
             </Typography>
           </Box>
         </Box>
@@ -77,7 +88,7 @@ export default function TripStepItem({
             color: "text.secondary",
           }}
         >
-          <Repeat size={14} />
+          <ArrowLeftRight size={16} />
           <Typography
             sx={{
               fontSize: { xs: "0.7rem", sm: "0.75rem" },
