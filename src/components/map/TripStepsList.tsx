@@ -22,7 +22,7 @@ export default function TripStepsList({ steps }: TripStepsListProps) {
         listStyle: "none",
       }}
     >
-      {rideSteps.map((step, index) => (
+      {rideSteps.reverse().map((step, index) => (
         <TripStepItem
           key={`${step.line}-${step.from}-${step.to}-${index}`}
           step={step}
