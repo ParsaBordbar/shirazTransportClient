@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
-import { Box } from "@mui/material";
+import { Box, Chip, Stack } from "@mui/material";
 import type { ScheduleResponse, TripResponse } from "../../types/type";
 import ScheduleHeader from "./ScheduleHeader";
 import ScheduleList from "./ScheduleList";
+import TripStepsAccordion from "../map/TripStepsAccordion";
 
 interface ReviewPathProps {
   data: ScheduleResponse;
@@ -14,7 +15,6 @@ export default function ReviewPath({ data, trip }: ReviewPathProps) {
 
   const parseTime = (time: string) => {
     const [hours, minutes] = time.split(":").map(Number);
-
     const now = new Date();
 
     return new Date(
@@ -36,17 +36,15 @@ export default function ReviewPath({ data, trip }: ReviewPathProps) {
   );
 
   useEffect(() => {
-    if (!open || nextIndex === -1) return;
+    if (trip || nextIndex === -1) return;
 
     const timer = window.setTimeout(() => {
       const container = containerRef.current;
-
       if (!container) return;
 
       const currentItem = container.querySelector<HTMLElement>(
         `[data-idx="${nextIndex}"]`,
       );
-
       if (!currentItem) return;
 
       const containerHeight = container.clientHeight;
@@ -64,13 +62,13 @@ export default function ReviewPath({ data, trip }: ReviewPathProps) {
     return () => {
       window.clearTimeout(timer);
     };
-  }, [open, nextIndex]);
+  }, [trip, nextIndex]);
 
   const startLabel = trip ? trip.origin_name : data.startStation;
   const destinationLabel = trip
     ? trip.destination_name
     : data.destinationStation;
-  console.log(data);
+
   return (
     <>
       <Box sx={{ flexShrink: 0 }}>
@@ -81,6 +79,7 @@ export default function ReviewPath({ data, trip }: ReviewPathProps) {
           trip={trip}
         />
       </Box>
+
       <Box
         sx={{
           display: "flex",
@@ -90,23 +89,40 @@ export default function ReviewPath({ data, trip }: ReviewPathProps) {
           height: "100%",
           minHeight: 0,
           mt: 2,
+          direction: "rtl",
         }}
       >
         <Box
-          ref={containerRef}
           sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "24px",
             position: "relative",
-            flex: 1,
+            height: "100%",
             minHeight: 0,
-            maxHeight: "30rem",
-            overflowY: "auto",
-            scrollbarWidth: "none",
-            "&::-webkit-scrollbar": {
-              display: "none",
-            },
+            mt: 2,
           }}
         >
-          <ScheduleList schedule={data.schedule} nextIndex={nextIndex} />
+          <Box
+            ref={containerRef}
+            sx={{
+              position: "relative",
+              flex: 1,
+              minHeight: 0,
+              maxHeight: "30rem",
+              overflowY: "auto",
+              scrollbarWidth: "none",
+              "&::-webkit-scrollbar": {
+                display: "none",
+              },
+            }}
+          >
+            {trip ? (
+              <TripStepsAccordion steps={trip.steps} />
+            ) : (
+              <ScheduleList schedule={data.schedule} nextIndex={nextIndex} />
+            )}
+          </Box>
         </Box>
       </Box>
     </>
