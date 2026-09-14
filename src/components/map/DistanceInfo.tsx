@@ -1,10 +1,11 @@
 import { memo } from "react";
-import { Clock, TrainFront } from "lucide-react";
+import { ArrowRight, Clock, TrainFront } from "lucide-react";
 import Skeleton from "../Skeleton";
 import RouteReview from "./RouteReview";
 import type { ScheduleResponse, TripResponse } from "../../types/type";
 import { getActiveSchedule, getNextSchedule } from "../../utils/schedule";
 import { lineLabel } from "../../utils/station";
+import { toPersianDigits } from "../../utils/toPersianDigits";
 
 interface DistanceInfoProps {
   scheduleData: ScheduleResponse | null;
@@ -45,20 +46,35 @@ function DistanceInfo({
     <div className="flex items-center gap-2 w-full">
       <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl glass border-none!">
         <li className="flex items-center flex-row gap-1.5">
-          <p className="font-semibold text-black dark:text-white md:text-base text-sm">
-            {activeSchedule
-              ? `${activeSchedule.departure} → ${activeSchedule.arrival}`
-              : nextSchedule
-                ? nextSchedule.departure
-                : "امروز حرکت دیگری نیست"}
+          <p className="font-semibold text-black dark:text-white md:text-base text-sm flex items-center gap-1.5">
+            {activeSchedule ? (
+              <>
+                {toPersianDigits(activeSchedule.departure)}
+                <ArrowRight size={16} className="shrink-0" />
+                {toPersianDigits(activeSchedule.arrival)}
+              </>
+            ) : nextSchedule ? (
+              <>
+                {toPersianDigits(nextSchedule.departure)}
+                <ArrowRight size={16} className="shrink-0" />
+                {toPersianDigits(nextSchedule.arrival)}
+              </>
+            ) : (
+              "امروز حرکت دیگری نیست"
+            )}
           </p>
           <Clock className="max-md:size-4 dark:text-white text-black" />
         </li>
 
         {trip && trip.transfers > 0 && (
           <li className="flex items-center flex-row gap-1.5">
-            <p className="font-semibold dark:text-white text-black md:text-base text-sm whitespace-nowrap">
-              {trip.lines_used.map(lineLabel).join(" ← ")}
+            <p className="font-semibold dark:text-white text-black md:text-base text-sm whitespace-nowrap flex items-center gap-1.5">
+              {trip.lines_used.map((line, i) => (
+                <span key={line} className="flex items-center gap-1.5">
+                  {i > 0 && <ArrowRight size={16} className="shrink-0" />}
+                  {lineLabel(line)}
+                </span>
+              ))}
             </p>
           </li>
         )}
@@ -69,7 +85,7 @@ function DistanceInfo({
               دقیقه
             </p>
             <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-base text-sm">
-              {minutes}
+              {toPersianDigits(minutes)}
             </p>
           </section>
           <TrainFront className="dark:text-white text-black max-md:size-4" />
