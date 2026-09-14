@@ -18,14 +18,14 @@ export default function RouteReview({ data, trip }: RouteReviewProps) {
 
   return (
     <>
-      <div className="glass cursor-pointer p-3 rounded-lg">
-        <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
-          <Navigation2
-            onClick={handleOpen}
-            className="dark:text-white text-black max-md:size-4"
-          />
-        </Tooltips.Glass>
-      </div>
+      <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
+        <div
+          onClick={handleOpen}
+          className="glass cursor-pointer p-3 rounded-lg"
+        >
+          <Navigation2 className="dark:text-white text-black max-md:size-4" />
+        </div>
+      </Tooltips.Glass>
       <ModalTheme.Glass
         style={{ padding: "20px" }}
         open={open}
