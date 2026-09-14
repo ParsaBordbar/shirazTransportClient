@@ -8,7 +8,7 @@ import { lineLabel, stationToLatLng } from "../../utils/station";
 import StationActions from "./StationActions";
 import type { Station } from "../../types/type";
 import ModalTheme from "../Modal";
-import { RefreshCw } from "lucide-react";
+import { ArrowLeftRight } from "lucide-react";
 
 interface StationMarkersProps {
   stations: Station[];
@@ -84,7 +84,7 @@ const StationMarker = memo(function StationMarker({
       >
         <Typography className="sm:text-sm! flex items-center gap-0.5 dark:text-white text-xs! !font-semibold">
           {station.name}
-          {station.interchange && <RefreshCw className="size-4" />}
+          {station.interchange && <ArrowLeftRight className="size-4" />}
         </Typography>
         <Typography className="station-tooltip__line dark:text-white text-xs!">
           {lines.map(lineLabel).join(" · ")}
