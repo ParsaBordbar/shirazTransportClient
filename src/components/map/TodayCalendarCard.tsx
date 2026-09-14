@@ -11,6 +11,7 @@ import type { TodayCalendarResponse } from "../../hooks/useTodayCalendar";
 import PersianCalendar, { type JalaaliDate } from "../PersianCalendar";
 import Tooltips from "../Tooltips";
 import ModalTheme from "../Modal";
+import { toPersianDigits } from "../../utils/toPersianDigits";
 
 interface TodayCalendarCardProps {
   data: TodayCalendarResponse | null;
@@ -76,7 +77,7 @@ export default function TodayCalendarCard({
             {/* Date */}
             <div className="flex min-w-0 flex-1 flex-col leading-tight">
               <span className="truncate dark:!text-white !text-black font-medium text-xs sm:text-sm">
-                {data?.jalali}
+                {toPersianDigits(data?.jalali ?? "")}
               </span>
 
               <span className="hidden truncate dark:!text-white !text-black opacity-60 sm:block text-xs sm:text-sm">
@@ -89,7 +90,8 @@ export default function TodayCalendarCard({
             {/* Train hours */}
             <div className="flex min-w-0 shrink items-center gap-1.5 opacity-70 sm:gap-2 text-xs sm:text-sm">
               <span className="whitespace-nowrap dark:!text-white !text-black">
-                {data?.first_train} - {data?.last_train}
+                {toPersianDigits(data?.first_train ?? "")} -{" "}
+                {toPersianDigits(data?.last_train ?? "")}
               </span>
               <TrainFront className="h-3 w-3 shrink-0 dark:!text-white !text-black sm:h-3.5 sm:w-3.5" />
             </div>
@@ -105,7 +107,9 @@ export default function TodayCalendarCard({
                   </span>
 
                   <span className="whitespace-nowrap font-medium dark:!text-white text-xs sm:text-sm !text-black">
-                    {formatMinutesUntilClose(data.minutes_until_close)}
+                    {toPersianDigits(
+                      formatMinutesUntilClose(data.minutes_until_close),
+                    )}
                   </span>
 
                   <Clock className="h-3 w-3 shrink-0 dark:!text-white !text-black sm:h-3.5 sm:w-3.5" />
