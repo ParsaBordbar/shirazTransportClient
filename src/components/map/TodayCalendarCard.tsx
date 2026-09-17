@@ -12,6 +12,7 @@ import PersianCalendar, { type JalaaliDate } from "../PersianCalendar";
 import Tooltips from "../Tooltips";
 import ModalTheme from "../Modal";
 import { toPersianDigits } from "../../utils/toPersianDigits";
+import { Box, Typography } from "@mui/material";
 
 interface TodayCalendarCardProps {
   data: TodayCalendarResponse | null;
@@ -70,51 +71,67 @@ export default function TodayCalendarCard({
                 onClick={handleCalendarClick}
                 className="flex h-6 cursor-pointer w-6 shrink-0 items-center justify-center rounded-lg bg-white/10 transition-colors hover:bg-white/20 sm:h-7 sm:w-7 lg:h-8 lg:w-8"
               >
-                <CalendarDays className="h-3 w-3 dark:!text-white !text-black sm:h-3.5 sm:w-3.5 lg:h-4 lg:w-4" />
+                <CalendarDays className="h-4 w-4 dark:!text-white !text-black" />
               </button>
             </Tooltips.Glass>
 
             {/* Date */}
             <div className="flex min-w-0 flex-1 flex-col leading-tight">
-              <span className="truncate dark:!text-white !text-black font-medium text-xs sm:text-sm">
+              <Typography
+                fontSize={{ xs: "12px", sm: "14px" }}
+                className="truncate dark:!text-white !text-black font-medium"
+              >
                 {toPersianDigits(data?.jalali ?? "")}
-              </span>
+              </Typography>
 
-              <span className="hidden truncate dark:!text-white !text-black opacity-60 sm:block text-xs sm:text-sm">
+              <Typography
+                fontSize={{ xs: "12px", sm: "14px" }}
+                display={{ xs: "none", sm: "inline-block" }}
+                className="truncate dark:!text-white !text-black opacity-60"
+              >
                 {data?.weekday_fa}
-              </span>
+              </Typography>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5">
             {/* Train hours */}
             <div className="flex min-w-0 shrink items-center gap-1.5 opacity-70 sm:gap-2 text-xs sm:text-sm">
-              <span className="whitespace-nowrap dark:!text-white !text-black">
+              <Typography
+                fontSize={{ xs: "12px", sm: "14px" }}
+                className="whitespace-nowrap dark:!text-white !text-black"
+              >
                 {toPersianDigits(data?.first_train ?? "")} -{" "}
                 {toPersianDigits(data?.last_train ?? "")}
-              </span>
-              <TrainFront className="h-3 w-3 shrink-0 dark:!text-white !text-black sm:h-3.5 sm:w-3.5" />
+              </Typography>
+              <TrainFront className="h-4 w-4 shrink-0 dark:!text-white !text-black" />
             </div>
 
             {/* Countdown */}
             {isOpen && data?.minutes_until_close != null && (
-              <>
-                <div className="h-6 w-px shrink-0 bg-white/10" />
+              <Box
+                component={"div"}
+                display={{ xs: "none", sm: "flex" }}
+                className="flex min-w-0 shrink items-center gap-1 opacity-70 sm:gap-1.5 sm:text-[10px] text-xs sm:text-sm"
+              >
+                <Typography
+                  fontSize={{ xs: "12px", sm: "14px" }}
+                  className="whitespace-nowrap dark:!text-white !text-black"
+                >
+                  تا بسته شدن
+                </Typography>
 
-                <div className="flex min-w-0 shrink items-center gap-1 opacity-70 sm:gap-1.5 sm:text-[10px] text-xs sm:text-sm">
-                  <span className="hidden whitespace-nowrap dark:!text-white !text-black md:inline">
-                    تا بسته شدن
-                  </span>
+                <Typography
+                  fontSize={{ xs: "12px", sm: "14px" }}
+                  className="whitespace-nowrap font-medium dark:!text-white !text-black"
+                >
+                  {toPersianDigits(
+                    formatMinutesUntilClose(data.minutes_until_close),
+                  )}
+                </Typography>
 
-                  <span className="whitespace-nowrap font-medium dark:!text-white text-xs sm:text-sm !text-black">
-                    {toPersianDigits(
-                      formatMinutesUntilClose(data.minutes_until_close),
-                    )}
-                  </span>
-
-                  <Clock className="h-3 w-3 shrink-0 dark:!text-white !text-black sm:h-3.5 sm:w-3.5" />
-                </div>
-              </>
+                <Clock className="h-4 w-4 shrink-0 dark:!text-white text-black" />
+              </Box>
             )}
           </div>
 
@@ -127,28 +144,34 @@ export default function TodayCalendarCard({
                   : "bg-rose-500/15 text-rose-400"
               }`}
             >
-              <span className="text-xs sm:text-sm">
+              <Typography fontSize={{ xs: "12px", sm: "14px" }}>
                 {isOpen ? "باز" : "بسته"}
-              </span>
+              </Typography>
               <CircleDot
-                className={`h-1.5 w-1.5 sm:h-2 sm:w-2 ${
-                  isOpen ? "animate-pulse" : ""
-                }`}
+                className={`h-2 w-2 ${isOpen ? "animate-pulse" : ""}`}
                 fill="currentColor"
               />
             </div>
             <div className="flex w-fit justify-end items-center gap-1.5 rounded-full bg-amber-500/15 px-2 py-1 text-amber-400">
               {isHoliday ? (
                 <>
-                  <span className="truncate text-xs sm:text-sm">
+                  <Typography
+                    className="truncate"
+                    fontSize={{ xs: "12px", sm: "14px" }}
+                  >
                     تعطیل رسمی
-                  </span>
-                  <PartyPopper className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                  </Typography>
+                  <PartyPopper className="h-4 w-4 shrink-0" />
                 </>
               ) : (
                 <>
-                  <span className="truncate text-xs sm:text-sm">روزکاری</span>
-                  <BriefcaseBusiness className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                  <Typography
+                    className="truncate"
+                    fontSize={{ xs: "12px", sm: "14px" }}
+                  >
+                    روزکاری
+                  </Typography>
+                  <BriefcaseBusiness className="h-4 w-4 shrink-0" />
                 </>
               )}
             </div>
@@ -165,7 +188,7 @@ export default function TodayCalendarCard({
         onClose={handleClose}
         size="xs"
       >
-        <div className="flex items-center justify-center">
+        <div className="flex items-center w-fulll justify-center">
           <PersianCalendar
             value={selectedDate}
             onChange={(data) => {
