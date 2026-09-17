@@ -4,7 +4,7 @@ import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "../fix-leaflet-icon";
 import type { LatLngExpression } from "leaflet";
-import { useMediaQuery, useTheme } from "@mui/material";
+import { useMediaQuery } from "@mui/material";
 
 import useGetStations from "../hooks/useGetStations";
 import useGetLines from "../hooks/useGetLines";
@@ -210,9 +210,7 @@ export default function MetroMap() {
 
   const requestedStationId = searchParams.get("station");
 
-  const muiTheme = useTheme();
-
-  const isOverMd = useMediaQuery(muiTheme.breakpoints.up("md"));
+  const isOverMd = useMediaQuery("(min-width:600px)");
 
   const handleSetStart = useCallback(
     (id: string) => {
@@ -244,6 +242,17 @@ export default function MetroMap() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetchPrimaryStations, fetchSecondaryStations, fetchLines]);
 
+  // Fly/zoom to the start station whenever it's selected (marker click or picker).
+  useEffect(() => {
+    if (!startId || !endId) return;
+
+    const station = stations.find((candidate) => candidate.id === startId);
+
+    if (!station) return;
+
+    setFocusPosition(stationToLatLng(station));
+  }, [startId, endId, stations]);
+
   useEffect(() => {
     if (!requestedStationId || stations.length === 0) {
       return;
@@ -258,8 +267,6 @@ export default function MetroMap() {
     }
 
     setStartId(station.id);
-
-    setFocusPosition(stationToLatLng(station));
 
     setSearchParams({}, { replace: true });
   }, [requestedStationId, stations, setStartId, setSearchParams]);
@@ -325,6 +332,10 @@ export default function MetroMap() {
           className="h-full w-full"
           minZoom={11}
           maxZoom={18}
+          zoomAnimation
+          doubleClickZoom
+          zoomControl={false}
+          markerZoomAnimation
         >
           <ThemeMapContent
             key={themeVersion}
