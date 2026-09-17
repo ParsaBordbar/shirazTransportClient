@@ -237,7 +237,7 @@ export default function PersianCalendar({
   return (
     <div
       dir="rtl"
-      className={`w-full max-w-sm mx-auto rounded-2xl p-3 bg-white shadow-sm select-none sm:max-w-md glass ${className}`}
+      className={`w-full mx-auto rounded-2xl p-3 bg-white shadow-sm select-none sm:max-w-md glass ${className}`}
     >
       {/* Header */}
       <div className="mb-3 flex items-center justify-between gap-1">
@@ -297,7 +297,9 @@ export default function PersianCalendar({
 
       {/* Days grid */}
       {error ? (
-        <div className="py-8 text-center text-xs text-red-500">{error}</div>
+        <div className="py-8 text-center text-xs text-red-500">
+          مشکلی پیش امده لطفا دوباره امتحان کنید
+        </div>
       ) : (
         <div
           className={`grid grid-cols-7 gap-1 transition-opacity ${
