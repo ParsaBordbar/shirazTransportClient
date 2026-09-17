@@ -1,13 +1,23 @@
 import { memo, useCallback, useMemo, useState } from "react";
+
 import { Marker, Tooltip, useMap } from "react-leaflet";
+
 import { Typography } from "@mui/material";
+
 import type { DivIcon, LatLngExpression } from "leaflet";
+
 import { getIcons } from "../../constants/mapIcons";
+
 import { useAccessibility } from "../themes/accessibilityState";
+
 import { lineLabel, stationToLatLng } from "../../utils/station";
+
 import StationActions from "./StationActions";
+
 import type { Station } from "../../types/type";
+
 import ModalTheme from "../Modal";
+
 import { ArrowLeftRight } from "lucide-react";
 
 interface StationMarkersProps {
@@ -34,10 +44,6 @@ interface StationMarkerProps {
   onAfterAction: () => void;
 }
 
-/**
- * Split out per-station and memoised: selecting a station used to re-render
- * every marker on the line, which meant Leaflet reconciling the whole layer.
- */
 const StationMarker = memo(function StationMarker({
   station,
   position,
@@ -67,33 +73,45 @@ const StationMarker = memo(function StationMarker({
     ? [station.line_id, ...(station.interchange_with ?? [])]
     : [station.line_id];
 
+  const tooltipBorderClass = isStart
+    ? "station-tooltip--start"
+    : isEnd
+      ? "station-tooltip--end"
+      : station.interchange
+        ? "station-tooltip--interchange"
+        : "station-tooltip--default";
+
   return (
     <Marker
       position={position}
       icon={icon}
-      eventHandlers={{ click: () => setOpen(true) }}
+      eventHandlers={{
+        click: () => setOpen(true),
+      }}
     >
       <Tooltip
-        key={permanentTooltip ? "permanent" : "hover"}
-        className={`station-tooltip border-none! flex items-center !rounded-xl gap-1 ${
-          permanentTooltip ? "station-tooltip--permanent" : ""
-        }`}
+        key={`${permanentTooltip}-${tooltipBorderClass}`}
+        className={`station-tooltip glass ${permanentTooltip ? "station-tooltip--permanent" : ""} ${tooltipBorderClass}`}
         permanent={permanentTooltip}
         direction="top"
         offset={[0, -8]}
       >
         <Typography className="sm:text-sm! flex items-center gap-0.5 dark:text-white text-xs! !font-semibold">
           {station.name}
+
           {station.interchange && <ArrowLeftRight className="size-4" />}
         </Typography>
+
         <Typography className="station-tooltip__line dark:text-white text-xs!">
           {lines.map(lineLabel).join(" · ")}
         </Typography>
+
         {isStart && (
           <Typography className="sm:text-sm! dark:text-white text-xs!">
             مبدا
           </Typography>
         )}
+
         {isEnd && (
           <Typography className="sm:text-sm! dark:text-white text-xs!">
             مقصد
@@ -137,34 +155,63 @@ function StationMarkers({
 
   const map = useMap();
 
-  const closePopup = useCallback(() => map.closePopup(), [map]);
+  const closePopup = useCallback(() => {
+    map.closePopup();
+  }, [map]);
 
-  // Coordinates are parsed once per station list rather than on every render.
   const positions = useMemo(() => stations.map(stationToLatLng), [stations]);
+
+  const hasSelection = Boolean(startId && endId);
 
   return (
     <>
-      {stations.map((station, i) => (
-        <StationMarker
-          key={station.id}
-          station={station}
-          position={positions[i]}
-          isStart={station.id === startId}
-          isEnd={station.id === endId}
-          permanentTooltip={!isOverMd}
-          showLine={showLine}
-          icon={
-            station.id === startId
-              ? icons.start
-              : station.id === endId
-                ? icons.end
-                : (defaultIcon ?? icons.default)
-          }
-          onSetStart={onSetStart}
-          onSetEnd={onSetEnd}
-          onAfterAction={closePopup}
-        />
-      ))}
+      {stations.map((station, i) => {
+        const isStart = station.id === startId;
+        const isEnd = station.id === endId;
+        const isInterchange = Boolean(station.interchange);
+
+        /*
+         * Mobile:
+         * Every station tooltip is always visible.
+         *
+         * Desktop:
+         * Before a route is selected:
+         *   - Every station uses a normal hover tooltip.
+         *
+         * After a route is selected:
+         *   - Start tooltip stays visible.
+         *   - End tooltip stays visible.
+         *   - Interchange tooltips stay visible.
+         *   - Every other station remains hover-only.
+         */
+        const permanentTooltip = !isOverMd
+          ? true
+          : hasSelection
+            ? isStart || isEnd || isInterchange
+            : false;
+
+        return (
+          <StationMarker
+            key={station.id}
+            station={station}
+            position={positions[i]}
+            isStart={isStart}
+            isEnd={isEnd}
+            permanentTooltip={permanentTooltip}
+            showLine={showLine}
+            icon={
+              isStart
+                ? icons.start
+                : isEnd
+                  ? icons.end
+                  : (defaultIcon ?? icons.default)
+            }
+            onSetStart={onSetStart}
+            onSetEnd={onSetEnd}
+            onAfterAction={closePopup}
+          />
+        );
+      })}
     </>
   );
 }
