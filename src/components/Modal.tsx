@@ -42,7 +42,7 @@ function Glass({
       open={open}
       onClose={onClose}
       fullWidth
-      maxWidth={size}
+      maxWidth={size == "xs" ? (isMobile ? "sm" : "xs") : size}
       scroll="paper"
       slots={isMobile ? { transition: SlideUp } : undefined}
       slotProps={{
