@@ -1,0 +1,11 @@
+#!/bin/sh
+# Auto-deploy after `git pull` on the server. Enable once per clone:
+#   git config core.hooksPath .githooks && chmod +x .githooks/post-merge
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+echo ""
+echo "🚀 post-merge deploy"
+
+sh "$ROOT/deploy/deploy-client.sh" || { echo "❌ client deploy failed"; exit 1; }
+
+echo "✅ deploy done"
