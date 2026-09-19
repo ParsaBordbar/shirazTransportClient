@@ -79,7 +79,7 @@ function StationPicker({
         selectedLabel={startName}
         onChange={handleStartSelect}
       />
-      <div className="flex flex-col items-center gap-1 sm:gap-2">
+      <div className="flex items-center gap-1 sm:gap-2">
         <Tooltips.Glass title="تعویض مبدا و مقصد">
           <button
             onClick={handleSwap}
