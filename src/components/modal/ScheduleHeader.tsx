@@ -117,7 +117,7 @@ export default function ScheduleHeader({
             >
               {destinationStation}
             </Typography>
-            <ArrowLeft size={16} color="black" />
+            <ArrowLeft size={16} className="dark:text-white text-black" />
             <Typography
               sx={{
                 fontSize: { xs: "0.8rem", sm: "0.9rem" },
