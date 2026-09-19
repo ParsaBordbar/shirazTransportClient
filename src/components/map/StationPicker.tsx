@@ -93,9 +93,7 @@ function StationPicker({
             onClick={handleReset}
             aria-disabled={!hasSelection}
             className={`rounded-full border-none! glass-surface p-2 transition-opacity ${
-              hasSelection
-                ? "cursor-pointer"
-                : "cursor-not-allowed opacity-40"
+              hasSelection ? "cursor-pointer" : "cursor-not-allowed opacity-40"
             }`}
           >
             <RotateCcw className="size-4 dark:!text-white !text-black" />
