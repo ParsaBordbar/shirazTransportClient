@@ -217,14 +217,14 @@
   [data-one-hand]:not([data-one-hand="off"]) .map-hud button,
   [data-one-hand]:not([data-one-hand="off"]) .map-hud [role="button"],
   [data-one-hand]:not([data-one-hand="off"]) .MuiDialog-paper button {
-    min-height: 48px;
+    min-height: 32px;
   }
 
   [data-one-hand]:not([data-one-hand="off"])
     .station-popup
     .leaflet-popup-content
     button {
-    min-height: 48px;
-    min-width: 48px;
+    min-height: 32px;
+    min-width: 32px;
   }
 }

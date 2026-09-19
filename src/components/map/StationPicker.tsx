@@ -70,7 +70,7 @@ function StationPicker({
   return (
     <Box
       component={"div"}
-      className="w-full glass p-1 md:p-3 border-none! rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4"
+      className="w-full glass p-2 md:p-3 border-none! rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4"
     >
       <Selector.Stations
         stations={startStations}
