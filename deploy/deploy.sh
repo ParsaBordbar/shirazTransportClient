@@ -1,26 +1,27 @@
 #!/usr/bin/env bash
-# One-shot deploy for shiraz-trasnport.bbrand.ir. Run ON the server, as root.
+# Server bootstrap for shiraz-transport.bbrand.ir. Run ON the server, as root.
+# Idempotent: safe to re-run. Installs nginx / certbot / Node if missing,
+# enables the post-merge auto-deploy hook, then runs deploy/deploy-client.sh.
 #
 # First time:
 #   git clone https://github.com/ParsaBordbar/shirazMetroClient.git /opt/shiraz-transport
 #   cd /opt/shiraz-transport && sudo ./deploy/deploy.sh
 #
-# Every later deploy (pulls, rebuilds, publishes, reloads nginx):
-#   cd /opt/shiraz-transport && sudo ./deploy/deploy.sh
+# Every later deploy: just `git pull` — .githooks/post-merge builds and publishes.
+# Manual redeploy without pulling:  sh deploy/deploy-client.sh
 #
 # Env overrides:
-#   DOMAIN=...                  site hostname (default shiraz-trasnport.bbrand.ir)
+#   DOMAIN=...                  site hostname (default shiraz-transport.bbrand.ir)
 #   BRANCH=main                 git branch to deploy
-#   API_BASE_URL=https://...    written to .env.production (VITE_API_BASE_URL)
+#   API_BASE_URL=https://...    seeds .env (VITE_API_BASE_URL) if the file is missing
 #   CERTBOT_EMAIL=you@x.com     Let's Encrypt contact (omit → registered without email)
 #   PULL=0                      skip git pull (deploy working tree as-is)
 #   FORCE_NGINX=1               overwrite the installed nginx site config
 set -euo pipefail
 
-DOMAIN="${DOMAIN:-shiraz-trasnport.bbrand.ir}"
+DOMAIN="${DOMAIN:-shiraz-transport.bbrand.ir}"
 WEB_ROOT="/var/www/shiraz-transport"
 BRANCH="${BRANCH:-main}"
-API_BASE_URL="${API_BASE_URL:-https://metro.bbrand.ir/api/v2}"
 NODE_MAJOR_MIN=20
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -63,21 +64,15 @@ else
   log "PULL=0 → deploying working tree at $(git rev-parse --short HEAD)"
 fi
 
-# ---- build -------------------------------------------------------------------
-log "writing .env.production"
-printf 'VITE_API_BASE_URL=%s\n' "$API_BASE_URL" > .env.production
+# ---- auto-deploy hook ------------------------------------------------------
+# husky (npm `prepare`) would otherwise point core.hooksPath at .husky/_.
+log "enabling .githooks/post-merge"
+git config core.hooksPath .githooks
+chmod +x .githooks/post-merge deploy/deploy-client.sh
 
-log "npm ci"
-npm ci --no-audit --no-fund
-log "npm run build"
-npm run build
-[ -f dist/index.html ] || die "build produced no dist/index.html"
-
-# ---- publish -----------------------------------------------------------------
-log "publishing dist/ → $WEB_ROOT"
-mkdir -p "$WEB_ROOT"
-rsync -a --delete --exclude ".DS_Store" dist/ "$WEB_ROOT/"
-chown -R www-data:www-data "$WEB_ROOT"
+# ---- build + publish -------------------------------------------------------
+log "deploy/deploy-client.sh"
+SHIRAZ_WWW="$WEB_ROOT" sh deploy/deploy-client.sh
 find "$WEB_ROOT" -type d -exec chmod 755 {} + -o -type f -exec chmod 644 {} +
 
 # ---- nginx -------------------------------------------------------------------
