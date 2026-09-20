@@ -47,7 +47,7 @@ const BottomPanel = () => {
           data-tour={`tab-${tour}`}
         >
           <Typography
-            display={{ xs: "none", sm: "block" }}
+            // display={{ xs: "none", sm: "block" }}
             variant="body2"
             className="text-black dark:text-white"
           >
@@ -74,7 +74,7 @@ function SettingsButton() {
         data-tour="tab-settings"
       >
         <Typography
-          display={{ xs: "none", sm: "block" }}
+          // display={{ xs: "none", sm: "block" }}
           variant="body2"
           className="text-black dark:text-white"
         >

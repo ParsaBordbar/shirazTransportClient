@@ -17,6 +17,7 @@ interface GlassModalProps {
   style?: CSSProperties;
   hideScroll?: boolean;
   size?: "xs" | "sm" | "md" | "lg";
+  showCloseButton?: boolean;
 }
 
 const SlideUp = forwardRef(function SlideUp(
@@ -33,6 +34,7 @@ function Glass({
   style,
   size = "sm",
   hideScroll = false,
+  showCloseButton = true,
 }: GlassModalProps) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -139,29 +141,31 @@ function Glass({
         </OverlayScrollbarsComponent>
       )}
 
-      <Box
-        component={"div"}
-        sx={{
-          mt: 2,
-          p: 0,
-          borderTop: "1px solid",
-          borderColor: "divider",
-        }}
-      >
-        <Button
-          fullWidth
-          variant="contained"
-          onClick={onClose}
+      {showCloseButton && (
+        <Box
+          component={"div"}
           sx={{
-            py: 1.4,
-            borderRadius: 3,
-            fontWeight: 600,
-            fontSize: "1rem",
+            mt: 2,
+            p: 0,
+            borderTop: "1px solid",
+            borderColor: "divider",
           }}
         >
-          بستن
-        </Button>
-      </Box>
+          <Button
+            fullWidth
+            variant="contained"
+            onClick={onClose}
+            sx={{
+              py: 1.4,
+              borderRadius: 3,
+              fontWeight: 600,
+              fontSize: "1rem",
+            }}
+          >
+            بستن
+          </Button>
+        </Box>
+      )}
     </Dialog>
   );
 }

@@ -157,13 +157,13 @@
 @media (max-width: 767px) {
   [data-one-hand]:not([data-one-hand="off"]) .map-hud {
     top: auto;
-    bottom: calc(4.75rem + env(safe-area-inset-bottom));
-    flex-direction: column-reverse;
+    /* bottom: calc(4.75rem + env(safe-area-inset-bottom)); */
+    /* flex-direction: column-reverse; */
     align-items: stretch;
   }
 
   [data-one-hand]:not([data-one-hand="off"]) .map-hud > div {
-    flex-direction: column-reverse;
+    /* flex-direction: column-reverse; */
   }
 
   [data-one-hand]:not([data-one-hand="off"]) .bottom-nav {
@@ -176,12 +176,12 @@
 
   [data-one-hand="right"] .bottom-nav {
     left: auto;
-    right: 0.75rem;
+    right: 1.2rem;
     justify-content: flex-end;
   }
 
   [data-one-hand="left"] .bottom-nav {
-    left: 0.75rem;
+    left: 1.2rem;
     right: auto;
     justify-content: flex-start;
   }

@@ -1,9 +1,10 @@
 import { memo, useCallback, useMemo } from "react";
-import { ArrowLeftRight, RotateCcw } from "lucide-react";
+import { ArrowLeftRight } from "lucide-react";
 import Selector from "../Selector";
 import Tooltips from "../Tooltips";
 import type { Station } from "../../types/type";
 import { Box } from "@mui/material";
+import ResetStationsButton from "../stations/ResetStationsButton";
 
 interface StationPickerProps {
   startId: string | null;
@@ -29,6 +30,7 @@ function StationPicker({
   const endName = endId ? (byId.get(endId)?.name ?? "") : "";
 
   const hasSelection = startId !== null || endId !== null;
+  const canSwap = startId !== null && endId !== null;
 
   const handleStartSelect = useCallback(
     (id: string) => {
@@ -45,10 +47,9 @@ function StationPicker({
   );
 
   const handleSwap = useCallback(() => {
-    if (startId !== null && endId !== null) {
-      onEndChange(startId);
-      onStartChange(endId);
-    }
+    if (startId === null || endId === null) return;
+    onEndChange(startId);
+    onStartChange(endId);
   }, [startId, endId, onStartChange, onEndChange]);
 
   const handleReset = useCallback(() => {
@@ -82,23 +83,21 @@ function StationPicker({
       <div className="flex items-center gap-1 sm:gap-2">
         <Tooltips.Glass title="تعویض مبدا و مقصد">
           <button
+            type="button"
             onClick={handleSwap}
-            className="rounded-full cursor-pointer border-none! glass-surface p-2"
+            aria-disabled={!canSwap}
+            aria-label="تعویض مبدا و مقصد"
+            className={`rounded-full border-none! glass-surface p-2 transition-opacity ${
+              canSwap ? "cursor-pointer" : "cursor-not-allowed opacity-40"
+            }`}
           >
             <ArrowLeftRight className="size-4 dark:!text-white !text-black" />
           </button>
         </Tooltips.Glass>
-        <Tooltips.Glass title="پاک کردن انتخاب‌ها">
-          <button
-            onClick={handleReset}
-            aria-disabled={!hasSelection}
-            className={`rounded-full border-none! glass-surface p-2 transition-opacity ${
-              hasSelection ? "cursor-pointer" : "cursor-not-allowed opacity-40"
-            }`}
-          >
-            <RotateCcw className="size-4 dark:!text-white !text-black" />
-          </button>
-        </Tooltips.Glass>
+        <ResetStationsButton
+          hasSelection={hasSelection}
+          onReset={handleReset}
+        />
       </div>
       <Selector.Stations
         stations={endStations}
