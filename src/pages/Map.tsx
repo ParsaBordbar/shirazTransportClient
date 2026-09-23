@@ -305,7 +305,7 @@ export default function MetroMap() {
     <>
       {loading && <RouteFallback />}
 
-      <div className="map-hud absolute flex flex-wrap gap-2 max-[600px]:bottom-15! min-[600px]:top-4! left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-4xl">
+      <div className="map-hud fixed flex flex-wrap gap-2 max-[600px]:bottom-15! min-[600px]:top-4! left-1/2 -translate-x-1/2 z-30 w-11/12 max-w-4xl">
         {loading ? (
           <div className="glass flex h-12 w-full items-center justify-between gap-3 rounded-xl px-3">
             <Skeleton className="h-3 w-28 rounded" />
