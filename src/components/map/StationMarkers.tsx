@@ -24,7 +24,6 @@ interface StationMarkersProps {
   stations: Station[];
   startId: string | null;
   endId: string | null;
-  isOverMd: boolean;
   onSetStart: (id: string) => void;
   onSetEnd: (id: string) => void;
   defaultIcon?: DivIcon;
@@ -143,7 +142,6 @@ function StationMarkers({
   stations,
   startId,
   endId,
-  isOverMd,
   onSetStart,
   onSetEnd,
   defaultIcon,

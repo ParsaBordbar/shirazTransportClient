@@ -35,7 +35,7 @@ export default function AppProviders() {
                   theme: "os-theme-light",
                   autoHide: "leave",
                   autoHideDelay: 300,
-                  visibility: 'hidden'
+                  visibility: "hidden",
                 },
               }}
               style={{

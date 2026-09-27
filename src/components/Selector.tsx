@@ -1,14 +1,5 @@
 import { memo, useCallback, useMemo, useState } from "react";
-import {
-  Box,
-  ListSubheader,
-  Menu,
-  MenuItem,
-  MenuList,
-  Typography,
-  useMediaQuery,
-  useTheme,
-} from "@mui/material";
+import { Box, ListSubheader, Menu, MenuItem, MenuList, Typography, useTheme } from "@mui/material";
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown, Search } from "lucide-react";
 import { lineLabel } from "../utils/station";
@@ -81,7 +72,7 @@ const StationSelector = memo(function StationSelector({
   stations,
 }: SelectorProps) {
   const theme = useTheme();
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile();
   const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined);
   const [query, setQuery] = useState("");
@@ -141,8 +132,8 @@ const StationSelector = memo(function StationSelector({
             <span className="text-sm opacity-60 whitespace-nowrap">
               {option.interchange
                 ? [option.line_id, ...(option.interchange_with ?? [])]
-                  .map(lineLabel)
-                  .join(" · ")
+                    .map(lineLabel)
+                    .join(" · ")
                 : lineLabel(option.line_id)}
             </span>
           )}
@@ -168,8 +159,9 @@ const StationSelector = memo(function StationSelector({
         </span>
 
         <ChevronDown
-          className={`size-4 md:size-5 transition-all dark:text-white text-black/40 ${open ? "rotate-180" : "rotate-0"
-            }`}
+          className={`size-4 md:size-5 transition-all dark:text-white text-black/40 ${
+            open ? "rotate-180" : "rotate-0"
+          }`}
         />
       </div>
 

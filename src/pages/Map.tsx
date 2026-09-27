@@ -126,7 +126,6 @@ function ThemeMapContent({
         stations={secondaryMarkers}
         startId={startId}
         endId={endId}
-        isOverMd={isOverMd}
         onSetStart={onSetStart}
         onSetEnd={onSetEnd}
         defaultIcon={secondaryIcon}
@@ -137,7 +136,6 @@ function ThemeMapContent({
         stations={primaryStations}
         startId={startId}
         endId={endId}
-        isOverMd={isOverMd}
         onSetStart={onSetStart}
         onSetEnd={onSetEnd}
       />

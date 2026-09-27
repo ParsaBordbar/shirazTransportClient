@@ -30,8 +30,7 @@ function Glass({
   hideScroll = false,
   showCloseButton = true,
 }: GlassModalProps) {
-
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile();
 
   return (
     <Dialog

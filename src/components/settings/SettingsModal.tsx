@@ -371,10 +371,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                   aria-label="بازگشت"
                   className="flex p-4 shrink-0 items-center justify-center rounded-full glass-surface"
                 >
-                  <ArrowLeft
-                    size={16}
-                    className="text-black dark:text-white"
-                  />
+                  <ArrowLeft size={16} className="text-black dark:text-white" />
                 </button>
 
                 <div className="min-w-0 flex-1">
@@ -404,10 +401,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                     className="group glass-surface flex w-full items-center gap-3 rounded-2xl border border-black/10 bg-black/[0.025] p-4 text-right transition active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.03]"
                   >
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-xl glass-surface">
-                      <Icon
-                        size={20}
-                        className="dark:text-white text-black"
-                      />
+                      <Icon size={20} className="dark:text-white text-black" />
                     </div>
 
                     <div className="min-w-0 flex-1">
