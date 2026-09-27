@@ -66,7 +66,6 @@ function ThemeMapContent({
   secondaryStations,
   startId,
   endId,
-  isOverMd,
   onSetStart,
   onSetEnd,
   focusPosition,
