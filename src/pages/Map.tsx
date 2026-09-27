@@ -328,7 +328,7 @@ export default function MetroMap() {
       <div className="w-full -z-10 absolute h-screen">
         <MapContainer
           center={SHIRAZ_CENTER}
-          zoom={13}
+          zoom={11}
           className="h-full w-full"
           minZoom={11}
           maxZoom={18}

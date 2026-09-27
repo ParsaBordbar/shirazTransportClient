@@ -171,24 +171,18 @@ function StationMarkers({
         const isInterchange = Boolean(station.interchange);
 
         /*
-         * Mobile:
-         * Every station tooltip is always visible.
-         *
-         * Desktop:
          * Before a route is selected:
-         *   - Every station uses a normal hover tooltip.
+         *   - Every station tooltip is always visible, on every screen size.
          *
-         * After a route is selected:
+         * After a route is selected (every screen size):
          *   - Start tooltip stays visible.
          *   - End tooltip stays visible.
          *   - Interchange tooltips stay visible.
-         *   - Every other station remains hover-only.
+         *   - Every other station's tooltip becomes hover-only (hidden on mobile).
          */
-        const permanentTooltip = !isOverMd
-          ? true
-          : hasSelection
-            ? isStart || isEnd || isInterchange
-            : false;
+        const permanentTooltip = hasSelection
+          ? isStart || isEnd || isInterchange
+          : true;
 
         return (
           <StationMarker

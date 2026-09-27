@@ -1,14 +1,8 @@
 import { forwardRef, type ReactNode, type CSSProperties } from "react";
-import {
-  Dialog,
-  Button,
-  useMediaQuery,
-  useTheme,
-  Box,
-  Slide,
-} from "@mui/material";
+import { Dialog, Button, Box, Slide } from "@mui/material";
 import type { TransitionProps } from "@mui/material/transitions";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 interface GlassModalProps {
   open: boolean;
@@ -36,8 +30,8 @@ function Glass({
   hideScroll = false,
   showCloseButton = true,
 }: GlassModalProps) {
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+
+  const isMobile = useIsMobile()
 
   return (
     <Dialog
@@ -113,6 +107,11 @@ function Glass({
             flex: 1,
             overflowY: "auto",
             p: 0,
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+            "&::-webkit-scrollbar": {
+              display: "none",
+            },
           }}
         >
           {children}
@@ -156,7 +155,7 @@ function Glass({
             variant="contained"
             onClick={onClose}
             sx={{
-              py: 1.4,
+              py: isMobile ? 1 : 1.4,
               borderRadius: 3,
               fontWeight: 600,
               fontSize: "1rem",
