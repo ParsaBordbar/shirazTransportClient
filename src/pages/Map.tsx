@@ -1,5 +1,12 @@
-import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { MapContainer, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "../fix-leaflet-icon";
@@ -32,6 +39,9 @@ import { createLineDot } from "../constants/mapIcons";
 import { stationToLatLng } from "../utils/station";
 import { useTodayCalendar } from "../hooks/useTodayCalendar";
 import TodayCalendarCard from "../components/map/TodayCalendarCard";
+import useAddHistory from "../hooks/useAddHistory";
+import { getCookie, HISTORY_TOKEN_COOKIE } from "../utils/cookie";
+import useCreateHistoryToken from "../hooks/useCreateHistoryToken";
 
 const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
 
@@ -39,6 +49,9 @@ const PRIMARY_LINE: LineId = "line1";
 const SECONDARY_LINE: LineId = "line2";
 
 const SECONDARY_LINE_COLOR = "var(--route-line2)";
+
+const tripPath = (start: string, end: string) =>
+  `/trip/${encodeURIComponent(start)}/${encodeURIComponent(end)}`;
 
 interface ThemeMapContentProps {
   themeVersion: number;
@@ -144,6 +157,8 @@ function ThemeMapContent({
 
 export default function MetroMap() {
   const { theme: currentTheme, appTheme, themeVersion } = useThemeApp();
+  const { createHistoryToken } = useCreateHistoryToken();
+  const { addHistory } = useAddHistory();
 
   const {
     data: primaryStations,
@@ -203,7 +218,11 @@ export default function MetroMap() {
     null,
   );
 
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { startId: routeStartId, endId: routeEndId } = useParams();
+  const appliedTripRef = useRef<string | null>(null);
+  const recordedTripRef = useRef<string | null>(null);
 
   const requestedStationId = searchParams.get("station");
 
@@ -212,24 +231,39 @@ export default function MetroMap() {
   const handleSetStart = useCallback(
     (id: string) => {
       if (id === endId) {
+        // same station picked as both start and end: clear the end
         setEndId(null);
+        setStartId(id);
+        navigate("/", { replace: true });
+        return;
       }
 
       setStartId(id);
+
+      if (endId) navigate(tripPath(id, endId), { replace: true });
     },
-    [endId, setEndId, setStartId],
+    [endId, setEndId, setStartId, navigate],
   );
 
   const handleSetEnd = useCallback(
     (id: string) => {
       if (id === startId) {
         setStartId(null);
+        setEndId(id);
+        navigate("/", { replace: true });
+        return;
       }
 
       setEndId(id);
+
+      if (startId) navigate(tripPath(startId, id), { replace: true });
     },
-    [startId, setStartId, setEndId],
+    [startId, setStartId, setEndId, navigate],
   );
+
+  useEffect(() => {
+    if (!getCookie(HISTORY_TOKEN_COOKIE)) createHistoryToken();
+  }, [createHistoryToken]);
 
   useEffect(() => {
     refetch();
@@ -267,6 +301,60 @@ export default function MetroMap() {
 
     setSearchParams({}, { replace: true });
   }, [requestedStationId, stations, setStartId, setSearchParams]);
+
+  // select start + end coming from the /trip/:startId/:endId route
+  useEffect(() => {
+    if (!routeStartId || !routeEndId) {
+      appliedTripRef.current = null;
+      return;
+    }
+
+    if (stations.length === 0) return;
+
+    const key = `${routeStartId}->${routeEndId}`;
+    if (appliedTripRef.current === key) return;
+
+    const startStation = stations.find(
+      (candidate) => String(candidate.id) === routeStartId,
+    );
+    const endStation = stations.find(
+      (candidate) => String(candidate.id) === routeEndId,
+    );
+
+    if (!startStation || !endStation) return;
+
+    appliedTripRef.current = key;
+    setStartId(startStation.id);
+    setEndId(endStation.id);
+  }, [routeStartId, routeEndId, stations, setStartId, setEndId]);
+
+  // record the trip in history once start + end are both selected
+  useEffect(() => {
+    if (!startId || !endId || startId === endId) {
+      recordedTripRef.current = null;
+      return;
+    }
+
+    const key = `${startId}->${endId}`;
+    if (recordedTripRef.current === key) return;
+    recordedTripRef.current = key;
+
+    const record = async () => {
+      // the request needs the token cookie, so wait for it if missing
+      if (!getCookie(HISTORY_TOKEN_COOKIE)) {
+        await createHistoryToken();
+      }
+
+      addHistory({
+        origin: startId,
+        dest: endId,
+        mode: "metro",
+        wheelchair: false,
+      });
+    };
+
+    record();
+  }, [startId, endId, addHistory, createHistoryToken]);
 
   const distanceInfo = useMemo(
     () => (
