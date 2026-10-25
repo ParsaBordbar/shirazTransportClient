@@ -4,7 +4,7 @@ import { getErrorMessage, isAbortError } from "../utils/error";
 import { useAbortable } from "./useAbortable";
 import type { HistoryEntry, HistoryResponse } from "../types/history";
 import { getCookie, HISTORY_TOKEN_HEADER } from "../utils/cookie";
-import { HISTORY_TOKEN_COOKIE } from "./useCreateHistoryToken ";
+import { HISTORY_TOKEN_COOKIE } from "./useCreateHistoryToken";
 
 const useGetHistory = () => {
   const [data, setData] = useState<HistoryEntry[]>([]);
