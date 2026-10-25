@@ -3,6 +3,7 @@ import {
   Contrast,
   Eye,
   Hand,
+  History as HistoryIcon,
   Palette,
   RotateCcw,
   Type,
@@ -21,6 +22,8 @@ import {
   COLOR_VISION_MODES,
   CONTRAST_META,
   CONTRAST_MODES,
+  LIMIT_HISTORY,
+  LIMIT_HISTORY_META,
   ONE_HAND_META,
   ONE_HAND_MODES,
   TEXT_SCALE_META,
@@ -38,6 +41,7 @@ interface SettingsModalProps {
 type MobileSection =
   | "appearance"
   | "text"
+  | "history"
   | "colorVision"
   | "contrast"
   | "oneHand"
@@ -49,11 +53,11 @@ interface SectionItem {
   icon: typeof Palette;
 }
 
-// Defaults used when the user hits "Reset". Adjust these keys if your
-// actual default values differ from the first entry of each mode array.
+// Defaults used when the user hits "Reset".
 const DEFAULT_THEME: Theme = "light";
 const DEFAULT_TEXT_SCALE = TEXT_SCALES[0];
 const DEFAULT_BOLD_TEXT = false;
+const DEFAULT_LIMIT_HISTORY = LIMIT_HISTORY[0];
 const DEFAULT_COLOR_VISION = COLOR_VISION_MODES[0];
 const DEFAULT_CONTRAST = CONTRAST_MODES[0];
 const DEFAULT_ONE_HAND = ONE_HAND_MODES[0];
@@ -73,6 +77,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
     setContrast,
     oneHand,
     setOneHand,
+    limitHistory,
+    setLimitHistory,
   } = useAccessibility();
 
   const [mobileSection, setMobileSection] =
@@ -92,6 +98,11 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
       id: "text",
       title: "متن",
       icon: Type,
+    },
+    {
+      id: "history",
+      title: "محدودیت تاریخچه",
+      icon: HistoryIcon,
     },
     {
       id: "colorVision",
@@ -123,6 +134,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
     setTheme(DEFAULT_THEME);
     setTextScale(DEFAULT_TEXT_SCALE);
     setBoldText(DEFAULT_BOLD_TEXT);
+    setLimitHistory(DEFAULT_LIMIT_HISTORY);
     setColorVision(DEFAULT_COLOR_VISION);
     setContrast(DEFAULT_CONTRAST);
     setOneHand(DEFAULT_ONE_HAND);
@@ -245,6 +257,27 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                 checked={boldText}
                 onChange={setBoldText}
               />
+            </div>
+          </SettingsSection>
+        );
+
+      case "history":
+        return (
+          <SettingsSection title="محدودیت تاریخچه" icon={HistoryIcon}>
+            <div
+              className={`grid grid-cols-1 gap-2.5 p-4 ${
+                isMobile ? "" : "grid-cols-2 gap-2"
+              }`}
+            >
+              {LIMIT_HISTORY.map((value) => (
+                <OptionButton
+                  key={value}
+                  active={limitHistory === value}
+                  label={LIMIT_HISTORY_META[value].label}
+                  description={LIMIT_HISTORY_META[value].description}
+                  onClick={() => setLimitHistory(value)}
+                />
+              ))}
             </div>
           </SettingsSection>
         );
@@ -505,6 +538,20 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                 checked={boldText}
                 onChange={setBoldText}
               />
+            </div>
+          </SettingsSection>
+
+          <SettingsSection title="محدودیت تاریخچه" icon={HistoryIcon}>
+            <div className="grid grid-cols-2 gap-2 p-4">
+              {LIMIT_HISTORY.map((value) => (
+                <OptionButton
+                  key={value}
+                  active={limitHistory === value}
+                  label={LIMIT_HISTORY_META[value].label}
+                  description={LIMIT_HISTORY_META[value].description}
+                  onClick={() => setLimitHistory(value)}
+                />
+              ))}
             </div>
           </SettingsSection>
 
