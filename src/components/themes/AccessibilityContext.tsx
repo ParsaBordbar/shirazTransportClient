@@ -6,6 +6,7 @@ import {
   type AccessibilityState,
   type ColorVision,
   type Contrast,
+  type LimitHistory,
   type OneHand,
   type TextScale,
 } from "./accessibilityState";
@@ -68,6 +69,11 @@ export function AccessibilityProvider({
     [update],
   );
 
+  const setLimitHistory = useCallback(
+    (value: LimitHistory) => update("limitHistory", value),
+    [update],
+  );
+
   const value = useMemo(
     () => ({
       ...state,
@@ -77,6 +83,7 @@ export function AccessibilityProvider({
       setContrast,
       setOneHand,
       setBraille,
+      setLimitHistory,
     }),
     [
       state,
@@ -86,6 +93,7 @@ export function AccessibilityProvider({
       setContrast,
       setOneHand,
       setBraille,
+      setLimitHistory,
     ],
   );
 
