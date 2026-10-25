@@ -36,7 +36,6 @@ export interface AddHistoryBody {
 // same shape as one item in the GET /history entries
 export type AddHistoryResponse = HistoryEntry;
 
-
 export interface HistoryPlace {
   id: string;
   name: string;
