@@ -10,6 +10,8 @@ export const COLOR_VISION_MODES = [
 // export const TEXT_SCALES = ["normal", "large", "xlarge", "xxlarge"] as const;
 export const TEXT_SCALES = ["normal", "large"] as const;
 
+export const LIMIT_HISTORY = ["all", "5", "10", "15"] as const;
+
 export const CONTRAST_MODES = ["normal", "high", "soft"] as const;
 
 export const ONE_HAND_MODES = ["off", "right", "left"] as const;
@@ -18,6 +20,7 @@ export type ColorVision = (typeof COLOR_VISION_MODES)[number];
 export type TextScale = (typeof TEXT_SCALES)[number];
 export type Contrast = (typeof CONTRAST_MODES)[number];
 export type OneHand = (typeof ONE_HAND_MODES)[number];
+export type LimitHistory = (typeof LIMIT_HISTORY)[number];
 
 export const COLOR_VISION_META: Record<
   ColorVision,
@@ -37,6 +40,16 @@ export const TEXT_SCALE_META: Record<
   large: { label: "بزرگ", description: "۱۱۵٪" },
   // xlarge: { label: "خیلی بزرگ", description: "۱۳۰٪" },
   // xxlarge: { label: "بسیار بزرگ", description: "۱۵۰٪" },
+};
+
+export const LIMIT_HISTORY_META: Record<
+  LimitHistory,
+  { label: string; description: string }
+> = {
+  all: { label: "نمایش همه", description: "همه سفرهای گذشته" },
+  "5": { label: "۵ سفر", description: "۵ سفر اخیر" },
+  "10": { label: "۱۰ سفر", description: "۱۰ سفر اخیر" },
+  "15": { label: "۱۵ سفر", description: "۱۵ سفر اخیر" },
 };
 
 export const CONTRAST_META: Record<
@@ -64,6 +77,7 @@ export interface AccessibilityState {
   contrast: Contrast;
   oneHand: OneHand;
   braille: boolean;
+  limitHistory: LimitHistory;
 }
 
 export const DEFAULTS: AccessibilityState = {
@@ -73,6 +87,7 @@ export const DEFAULTS: AccessibilityState = {
   contrast: "normal",
   oneHand: "off",
   braille: false,
+  limitHistory: "all",
 };
 
 export const STORAGE_KEY = "accessibility";
@@ -109,6 +124,11 @@ export const readStored = (): AccessibilityState => {
       ),
       oneHand: oneOf(ONE_HAND_MODES, parsed.oneHand, DEFAULTS.oneHand),
       braille: Boolean(parsed.braille),
+      limitHistory: oneOf(
+        LIMIT_HISTORY,
+        parsed.limitHistory,
+        DEFAULTS.limitHistory,
+      ),
     };
   } catch {
     return DEFAULTS;
@@ -122,6 +142,7 @@ type AccessibilityContextType = AccessibilityState & {
   setContrast: (mode: Contrast) => void;
   setOneHand: (mode: OneHand) => void;
   setBraille: (enabled: boolean) => void;
+  setLimitHistory: (value: LimitHistory) => void;
 };
 
 export const AccessibilityContext = createContext<
