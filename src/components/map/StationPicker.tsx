@@ -1,4 +1,5 @@
 import { memo, useCallback, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { ArrowLeftRight } from "lucide-react";
 import Selector from "../Selector";
 import Tooltips from "../Tooltips";
@@ -14,6 +15,9 @@ interface StationPickerProps {
   stations: Station[];
 }
 
+const tripPath = (startId: string, endId: string) =>
+  `/trip/${encodeURIComponent(startId)}/${encodeURIComponent(endId)}`;
+
 function StationPicker({
   startId,
   endId,
@@ -21,6 +25,8 @@ function StationPicker({
   onEndChange,
   stations,
 }: StationPickerProps) {
+  const navigate = useNavigate();
+
   const byId = useMemo(
     () => new Map(stations.map((station) => [station.id, station])),
     [stations],
@@ -34,29 +40,43 @@ function StationPicker({
 
   const handleStartSelect = useCallback(
     (id: string) => {
-      if (id !== endId) onStartChange(id);
+      if (id === endId) return;
+
+      onStartChange(id);
+
+      if (endId) navigate(tripPath(id, endId), { replace: true });
     },
-    [endId, onStartChange],
+    [endId, onStartChange, navigate],
   );
 
   const handleEndSelect = useCallback(
     (id: string) => {
-      if (id !== startId) onEndChange(id);
+      if (id === startId) return;
+
+      onEndChange(id);
+
+      if (startId) navigate(tripPath(startId, id), { replace: true });
     },
-    [startId, onEndChange],
+    [startId, onEndChange, navigate],
   );
 
   const handleSwap = useCallback(() => {
     if (startId === null || endId === null) return;
+
     onEndChange(startId);
     onStartChange(endId);
-  }, [startId, endId, onStartChange, onEndChange]);
+
+    navigate(tripPath(endId, startId), { replace: true });
+  }, [startId, endId, onStartChange, onEndChange, navigate]);
 
   const handleReset = useCallback(() => {
     if (!hasSelection) return;
+
     onStartChange(null);
     onEndChange(null);
-  }, [hasSelection, onStartChange, onEndChange]);
+
+    navigate("/", { replace: true });
+  }, [hasSelection, onStartChange, onEndChange, navigate]);
 
   const startStations = useMemo(
     () => stations.filter((station) => station.id !== endId),
@@ -80,6 +100,7 @@ function StationPicker({
         selectedLabel={startName}
         onChange={handleStartSelect}
       />
+
       <div className="flex items-center gap-1 sm:gap-2">
         <Tooltips.Glass title="تعویض مبدا و مقصد">
           <button
