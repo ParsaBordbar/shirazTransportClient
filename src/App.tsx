@@ -14,6 +14,7 @@ function App() {
       <div key={location.pathname} className="page-transition">
         <Routes location={location}>
           <Route path="/" element={<Map />} />
+          <Route path="/trip/:startId/:endId" element={<Map />} />
           <Route path="/stations" element={<StationsPage />} />
           {/* <Route path="/settings" element={<SettingsPage />} /> */}
         </Routes>
