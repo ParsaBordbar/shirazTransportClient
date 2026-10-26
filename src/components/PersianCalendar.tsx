@@ -116,6 +116,11 @@ export default function PersianCalendar({
     }
   };
 
+  // show today on initial render
+  useEffect(() => {
+    handleGoToToday()
+  }, [])
+
   // Fetch month data from API whenever viewYear or viewMonth changes
   useEffect(() => {
     let isMounted = true;
@@ -302,9 +307,8 @@ export default function PersianCalendar({
         </div>
       ) : (
         <div
-          className={`grid grid-cols-7 gap-1 transition-opacity ${
-            isLoading ? "opacity-50 pointer-events-none" : "opacity-100"
-          }`}
+          className={`grid grid-cols-7 gap-1 transition-opacity ${isLoading ? "opacity-50 pointer-events-none" : "opacity-100"
+            }`}
         >
           {cells.map((cell, i) => {
             if (!cell) {
@@ -355,11 +359,10 @@ export default function PersianCalendar({
               {monthData?.month_name} {toPersianDigits(viewYear)}
             </span>
             <span
-              className={`text-[10px] ${
-                selectedDayDetail.holiday
-                  ? "text-red-700 dark:text-red-300"
-                  : "text-gray-700 dark:text-gray-300"
-              }`}
+              className={`text-[10px] ${selectedDayDetail.holiday
+                ? "text-red-700 dark:text-red-300"
+                : "text-gray-700 dark:text-gray-300"
+                }`}
             >
               {selectedDayDetail.holiday ? "تعطیل رسمی" : "روزکاری"}
             </span>
