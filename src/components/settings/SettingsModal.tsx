@@ -186,9 +186,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
             icon={Palette}
           >
             <div
-              className={`grid grid-cols-1 gap-2.5 p-4 ${
-                isMobile ? "" : "grid-cols-2 gap-2"
-              }`}
+              className={`grid grid-cols-1   ${isMobile ? "p-2.5! gap-2.5" : "grid-cols-2 gap-2 p-4"
+                }`}
             >
               {themes.map((themeId) => {
                 const value = THEMES[themeId];
@@ -206,18 +205,16 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                         className="flex shrink-0 items-center gap-1"
                       >
                         <span
-                          className={`inline-block shrink-0 rounded-full ${
-                            isMobile ? "size-4" : "size-6"
-                          }`}
+                          className={`inline-block shrink-0 rounded-full ${isMobile ? "size-4" : "size-6"
+                            }`}
                           style={{
                             background: value.colors.appBg,
                           }}
                         />
 
                         <span
-                          className={`inline-block shrink-0 rounded-full ${
-                            isMobile ? "size-4" : "size-6"
-                          }`}
+                          className={`inline-block shrink-0 rounded-full ${isMobile ? "size-4" : "size-6"
+                            }`}
                           style={{
                             background: value.colors.accent,
                           }}
@@ -235,9 +232,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         return (
           <SettingsSection title="متن" icon={Type}>
             <div
-              className={`grid grid-cols-1 gap-2.5 p-4 ${
-                isMobile ? "" : "grid-cols-2 gap-2"
-              }`}
+              className={`grid grid-cols-1   ${isMobile ? "gap-2.5 p-2.5" : "grid-cols-2 gap-2 p-4"
+                }`}
             >
               {TEXT_SCALES.map((scale) => (
                 <OptionButton
@@ -250,7 +246,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
               ))}
             </div>
 
-            <div className="px-4 pb-4">
+            <div className={` ${isMobile ? "px-2.5 pb-2.5" : "px-4 pb-4"
+              }`}>
               <ToggleRow
                 label="متن ضخیم"
                 description="خوانایی بیشتر با نوشته‌های پررنگ‌تر"
@@ -265,9 +262,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         return (
           <SettingsSection title="محدودیت تاریخچه" icon={HistoryIcon}>
             <div
-              className={`grid grid-cols-1 gap-2.5 p-4 ${
-                isMobile ? "" : "grid-cols-2 gap-2"
-              }`}
+              className={`grid grid-cols-1   ${isMobile ? "gap-2.5 p-2.5" : "grid-cols-2 gap-2 p-4"
+                }`}
             >
               {LIMIT_HISTORY.map((value) => (
                 <OptionButton
@@ -286,9 +282,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         return (
           <SettingsSection title="دید رنگی" icon={Eye}>
             <div
-              className={`grid grid-cols-1 gap-2.5 p-4 ${
-                isMobile ? "" : "grid-cols-2 gap-2"
-              }`}
+              className={`grid grid-cols-1   ${isMobile ? "gap-2.5 p-2.5" : "grid-cols-2 gap-2 p-4"
+                }`}
             >
               {COLOR_VISION_MODES.map((mode) => (
                 <OptionButton
@@ -312,9 +307,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         return (
           <SettingsSection title="کنتراست و راحتی چشم" icon={Contrast}>
             <div
-              className={`grid grid-cols-1 gap-2.5 p-4 ${
-                isMobile ? "" : "grid-cols-3 gap-2"
-              }`}
+              className={`grid grid-cols-1   ${isMobile ? "gap-2.5 p-2.5" : "grid-cols-2 gap-2 p-4"
+                }`}
             >
               {CONTRAST_MODES.map((mode) => (
                 <OptionButton
@@ -333,9 +327,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         return (
           <SettingsSection title="استفاده با یک دست" icon={Hand}>
             <div
-              className={`grid grid-cols-1 gap-2.5 p-4 ${
-                isMobile ? "" : "grid-cols-3 gap-2"
-              }`}
+              className={`grid grid-cols-1   ${isMobile ? "gap-2.5 p-2.5" : "grid-cols-2 gap-2 p-4"
+                }`}
             >
               {ONE_HAND_MODES.map((mode) => (
                 <OptionButton
@@ -431,7 +424,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                     type="button"
                     dir="rtl"
                     onClick={() => setMobileSection(section.id)}
-                    className="group glass-surface flex w-full items-center gap-3 rounded-2xl border border-black/10 bg-black/[0.025] p-4 text-right transition active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.03]"
+                    className="group glass-surface flex w-full items-center gap-3 rounded-2xl border border-black/10 bg-black/[0.025] min-[600px]:p-4 p-2.5 text-right transition active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.03]"
                   >
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-xl glass-surface">
                       <Icon size={20} className="dark:text-white text-black" />

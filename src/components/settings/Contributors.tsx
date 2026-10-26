@@ -44,7 +44,7 @@ const TEAM: Member[] = [
 
 export default function Contributors() {
   return (
-    <div className="flex flex-col gap-3 px-4 pb-4 sm:px-5 sm:pb-5">
+    <div className="flex flex-col gap-3 px-2.5 pb-2.5 sm:px-4 sm:pb-4">
       <ul className="flex flex-col gap-2">
         {TEAM.map(({ name, role, photo, githubLink }) => (
           <li key={name} className="glass-surface rounded-2xl px-3 py-2">
