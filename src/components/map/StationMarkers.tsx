@@ -90,7 +90,7 @@ const StationMarker = memo(function StationMarker({
     >
       <Tooltip
         key={`${permanentTooltip}-${tooltipBorderClass}`}
-        className={`station-tooltip glass ${permanentTooltip ? "station-tooltip--permanent" : ""} ${tooltipBorderClass}`}
+        className={`station-tooltip ${permanentTooltip ? "station-tooltip--permanent" : ""} ${tooltipBorderClass}`}
         permanent={permanentTooltip}
         direction="top"
         offset={[0, -8]}
