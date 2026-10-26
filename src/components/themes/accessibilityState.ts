@@ -47,9 +47,9 @@ export const LIMIT_HISTORY_META: Record<
   { label: string; description: string }
 > = {
   all: { label: "نمایش همه", description: "همه سفرهای گذشته" },
-  "5": { label: "۵ سفر", description: "۵ سفر اخیر" },
-  "10": { label: "۱۰ سفر", description: "۱۰ سفر اخیر" },
-  "15": { label: "۱۵ سفر", description: "۱۵ سفر اخیر" },
+  "5": { label: "۵ سفر", description: "نمایش ۵ سفر اخیر" },
+  "10": { label: "۱۰ سفر", description: "نمایش ۱۰ سفر اخیر" },
+  "15": { label: "۱۵ سفر", description: "نمایش ۱۵ سفر اخیر" },
 };
 
 export const CONTRAST_META: Record<
