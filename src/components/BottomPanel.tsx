@@ -2,7 +2,7 @@ import { History, Map, Settings, SquareM } from "lucide-react";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import SettingsModal from "./settings/SettingsModal";
-import HistoryModal from "./history/HistoryModal";
+import HistoryModal from "./modal/history/HistoryModal";
 import { Typography } from "@mui/material";
 
 const btnClass =
@@ -43,7 +43,10 @@ const BottomPanel = () => {
           className={btnClass}
           data-tour={`tab-${tour}`}
         >
-          <Typography variant="body2" className="text-black hidden min-[600px]:inline-block dark:text-white">
+          <Typography
+            variant="body2"
+            className="text-black hidden min-[600px]:inline-block dark:text-white"
+          >
             {label}
           </Typography>
           {icon}
@@ -66,7 +69,10 @@ function SettingsButton() {
         aria-label="تنظیمات"
         data-tour="tab-settings"
       >
-        <Typography variant="body2" className="text-black hidden min-[600px]:inline-block dark:text-white">
+        <Typography
+          variant="body2"
+          className="text-black hidden min-[600px]:inline-block dark:text-white"
+        >
           تنظیمات
         </Typography>
         <Settings className="min-[600px]:size-6 size-5 text-black dark:text-white" />
@@ -88,7 +94,10 @@ function HistoryButton() {
         aria-label="تاریخچه"
         data-tour="tab-history"
       >
-        <Typography variant="body2" className="text-black hidden min-[600px]:inline-block dark:text-white">
+        <Typography
+          variant="body2"
+          className="text-black hidden min-[600px]:inline-block dark:text-white"
+        >
           تاریخچه
         </Typography>
         <History className="min-[600px]:size-6 size-5 text-black dark:text-white" />

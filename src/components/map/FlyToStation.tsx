@@ -7,7 +7,7 @@ interface FlyToStationProps {
   zoom?: number;
 }
 
-function FlyToStation({ position, zoom = 13 }: FlyToStationProps) {
+function FlyToStation({ position, zoom }: FlyToStationProps) {
   const map = useMap();
 
   useEffect(() => {

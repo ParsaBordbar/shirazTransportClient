@@ -11,7 +11,7 @@ import {
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown, Search } from "lucide-react";
 import { lineLabel } from "../utils/station";
-import ModalTheme from "./Modal"; // <- adjust to your GlassModal file path
+import ModalTheme from "./Modal";
 import { useIsMobile } from "../hooks/useIsMobile";
 
 const menuItemSx = {
@@ -61,7 +61,6 @@ function SearchField({ value, onChange, autoFocus }: SearchFieldProps) {
         autoFocus={autoFocus}
         value={value}
         onChange={(e) => onChange(e.target.value.trim())}
-        // keep the Menu's type-ahead/arrow handling from hijacking typing (but let Escape close it)
         onKeyDown={(e) => {
           if (e.key !== "Escape") e.stopPropagation();
         }}

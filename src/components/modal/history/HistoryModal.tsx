@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Button, CircularProgress, Typography } from "@mui/material";
 import { ArrowLeft, Navigation2, Trash2, TriangleAlert } from "lucide-react";
-import useGetHistory from "../../hooks/useGetHistory";
-import useDeleteAllHistory from "../../hooks/useDeleteAllHistory";
-import { useAccessibility } from "../themes/accessibilityState";
-import type { HistoryEntry } from "../../types/history";
-import ModalTheme from "../Modal";
+import useGetHistory from "../../../hooks/useGetHistory";
+import useDeleteAllHistory from "../../../hooks/useDeleteAllHistory";
+import { useAccessibility } from "../../themes/accessibilityState";
+import type { HistoryEntry } from "../../../types/history";
+import ModalTheme from "../../Modal";
 
 interface HistoryModalProps {
   open: boolean;

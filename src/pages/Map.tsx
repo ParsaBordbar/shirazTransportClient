@@ -42,8 +42,10 @@ import TodayCalendarCard from "../components/map/TodayCalendarCard";
 import useAddHistory from "../hooks/useAddHistory";
 import { getCookie, HISTORY_TOKEN_COOKIE } from "../utils/cookie";
 import useCreateHistoryToken from "../hooks/useCreateHistoryToken";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
+const DEFAULT_FOCUS_POSITION: LatLngExpression = [29.6248, 52.5397];
 
 const PRIMARY_LINE: LineId = "line1";
 const SECONDARY_LINE: LineId = "line2";
@@ -87,6 +89,7 @@ function ThemeMapContent({
   transfer,
   scheduleData,
 }: ThemeMapContentProps) {
+  const isMobile = useIsMobile();
   const secondaryIcon = useMemo(() => createLineDot(SECONDARY_LINE_COLOR), []);
 
   const secondaryMarkers = useMemo(
@@ -116,7 +119,7 @@ function ThemeMapContent({
 
       <MarkerScale />
 
-      <FlyToStation position={focusPosition} />
+      <FlyToStation zoom={isMobile ? 13 : 11} position={focusPosition} />
 
       <LinePath
         stations={secondaryStations}
@@ -156,6 +159,7 @@ function ThemeMapContent({
 }
 
 export default function MetroMap() {
+  const isMobile = useIsMobile();
   const { theme: currentTheme, appTheme, themeVersion } = useThemeApp();
   const { createHistoryToken } = useCreateHistoryToken();
   const { addHistory } = useAddHistory();
@@ -214,8 +218,8 @@ export default function MetroMap() {
 
   const hasSelection = Boolean(start && end && start.id !== end.id);
 
-  const [focusPosition, setFocusPosition] = useState<LatLngExpression | null>(
-    null,
+  const [focusPosition, setFocusPosition] = useState<LatLngExpression>(
+    DEFAULT_FOCUS_POSITION,
   );
 
   const navigate = useNavigate();
@@ -413,7 +417,7 @@ export default function MetroMap() {
       <div className="w-full -z-10 absolute h-screen">
         <MapContainer
           center={SHIRAZ_CENTER}
-          zoom={11}
+          zoom={isMobile ? 13 : 11}
           className="h-full w-full"
           minZoom={11}
           maxZoom={18}

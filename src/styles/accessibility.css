@@ -188,28 +188,21 @@
 
   .leaflet-top.leaflet-left {
     top: auto;
-    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    bottom: calc(11rem + env(safe-area-inset-bottom));
   }
 
-  [data-one-hand]:not([data-one-hand="off"]) .leaflet-top.leaflet-left {
-    bottom: 38vh;
+  .leaflet-top.leaflet-left > div {
+    margin: 0px !important;
   }
 
   [data-one-hand="right"] .leaflet-top.leaflet-left {
     left: auto;
-    right: 0;
+    right: 1.5rem;
   }
 
-  [data-one-hand="right"] .leaflet-top.leaflet-left .leaflet-control {
-    margin-left: 0;
-    margin-right: 10px;
-  }
-
-  [data-one-hand]:not([data-one-hand="off"]) .leaflet-control-zoom a {
-    width: 44px;
-    height: 44px;
-    line-height: 44px;
-    font-size: 1.4rem;
+  [data-one-hand="left"] .leaflet-top.leaflet-left {
+    right: auto;
+    left: 1.5rem;
   }
 
   [data-one-hand]:not([data-one-hand="off"]) .tab-link,

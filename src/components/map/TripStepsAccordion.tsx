@@ -100,7 +100,7 @@ export default function TripStepsAccordion({ steps }: TripStepsAccordionProps) {
                     value={isTransfer ? "تعویض خط" : "سوار شدن"}
                   />
                   <Row label="خط" value={getLineFaLabel(step.line_name)} />
-                  <Row label="جهت حرکت" value={step.direction} />
+                  <Row label="جهت حرکت" value={step.to_name_fa} />
                   <Row
                     label="تعداد ایستگاه"
                     value={`${toPersianDigits(step.stops)} ایستگاه`}

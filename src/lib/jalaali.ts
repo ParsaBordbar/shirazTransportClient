@@ -1,4 +1,3 @@
-// lib/jalaali.ts
 // Jalaali <-> Gregorian conversion (based on the well-known jalaali algorithm)
 
 const breaks = [
