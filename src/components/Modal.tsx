@@ -60,7 +60,7 @@ function Glass({
           sx: {
             width: "100%",
             maxHeight: {
-              xs: "calc(100dvh - 40px)",
+              xs: "calc(85dvh)",
               sm: "calc(100vh - 48px)",
             },
             m: {
@@ -102,6 +102,7 @@ function Glass({
 
       {hideScroll ? (
         <Box
+          component={'div'}
           sx={{
             flex: 1,
             overflowY: "auto",
@@ -110,7 +111,7 @@ function Glass({
             msOverflowStyle: "none",
             "&::-webkit-scrollbar": {
               display: "none",
-            },
+            },            
           }}
         >
           {children}
