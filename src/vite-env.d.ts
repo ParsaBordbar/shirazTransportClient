@@ -2,6 +2,6 @@
 /// <reference types="vite-plugin-pwa/react" />
 
 interface ImportMetaEnv {
-  /** API origin + version prefix, e.g. https://dev-metro.bbrand.ir/api/v2 */
+  /** API origin + version prefix, e.g. https://api.shiraz-trasnport.ir/api/v2 */
   readonly VITE_API_BASE_URL?: string;
 }
