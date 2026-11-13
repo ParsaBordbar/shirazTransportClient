@@ -2,7 +2,13 @@ import { useEffect } from "react";
 import { driver } from "driver.js";
 import "driver.js/dist/driver.css";
 
-const STORAGE_KEY = "tour";
+// Which steps this visitor has already seen, comma separated. Tracking steps
+// rather than a single "done" flag means a step added later (like history) is
+// still shown once to people who finished the tour before it existed.
+const SEEN_KEY = "tour-steps";
+// Pre-step-tracking flag: "done" meant the first three steps were seen.
+const LEGACY_KEY = "tour";
+const LEGACY_STEPS = ["map", "stations", "settings"];
 
 const STEPS = [
   {
@@ -18,6 +24,12 @@ const STEPS = [
       "فهرست همه‌ی ایستگاه‌ها به همراه مسیرهای دسترسی، محله‌های اطراف و وضعیت دسترسی با ویلچر.",
   },
   {
+    tab: "history",
+    title: "تاریخچه",
+    description:
+      "سفرهایی که برنامه‌ریزی می‌کنید اینجا ذخیره می‌شوند تا با یک لمس دوباره سراغشان بروید. بدون حساب کاربری و با یک شناسه‌ی ناشناس؛ تعداد سفرهای ذخیره‌شده را از تنظیمات تغییر دهید و هر وقت خواستید همه را پاک کنید.",
+  },
+  {
     tab: "settings",
     title: "تنظیمات",
     description:
@@ -25,17 +37,26 @@ const STEPS = [
   },
 ];
 
-const hasSeenTour = () => {
+const seenSteps = (): Set<string> => {
   try {
-    return localStorage.getItem(STORAGE_KEY) === "done";
+    const seen = new Set(
+      (localStorage.getItem(SEEN_KEY) ?? "").split(",").filter(Boolean),
+    );
+    if (localStorage.getItem(LEGACY_KEY) === "done") {
+      LEGACY_STEPS.forEach((tab) => seen.add(tab));
+    }
+    return seen;
   } catch {
-    return true;
+    // Storage blocked: never nag on every visit.
+    return new Set(STEPS.map((step) => step.tab));
   }
 };
 
-const markTourSeen = () => {
+const markSeen = (tabs: string[]) => {
   try {
-    localStorage.setItem(STORAGE_KEY, "done");
+    const seen = seenSteps();
+    tabs.forEach((tab) => seen.add(tab));
+    localStorage.setItem(SEEN_KEY, [...seen].join(","));
   } catch {
     return;
   }
@@ -51,10 +72,13 @@ const clearDriverClasses = () =>
 
 export default function TourGuide() {
   useEffect(() => {
-    if (hasSeenTour()) return;
+    const seen = seenSteps();
+    const steps = STEPS.filter((step) => !seen.has(step.tab));
+    if (steps.length === 0) return;
 
     const tour = driver({
-      showProgress: true,
+      // A lone catch-up step (e.g. history for returning users) needs no "1 of 1".
+      showProgress: steps.length > 1,
       progressText: "{{current}} از {{total}}",
       overlayColor: "#050a14",
       overlayOpacity: 0.6,
@@ -63,8 +87,9 @@ export default function TourGuide() {
       popoverClass: "metro-tour",
       nextBtnText: "بعدی",
       prevBtnText: "قبلی",
-      doneBtnText: "شروع کنیم",
-      steps: STEPS.map((step) => ({
+      // First-time visitors are starting out; returning ones just got a hint.
+      doneBtnText: steps.length === STEPS.length ? "شروع کنیم" : "متوجه شدم",
+      steps: steps.map((step) => ({
         element: `[data-tour="tab-${step.tab}"]`,
         popover: {
           title: step.title,
@@ -75,7 +100,7 @@ export default function TourGuide() {
       })),
       onDestroyed: () => {
         clearDriverClasses();
-        markTourSeen();
+        markSeen(steps.map((step) => step.tab));
       },
     });
 
