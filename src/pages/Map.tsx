@@ -36,7 +36,7 @@ import type { AppThemeMap } from "../components/themes/createAppTheme";
 import type { LineId, ScheduleResponse, Station } from "../types/type";
 import { createLineDot } from "../constants/mapIcons";
 
-import { stationToLatLng } from "../utils/station";
+import { isStationOpen, stationToLatLng } from "../utils/station";
 import { useTodayCalendar } from "../hooks/useTodayCalendar";
 import TodayCalendarCard from "../components/map/TodayCalendarCard";
 import useAddHistory from "../hooks/useAddHistory";
@@ -232,8 +232,19 @@ export default function MetroMap() {
 
   const isOverMd = useMediaQuery("(min-width:600px)");
 
+  // Under-construction stations are shown but can never be part of a trip.
+  const isSelectable = useCallback(
+    (id: string) => {
+      const station = stations.find((candidate) => candidate.id === id);
+      return !station || isStationOpen(station);
+    },
+    [stations],
+  );
+
   const handleSetStart = useCallback(
     (id: string) => {
+      if (!isSelectable(id)) return;
+
       if (id === endId) {
         // same station picked as both start and end: clear the end
         setEndId(null);
@@ -246,11 +257,13 @@ export default function MetroMap() {
 
       if (endId) navigate(tripPath(id, endId), { replace: true });
     },
-    [endId, setEndId, setStartId, navigate],
+    [endId, setEndId, setStartId, navigate, isSelectable],
   );
 
   const handleSetEnd = useCallback(
     (id: string) => {
+      if (!isSelectable(id)) return;
+
       if (id === startId) {
         setStartId(null);
         setEndId(id);
@@ -262,7 +275,7 @@ export default function MetroMap() {
 
       if (startId) navigate(tripPath(startId, id), { replace: true });
     },
-    [startId, setStartId, setEndId, navigate],
+    [startId, setStartId, setEndId, navigate, isSelectable],
   );
 
   useEffect(() => {
@@ -301,7 +314,12 @@ export default function MetroMap() {
       return;
     }
 
-    setStartId(station.id);
+    // "Show on map" for a station that isn't open: fly to it, don't select it.
+    if (isStationOpen(station)) {
+      setStartId(station.id);
+    } else {
+      setFocusPosition(stationToLatLng(station));
+    }
 
     setSearchParams({}, { replace: true });
   }, [requestedStationId, stations, setStartId, setSearchParams]);
@@ -327,10 +345,17 @@ export default function MetroMap() {
 
     if (!startStation || !endStation) return;
 
+    // A shared /trip link to a station that isn't open yet: ignore it.
+    if (!isStationOpen(startStation) || !isStationOpen(endStation)) {
+      appliedTripRef.current = key;
+      navigate("/", { replace: true });
+      return;
+    }
+
     appliedTripRef.current = key;
     setStartId(startStation.id);
     setEndId(endStation.id);
-  }, [routeStartId, routeEndId, stations, setStartId, setEndId]);
+  }, [routeStartId, routeEndId, stations, setStartId, setEndId, navigate]);
 
   // record the trip in history once start + end are both selected
   useEffect(() => {

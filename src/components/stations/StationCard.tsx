@@ -1,9 +1,17 @@
-import { Button, Card, CardContent, Stack, Typography } from "@mui/material";
+import {
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { MapPin, SquareM } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import StationPathsSection from "./StationPathsSection";
 import StationNeighborhoodsSection from "./StationNeighborhoodsSection";
 import type { Station } from "../../types/type";
+import { isStationOpen, UNDER_CONSTRUCTION_LABEL } from "../../utils/station";
 
 export default function StationCard({ station }: { station: Station }) {
   const navigate = useNavigate();
@@ -22,6 +30,13 @@ export default function StationCard({ station }: { station: Station }) {
           <Typography variant="h6" fontWeight={700} sx={{ userSelect: "none" }}>
             {station.name}
           </Typography>
+          {!isStationOpen(station) && (
+            <Chip
+              size="small"
+              color="warning"
+              label={UNDER_CONSTRUCTION_LABEL}
+            />
+          )}
         </Stack>
 
         <Button

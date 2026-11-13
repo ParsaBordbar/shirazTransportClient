@@ -9,6 +9,13 @@ export const stationToLatLng = (station: Station): LatLngExpression => [
   parseFloat(String(station.lon)),
 ];
 
+export const UNDER_CONSTRUCTION_LABEL = "در حال ساخت";
+
+// Only open stations can be a trip's origin or destination; the API refuses
+// to route to or from anything else.
+export const isStationOpen = (station: Pick<Station, "status">) =>
+  !station.status || station.status === "operational";
+
 const PERSIAN_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
 
 export const lineLabel = (lineId: string) => {

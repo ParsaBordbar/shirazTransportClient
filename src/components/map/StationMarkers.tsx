@@ -10,7 +10,12 @@ import { getIcons } from "../../constants/mapIcons";
 
 import { useAccessibility } from "../themes/accessibilityState";
 
-import { lineLabel, stationToLatLng } from "../../utils/station";
+import {
+  isStationOpen,
+  lineLabel,
+  stationToLatLng,
+  UNDER_CONSTRUCTION_LABEL,
+} from "../../utils/station";
 
 import StationActions from "./StationActions";
 
@@ -68,6 +73,8 @@ const StationMarker = memo(function StationMarker({
     onAfterAction();
   }, [onSetEnd, station.id, onAfterAction]);
 
+  const isOpen = isStationOpen(station);
+
   const lines = station.interchange
     ? [station.line_id, ...(station.interchange_with ?? [])]
     : [station.line_id];
@@ -84,6 +91,7 @@ const StationMarker = memo(function StationMarker({
     <Marker
       position={position}
       icon={icon}
+      opacity={isOpen ? 1 : 0.45}
       eventHandlers={{
         click: () => setOpen(true),
       }}
@@ -104,6 +112,12 @@ const StationMarker = memo(function StationMarker({
         <Typography className="station-tooltip__line dark:text-white text-xs!">
           {lines.map(lineLabel).join(" · ")}
         </Typography>
+
+        {!isOpen && (
+          <Typography className="dark:text-amber-300 text-amber-700 text-xs! !font-semibold">
+            {UNDER_CONSTRUCTION_LABEL}
+          </Typography>
+        )}
 
         {isStart && (
           <Typography className="sm:text-sm! dark:text-white text-xs!">
@@ -129,8 +143,9 @@ const StationMarker = memo(function StationMarker({
             station={station}
             isStart={isStart}
             isEnd={isEnd}
-            onSetStart={handleSetStart}
-            onSetEnd={handleSetEnd}
+            // No origin/destination buttons for a station that isn't open.
+            onSetStart={isOpen ? handleSetStart : undefined}
+            onSetEnd={isOpen ? handleSetEnd : undefined}
           />
         )}
       </ModalTheme.Glass>

@@ -10,7 +10,11 @@ import {
 } from "@mui/material";
 import type { SelectorProps, Station } from "../types/type";
 import { ChevronDown, Search } from "lucide-react";
-import { lineLabel } from "../utils/station";
+import {
+  isStationOpen,
+  lineLabel,
+  UNDER_CONSTRUCTION_LABEL,
+} from "../utils/station";
 import ModalTheme from "./Modal";
 import { useIsMobile } from "../hooks/useIsMobile";
 
@@ -128,25 +132,36 @@ const StationSelector = memo(function StationSelector({
         ایستگاهی یافت نشد
       </MenuItem>
     ) : (
-      filteredStations.map((option: Station) => (
-        <MenuItem
-          key={option.id}
-          onClick={() => handleSelect(option.id)}
-          selected={option.id === selected}
-          sx={menuItemSx}
-        >
-          {multiLine && (
-            <span className="text-sm opacity-60 whitespace-nowrap">
-              {option.interchange
-                ? [option.line_id, ...(option.interchange_with ?? [])]
-                    .map(lineLabel)
-                    .join(" · ")
-                : lineLabel(option.line_id)}
-            </span>
-          )}
-          {option.name}
-        </MenuItem>
-      ))
+      filteredStations.map((option: Station) => {
+        const open = isStationOpen(option);
+        return (
+          <MenuItem
+            key={option.id}
+            // Under-construction stations stay listed so riders can see them,
+            // but cannot be picked as an origin or destination.
+            disabled={!open}
+            onClick={open ? () => handleSelect(option.id) : undefined}
+            selected={option.id === selected}
+            sx={menuItemSx}
+          >
+            {!open && (
+              <span className="text-xs whitespace-nowrap rounded-md px-1.5 py-0.5 bg-amber-400/20 text-amber-700 dark:text-amber-300">
+                {UNDER_CONSTRUCTION_LABEL}
+              </span>
+            )}
+            {multiLine && (
+              <span className="text-sm opacity-60 whitespace-nowrap">
+                {option.interchange
+                  ? [option.line_id, ...(option.interchange_with ?? [])]
+                      .map(lineLabel)
+                      .join(" · ")
+                  : lineLabel(option.line_id)}
+              </span>
+            )}
+            {option.name}
+          </MenuItem>
+        );
+      })
     );
 
   return (

@@ -2,7 +2,11 @@ import { Box, Button, Chip, Stack, Typography } from "@mui/material";
 import { MapPin, Navigation2, Repeat, SquareM } from "lucide-react";
 
 import type { Station, WheelchairAccess } from "../../types/type";
-import { lineLabel } from "../../utils/station";
+import {
+  isStationOpen,
+  lineLabel,
+  UNDER_CONSTRUCTION_LABEL,
+} from "../../utils/station";
 
 import StationPathsSection from "../stations/StationPathsSection";
 import StationNeighborhoodsSection from "../stations/StationNeighborhoodsSection";
@@ -86,6 +90,13 @@ export default function StationActions({
         </Stack>
 
         <Stack direction="row" flexWrap="wrap" gap={0.75} mt={2}>
+          {!isStationOpen(station) && (
+            <Chip
+              size="small"
+              color="warning"
+              label={UNDER_CONSTRUCTION_LABEL}
+            />
+          )}
           <Chip
             size="small"
             label={lineLabel(station.line_id)}
@@ -161,6 +172,13 @@ export default function StationActions({
         <StationPathsSection paths={station.street_access} />
 
         <StationNeighborhoodsSection neighborhoods={station.neighborhoods} />
+
+        {!isStationOpen(station) && (
+          <Typography sx={{ mt: 2, fontSize: 13, color: "text.secondary" }}>
+            این ایستگاه هنوز افتتاح نشده و نمی‌توان آن را به‌عنوان مبدأ یا مقصد
+            انتخاب کرد.
+          </Typography>
+        )}
       </Box>
       {onSetStart && onSetEnd && (
         <Stack direction="row" spacing={0} className="flex items-center gap-4">

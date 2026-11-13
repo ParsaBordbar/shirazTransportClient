@@ -34,6 +34,8 @@ export interface LineInfo {
 
 export type WheelchairAccess = "yes" | "no" | "limited" | "planned";
 
+export type StationStatus = "operational" | "under_construction" | "planned";
+
 export interface Station {
   id: string;
   line_id: LineId;
@@ -45,6 +47,8 @@ export interface Station {
   wheelchair: WheelchairAccess;
   interchange: boolean;
   interchange_with?: LineId[];
+  // Missing on older API responses, which only listed open stations.
+  status?: StationStatus | string;
   landmarks: string[];
   street_access: string[];
   neighborhoods: string[];
