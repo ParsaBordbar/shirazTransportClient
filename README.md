@@ -2,6 +2,17 @@
 
 This is the official repo for the Shiraz Transport client app(s), formerly Shiraz Metro.
 
+|                       |                                                                                                   |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| Live app              | **https://shiraz-trasnport.ir**                                                                   |
+| Mirror (GitHub Pages) | https://gh.shiraz-trasnport.ir                                                                    |
+| API                   | https://api.shiraz-trasnport.ir/api/v2 · [Swagger docs](https://api.shiraz-trasnport.ir/swagger/) |
+| API source            | [ParsaBordbar/shirazMetroBackend](https://github.com/ParsaBordbar/shirazMetroBackend)             |
+
+> **Using this code?** You're welcome to — it's GPL-3.0. In return, the licence asks you to
+> credit the team: keep a visible "Built on Shiraz Transport" attribution naming the people
+> below and linking back here. See [Licence](#licence).
+
 ## Devs Guide
 
 ### Structure
@@ -82,3 +93,39 @@ One-time setup:
 Optional repo variables (**Settings → Secrets and variables → Actions → Variables**):
 `VITE_API_BASE_URL` (default `https://api.shiraz-trasnport.ir/api/v2`) and
 `PAGES_DOMAIN` (default `gh.shiraz-trasnport.ir`).
+
+## Team
+
+Shiraz Transport is built by volunteers in their spare time:
+
+|                                                                   | Role               |
+| ----------------------------------------------------------------- | ------------------ |
+| [Parsa Bordbar](https://github.com/ParsaBordbar)                  | Backend & frontend |
+| [Seyed Mohammad Amin Mosavat](https://github.com/MohammadMosavat) | Frontend           |
+| [Soroush Bagherieh](https://github.com/SorooshBa)                 | Deployment & CI/CD |
+| [Alireza Saadatmand](https://github.com/AlirezaSaadatmand)        | Testing & ideas    |
+| [Sadegh Ghasemi](https://github.com/Sadesm)                       | Testing & ideas    |
+
+And everyone on the [contributors page](https://github.com/ParsaBordbar/shirazMetroClient/graphs/contributors).
+
+## Licence
+
+Code: [GNU GPL v3](LICENSE) with one additional term under GPL section 7(b).
+Anything built on this code — a fork, a modified copy, an app reusing part of it, or a
+site that serves any of these — must keep this attribution visible in its README, about
+page, credits screen or footer:
+
+```
+Built on Shiraz Transport
+by Parsa Bordbar, Seyed Mohammad Amin Mosavat, Soroush Bagherieh,
+Alireza Saadatmand, Sadegh Ghasemi and the Shiraz Transport contributors
+https://github.com/ParsaBordbar/shirazMetroClient
+```
+
+It must also keep the copyright notices and the in-app contributors list intact. Otherwise
+it is plain GPL-3.0: you may use, change and redistribute it, and redistributed changes must
+be released under the same licence with source.
+
+Map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL).
+Transit data comes from the [Shiraz Transport API](https://github.com/ParsaBordbar/shirazMetroBackend),
+which has its own licence and attribution term.
