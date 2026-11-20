@@ -1,4 +1,4 @@
-import { memo, useEffect } from "react";
+import { memo, useEffect, useMemo } from "react";
 import { useMap } from "react-leaflet";
 import L, { type LatLngExpression } from "leaflet";
 
@@ -18,12 +18,23 @@ function PathLine({
   dashArray,
 }: PathLineProps) {
   const map = useMap();
+  const resolvedColor = useMemo(() => {
+    const variable = color.match(/^var\((--[^,)]+)(?:,[^)]+)?\)$/)?.[1];
+
+    if (!variable || typeof document === "undefined") {
+      return color;
+    }
+
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue(variable)
+      .trim();
+  }, [color]);
 
   useEffect(() => {
     if (!map || coords.length === 0) return;
 
     const polyline = L.polyline(coords, {
-      color,
+      color: resolvedColor,
       weight,
       opacity,
       lineJoin: "round",
@@ -34,7 +45,7 @@ function PathLine({
     return () => {
       map.removeLayer(polyline);
     };
-  }, [coords, map, color, weight, opacity, dashArray]);
+  }, [coords, map, resolvedColor, weight, opacity, dashArray]);
 
   return null;
 }

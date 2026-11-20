@@ -47,17 +47,19 @@ export function OptionButton({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`glass-surface flex min-h-11 flex-row-reverse items-center gap-2
+      className={`glass-surface flex min-h-11 w-full min-w-0 flex-row-reverse items-center gap-2
         rounded-xl p-2 text-sm font-medium transition-all duration-200
         sm:p-3 ${active ? "!border-[var(--accent)]" : ""}`}
     >
       {swatch}
 
-      <span className="flex flex-col items-end">
-        <span className="truncate text-black dark:text-white">{label}</span>
+      <span className="flex min-w-0 flex-1 flex-col items-end">
+        <span className="w-full truncate text-right text-black dark:text-white">
+          {label}
+        </span>
 
         {description && (
-          <span className="truncate text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
+          <span className="w-full truncate text-right text-[0.7rem] text-black/60 dark:text-[#9fb3cc]">
             {description}
           </span>
         )}
