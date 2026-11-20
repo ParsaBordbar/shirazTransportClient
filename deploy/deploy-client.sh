@@ -28,6 +28,9 @@ cd "$ROOT"
 if [ ! -f .env ]; then
   echo "├── No .env, seeding VITE_API_BASE_URL=$API_BASE_URL"
   printf 'VITE_API_BASE_URL=%s\n' "$API_BASE_URL" > .env
+elif grep -q 'shiraz-trasnport\.ir' .env; then
+  echo "├── Updating legacy shiraz-trasnport.ir API hostname"
+  sed -i 's/shiraz-trasnport\.ir/shiraz-transport.ir/g' .env
 fi
 if [ -f .env.production ]; then
   echo "├── Removing stale .env.production (would shadow .env)"

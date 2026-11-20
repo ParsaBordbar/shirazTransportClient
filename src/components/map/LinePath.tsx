@@ -29,7 +29,13 @@ function LinePath({
 
   const path = useMemo(
     () =>
-      stations.length > 0 ? smoothPath(stations.map(stationToLatLng)) : [],
+      stations.length > 0
+        ? smoothPath(
+            [...stations]
+              .sort((a, b) => a.order - b.order)
+              .map(stationToLatLng),
+          )
+        : [],
     [stations],
   );
 

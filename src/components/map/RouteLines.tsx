@@ -59,22 +59,7 @@ function RouteLines({
           icon={transferIcon}
           zIndexOffset={1000}
           interactive={false}
-        >
-          {/* <Tooltip
-            permanent
-            direction="top"
-            offset={[0, -16]}
-            className="station-tooltip transfer-tooltip"
-          >
-            <span className="transfer-tooltip__title">
-              <Repeat aria-hidden="true" strokeWidth={2.6} />
-              تعویض خط در {transfer.station.name}
-            </span>
-            <span className="transfer-tooltip__detail">
-              از {lineLabel(transfer.fromLine)} به {lineLabel(transfer.toLine)}
-            </span>
-          </Tooltip> */}
-        </Marker>
+        />
       )}
     </>
   );
