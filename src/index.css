@@ -5,4 +5,4 @@
 @import "./styles/accessibility.css";
 @import "overlayscrollbars/overlayscrollbars.css";
 
-@custom-variant dark (&:where(.dark, .dark * , .watchdogs *, .cyberpunk *));
+@custom-variant dark (&:where(.dark, .dark * , .watchdogs *, .cyberpunk *, .gta-vi *));
