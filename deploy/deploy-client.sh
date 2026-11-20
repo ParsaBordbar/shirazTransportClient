@@ -9,7 +9,7 @@ set -e
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 WWW="${SHIRAZ_WWW:-/var/www/shiraz-transport}"
-API_BASE_URL="${API_BASE_URL:-https://api.shiraz-trasnport.ir/api/v2}"
+API_BASE_URL="${API_BASE_URL:-https://api.shiraz-transport.ir/api/v2}"
 
 if command -v bun >/dev/null 2>&1; then
   INSTALL_CMD="bun install"

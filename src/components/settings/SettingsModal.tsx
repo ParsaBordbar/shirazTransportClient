@@ -86,7 +86,14 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
 
   const [confirmingReset, setConfirmingReset] = React.useState(false);
 
-  const themes: Theme[] = ["light", "dark", "watchdogs", "cyberpunk"];
+  const themes: Theme[] = [
+    "light",
+    "dark",
+    "watchdogs",
+    "cyberpunk",
+    "gta",
+    "gta-vi",
+  ];
 
   const sections: SectionItem[] = [
     {

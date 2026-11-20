@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Server bootstrap for shiraz-trasnport.ir. Run ON the server, as root.
+# Server bootstrap for shiraz-transport.ir. Run ON the server, as root.
 # Idempotent: safe to re-run. Installs nginx / certbot / Node if missing,
 # enables the post-merge auto-deploy hook, then runs deploy/deploy-client.sh.
 #
@@ -11,7 +11,7 @@
 # Manual redeploy without pulling:  sh deploy/deploy-client.sh
 #
 # Env overrides:
-#   DOMAIN=...                  site hostname (default shiraz-trasnport.ir)
+#   DOMAIN=...                  site hostname (default shiraz-transport.ir)
 #   BRANCH=main                 git branch to deploy
 #   API_BASE_URL=https://...    seeds .env (VITE_API_BASE_URL) if the file is missing
 #   CERTBOT_EMAIL=you@x.com     Let's Encrypt contact (omit → registered without email)
@@ -19,7 +19,7 @@
 #   FORCE_NGINX=1               overwrite the installed nginx site config
 set -euo pipefail
 
-DOMAIN="${DOMAIN:-shiraz-trasnport.ir}"
+DOMAIN="${DOMAIN:-shiraz-transport.ir}"
 WEB_ROOT="/var/www/shiraz-transport"
 BRANCH="${BRANCH:-main}"
 NODE_MAJOR_MIN=20

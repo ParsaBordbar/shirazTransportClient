@@ -1,0 +1,63 @@
+{
+  "id": "gta-vi",
+  "name": "جی‌تی‌ای ۶",
+  "mode": "dark",
+  "map": {
+    "style": "dark-matter",
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": {
+      "type": "duotone",
+      "from": "#120b24",
+      "to": "#ff83b7",
+      "slope": 7.5,
+      "intercept": -0.2
+    }
+  },
+  "meta": {
+    "description": "غروب نئونیِ وایس‌سیتی",
+    "author": "Shiraz Transport",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#120b24",
+    "accent": "#ff78b3",
+    "accentSoft": "#ffa5d0",
+    "text": {
+      "primary": "#fff4fa",
+      "secondary": "#d8a9c5"
+    },
+    "surface": {
+      "background": "rgba(35, 15, 52, 0.7)",
+      "backgroundHover": "rgba(58, 22, 71, 0.86)",
+      "border": "rgba(255, 120, 179, 0.26)",
+      "shadow": "0 12px 32px rgba(4, 2, 12, 0.58)"
+    },
+    "chip": {
+      "background": "rgba(255, 120, 179, 0.16)"
+    },
+    "background": "rgba(137, 94, 255, 0.1)",
+    "route": {
+      "start": "#ff78b3",
+      "end": "#7ee7e8",
+      "full": "#ffa5d0",
+      "segment": "#a88bff",
+      "line2": "#f5d867"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#ff78b3",
+      "light": "#ffa5d0",
+      "dark": "#c84f83",
+      "contrastText": "#260b20"
+    },
+    "secondary": {
+      "main": "#7ee7e8",
+      "light": "#b2f6f6",
+      "dark": "#45b9bb",
+      "contrastText": "#071c20"
+    },
+    "divider": "rgba(255, 120, 179, 0.26)"
+  }
+}

@@ -4,9 +4,9 @@ This is the official repo for the Shiraz Transport client app(s), formerly Shira
 
 |                       |                                                                                                   |
 | --------------------- | ------------------------------------------------------------------------------------------------- |
-| Live app              | **https://shiraz-trasnport.ir**                                                                   |
-| Mirror (GitHub Pages) | https://gh.shiraz-trasnport.ir                                                                    |
-| API                   | https://api.shiraz-trasnport.ir/api/v2 · [Swagger docs](https://api.shiraz-trasnport.ir/swagger/) |
+| Live app              | **https://shiraz-transport.ir**                                                                   |
+| Mirror (GitHub Pages) | https://gh.shiraz-transport.ir                                                                    |
+| API                   | https://api.shiraz-transport.ir/api/v2 · [Swagger docs](https://api.shiraz-transport.ir/swagger/) |
 | API source            | [ParsaBordbar/shirazMetroBackend](https://github.com/ParsaBordbar/shirazMetroBackend)             |
 
 > **Using this code?** You're welcome to — it's GPL-3.0. In return, the licence asks you to
@@ -21,16 +21,16 @@ This is the official repo for the Shiraz Transport client app(s), formerly Shira
 
 ## Deployment
 
-Production: **https://shiraz-trasnport.ir** — static Vite build served by nginx.
-Mirror: **https://gh.shiraz-trasnport.ir** — same build on GitHub Pages (see below).
-API: `VITE_API_BASE_URL=https://api.shiraz-trasnport.ir/api/v2` (from `.env` on the server).
+Production: **https://shiraz-transport.ir** — static Vite build served by nginx.
+Mirror: **https://gh.shiraz-transport.ir** — same build on GitHub Pages (see below).
+API: `VITE_API_BASE_URL=https://api.shiraz-transport.ir/api/v2` (from `.env` on the server).
 
 Same flow as bt-mvp: `.githooks/post-merge` runs `deploy/deploy-client.sh` after every
 `git pull` — installs deps (bun or npm, `HUSKY=0`), builds, rsyncs `dist/` to
 `/var/www/shiraz-transport` (previous hashed `assets/` kept 7 days so open PWAs
 don't 404 on their precache).
 
-**Prerequisite:** DNS `A` record `shiraz-trasnport.ir` → server IP.
+**Prerequisite:** DNS `A` record `shiraz-transport.ir` → server IP.
 
 ### First time (server bootstrap)
 
@@ -65,15 +65,15 @@ If the hook doesn't fire after `git pull`, check `git config core.hooksPath` pri
 
 ### What nginx does
 
-`deploy/nginx/shiraz-trasnport.ir.conf`: SPA fallback to `index.html` (react-router),
+`deploy/nginx/shiraz-transport.ir.conf`: SPA fallback to `index.html` (react-router),
 immutable caching for `/assets/*`, `no-cache` for `index.html` / `sw.js` / `manifest.webmanifest`
 so PWA updates land on next visit, gzip, basic security headers. Certbot edits it in place
 to add TLS; the script never overwrites it afterwards unless `FORCE_NGINX=1`.
 
 ### CORS
 
-The client calls `api.shiraz-trasnport.ir` from origins `shiraz-trasnport.ir` and
-`gh.shiraz-trasnport.ir`; the API must
+The client calls `api.shiraz-transport.ir` from origins `shiraz-transport.ir` and
+`gh.shiraz-transport.ir`; the API must
 send `Access-Control-Allow-Origin` for it. If not possible, uncomment the `/api/` proxy block
 in the nginx config, set `VITE_API_BASE_URL=/api/v2` in `.env`, rerun `deploy/deploy-client.sh`.
 
@@ -86,13 +86,13 @@ react-router deep links work, and writes `CNAME` for the custom domain.
 One-time setup:
 
 1. Repo **Settings → Pages → Source: GitHub Actions**.
-2. DNS `CNAME` record `gh.shiraz-trasnport.ir` → `parsabordbar.github.io`. On
+2. DNS `CNAME` record `gh.shiraz-transport.ir` → `parsabordbar.github.io`. On
    Cloudflare keep it **DNS only** (grey cloud) until Pages has issued its
    certificate, then tick _Enforce HTTPS_ in the Pages settings.
 
 Optional repo variables (**Settings → Secrets and variables → Actions → Variables**):
-`VITE_API_BASE_URL` (default `https://api.shiraz-trasnport.ir/api/v2`) and
-`PAGES_DOMAIN` (default `gh.shiraz-trasnport.ir`).
+`VITE_API_BASE_URL` (default `https://api.shiraz-transport.ir/api/v2`) and
+`PAGES_DOMAIN` (default `gh.shiraz-transport.ir`).
 
 ## Team
 
