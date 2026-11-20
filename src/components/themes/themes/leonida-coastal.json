@@ -3,54 +3,66 @@
   "name": "Leonida Coastal",
   "mode": "light",
   "meta": {
-    "description": "Vintage coastal cartography inspired by turquoise oceans, lush green landscapes, ivory road networks, and illustrated tourist maps.",
+    "description": "نقشه‌ای روشن با آب‌های آبی، خشکی‌های سبز و جاده‌های کرم‌رنگ، الهام‌گرفته از لئونیدا.",
     "author": "Bordem",
     "version": "1.0.0"
   },
   "colors": {
-    "appBg": "#F3F5EF",
-    "accent": "#00A9C6",
-    "accentSoft": "#D8F0F0",
+    "appBg": "#d9edc7",
+    "accent": "#208fd0",
+    "accentSoft": "#bcecff",
     "text": {
-      "primary": "#183B43",
-      "secondary": "#66817F"
+      "primary": "#174b52",
+      "secondary": "#527876"
     },
     "surface": {
-      "background": "#FAFBF6",
-      "backgroundHover": "#EAF2EB",
-      "border": "#D5E2D9",
-      "shadow": "rgba(24, 59, 67, 0.12)"
+      "background": "rgba(250, 250, 233, 0.82)",
+      "backgroundHover": "rgba(244, 249, 218, 0.96)",
+      "border": "rgba(37, 134, 146, 0.28)",
+      "shadow": "0 8px 24px rgba(18, 94, 117, 0.18)"
     },
     "chip": {
-      "background": "#E1EFEB"
+      "background": "rgba(126, 191, 112, 0.2)"
     },
-    "background": "#EAF1E9",
+    "background": "rgba(122, 196, 226, 0.14)",
     "route": {
-      "start": "#4F9B78",
-      "end": "#E46F5C",
-      "full": "#F5E8C5",
-      "segment": "#00A9C6",
-      "line2": "#789F91"
+      "start": "#55b866",
+      "end": "#ef5d50",
+      "full": "#f4da75",
+      "segment": "#268fd2",
+      "line2": "#7d63d5"
     }
   },
   "mui": {
     "primary": {
-      "main": "#00A9C6",
-      "light": "#36B9C9",
-      "dark": "#087F98",
+      "main": "#208fd0",
+      "light": "#66bdec",
+      "dark": "#176da3",
       "contrastText": "#FFFFFF"
     },
     "secondary": {
-      "main": "#4F806D",
-      "light": "#83A995",
-      "dark": "#355D4D",
+      "main": "#55a867",
+      "light": "#89cd77",
+      "dark": "#397c4d",
       "contrastText": "#FFFFFF"
     },
-    "divider": "#D5E2D9"
+    "divider": "rgba(37, 134, 146, 0.28)"
   },
   "map": {
     "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
     "attribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
-    "filter": null
+    "filter": {
+      "type": "lut",
+      "pairs": [
+        ["#aad3df", "#279cd6"],
+        ["#c8d7ab", "#b7d77a"],
+        ["#e0dfdd", "#ede4c4"],
+        ["#f2efe9", "#f6f0cb"],
+        ["#ffffff", "#fff9d8"],
+        ["#d4d4d3", "#a9b5a5"],
+        ["#f9b29c", "#f2c969"],
+        ["#000000", "#17506a"]
+      ]
+    }
   }
 }
