@@ -1,0 +1,56 @@
+{
+  "id": "leonida-coastal",
+  "name": "Leonida Coastal",
+  "mode": "light",
+  "meta": {
+    "description": "Vintage coastal cartography inspired by turquoise oceans, lush green landscapes, ivory road networks, and illustrated tourist maps.",
+    "author": "Bordem",
+    "version": "1.0.0"
+  },
+  "colors": {
+    "appBg": "#F3F5EF",
+    "accent": "#00A9C6",
+    "accentSoft": "#D8F0F0",
+    "text": {
+      "primary": "#183B43",
+      "secondary": "#66817F"
+    },
+    "surface": {
+      "background": "#FAFBF6",
+      "backgroundHover": "#EAF2EB",
+      "border": "#D5E2D9",
+      "shadow": "rgba(24, 59, 67, 0.12)"
+    },
+    "chip": {
+      "background": "#E1EFEB"
+    },
+    "background": "#EAF1E9",
+    "route": {
+      "start": "#4F9B78",
+      "end": "#E46F5C",
+      "full": "#F5E8C5",
+      "segment": "#00A9C6",
+      "line2": "#789F91"
+    }
+  },
+  "mui": {
+    "primary": {
+      "main": "#00A9C6",
+      "light": "#36B9C9",
+      "dark": "#087F98",
+      "contrastText": "#FFFFFF"
+    },
+    "secondary": {
+      "main": "#4F806D",
+      "light": "#83A995",
+      "dark": "#355D4D",
+      "contrastText": "#FFFFFF"
+    },
+    "divider": "#D5E2D9"
+  },
+  "map": {
+    "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    "attribution": "&copy; <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
+    "filter": null
+  }
+}

@@ -93,6 +93,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
     "cyberpunk",
     "gta",
     "gta-vi",
+    "leonida-coastal",
   ];
 
   const sections: SectionItem[] = [
