@@ -8,16 +8,16 @@
     "filter": {
       "type": "lut",
       "pairs": [
-        ["#f2efe9", "#d9dfd0"],
-        ["#e0dfdd", "#cfd3cd"],
-        ["#c8d7ab", "#a0b76f"],
-        ["#aad3df", "#8fc1de"],
-        ["#f9b29c", "#f2eab0"],
-        ["#fbd6a5", "#f5efc0"],
-        ["#f7f9be", "#fcfddb"],
-        ["#d4d4d3", "#c2c2c2"],
-        ["#ffffff", "#ffffff"],
-        ["#000000", "#33382c"]
+        ["#f2efe9", "#d8dfd0"],
+        ["#e0dfdd", "#c9d0c4"],
+        ["#c8d7ab", "#96b065"],
+        ["#aad3df", "#79b4d2"],
+        ["#f9b29c", "#eddba6"],
+        ["#fbd6a5", "#f3e7b8"],
+        ["#f7f9be", "#faf8d4"],
+        ["#d4d4d3", "#b8beb5"],
+        ["#ffffff", "#f7f8f4"],
+        ["#000000", "#262b21"]
       ]
     }
   },
@@ -27,44 +27,44 @@
     "version": "1.0.0"
   },
   "colors": {
-    "appBg": "#d9dfd0",
-    "accent": "#e8a33d",
-    "accentSoft": "#f5c173",
+    "appBg": "#d8dfd0",
+    "accent": "#e09426",
+    "accentSoft": "#f2be6b",
     "text": {
-      "primary": "#2b2f24",
-      "secondary": "#5f6656"
+      "primary": "#22261d",
+      "secondary": "#555e4c"
     },
     "surface": {
-      "background": "rgba(247, 249, 242, 0.72)",
-      "backgroundHover": "rgba(247, 249, 242, 0.94)",
-      "border": "rgba(51,56,44,0.18)",
-      "shadow": "0 8px 24px rgba(51,56,44,0.1)"
+      "background": "rgba(245, 247, 239, 0.84)",
+      "backgroundHover": "rgba(245, 247, 239, 0.96)",
+      "border": "rgba(43, 47, 36, 0.22)",
+      "shadow": "0 8px 24px rgba(34, 38, 29, 0.14)"
     },
     "chip": {
-      "background": "rgba(160, 183, 111, 0.18)"
+      "background": "rgba(150, 176, 101, 0.22)"
     },
-    "background": "rgba(160, 183, 111, 0.06)",
+    "background": "rgba(150, 176, 101, 0.08)",
     "route": {
-      "start": "#e8a33d",
-      "end": "#a0b76f",
-      "full": "#f5c173",
-      "segment": "#e8a33d",
-      "line2": "#3fc1ff"
+      "start": "#e09426",
+      "end": "#2e9e5b",
+      "full": "#7c4dff",
+      "segment": "#9e77ff",
+      "line2": "#2b95d6"
     }
   },
   "mui": {
     "primary": {
-      "main": "#e8a33d",
-      "light": "#f5c173",
-      "dark": "#c07f22",
-      "contrastText": "#2b2f24"
+      "main": "#e09426",
+      "light": "#f2be6b",
+      "dark": "#b57214",
+      "contrastText": "#22261d"
     },
     "secondary": {
-      "main": "#a0b76f",
-      "light": "#b8ca91",
-      "dark": "#7f9651",
-      "contrastText": "#2b2f24"
+      "main": "#6e8c42",
+      "light": "#96b065",
+      "dark": "#4d662b",
+      "contrastText": "#ffffff"
     },
-    "divider": "rgba(51,56,44,0.18)"
+    "divider": "rgba(43, 47, 36, 0.18)"
   }
 }
