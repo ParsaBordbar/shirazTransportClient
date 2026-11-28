@@ -18,7 +18,7 @@ import useGetLines from "../hooks/useGetLines";
 import useGetSchedule from "../hooks/useGetSchedule";
 import { useMetroRoute, type Transfer } from "../hooks/useMetroRoute";
 
-import { useThemeApp } from "../components/themes/ThemeContext";
+import { THEMES, useThemeApp } from "../components/themes/ThemeContext";
 
 import Skeleton, { RouteFallback } from "../components/Skeleton";
 
@@ -49,8 +49,6 @@ const DEFAULT_FOCUS_POSITION: LatLngExpression = [29.6248, 52.5397];
 
 const PRIMARY_LINE: LineId = "line1";
 const SECONDARY_LINE: LineId = "line2";
-
-const SECONDARY_LINE_COLOR = "var(--route-line2)";
 
 const tripPath = (start: string, end: string) =>
   `/trip/${encodeURIComponent(start)}/${encodeURIComponent(end)}`;
@@ -90,7 +88,19 @@ function ThemeMapContent({
   scheduleData,
 }: ThemeMapContentProps) {
   const isMobile = useIsMobile();
-  const secondaryIcon = useMemo(() => createLineDot(SECONDARY_LINE_COLOR), []);
+  const { theme } = useThemeApp();
+  const { route } = THEMES[theme].colors;
+
+  const FALLBACK_PRIMARY_COLOR = "#1e88e5";
+  const FALLBACK_SECONDARY_COLOR = "#e53935";
+  const primaryColor = route.full ?? FALLBACK_PRIMARY_COLOR;
+  const secondaryColor = route.line2 ?? FALLBACK_SECONDARY_COLOR;
+
+  // depends on the color, so it's rebuilt when the theme changes
+  const secondaryIcon = useMemo(
+    () => createLineDot(secondaryColor),
+    [secondaryColor],
+  );
 
   const secondaryMarkers = useMemo(
     () =>
@@ -119,16 +129,26 @@ function ThemeMapContent({
 
       <MarkerScale />
 
-      <FlyToStation zoom={isMobile ? 13 : 11} position={focusPosition} />
+      <FlyToStation
+        minZoom={isMobile ? 13 : 13}
+        maxZoom={isMobile ? 15 : 15}
+        zoom={isMobile ? 14 : 15}
+        position={focusPosition}
+      />
 
       <LinePath
+        key={`line2-${secondaryColor}`}
         stations={secondaryStations}
-        color={SECONDARY_LINE_COLOR}
+        color={secondaryColor}
         halo
         patternWhenColorBlind
       />
 
-      <LinePath stations={primaryStations} color="var(--route-full)" />
+      <LinePath
+        key={`line1-${primaryColor}`}
+        stations={primaryStations}
+        color={primaryColor}
+      />
 
       <RouteLines
         legs={legs}
@@ -155,6 +175,46 @@ function ThemeMapContent({
         onSetEnd={onSetEnd}
       />
     </Fragment>
+  );
+}
+
+function GuideLines() {
+  const { theme } = useThemeApp();
+  const { route } = THEMES[theme].colors;
+
+  const items = [
+    { label: "خط ۱", color: route.full },
+    { label: "خط ۲", color: route.line2 },
+    { label: "خط مسیر", color: route.segment },
+  ];
+
+  return (
+    <aside
+      dir="rtl"
+      aria-label="راهنمای رنگ خطوط"
+      className="glass pointer-events-none fixed z-20 select-none rounded-2xl px-3 py-2 shadow-lg
+        max-[600px]:top-3 max-[600px]:right-3
+        min-[600px]:bottom-4 min-[600px]:left-4 md:px-4 md:py-3"
+    >
+      <h3 className="mb-2 hidden text-xs font-semibold text-black/60 dark:text-white/60 min-[600px]:block">
+        راهنمای خطوط
+      </h3>
+
+      <ul className="flex items-center gap-3 min-[600px]:flex-col min-[600px]:items-stretch min-[600px]:gap-2">
+        {items.map(({ label, color }) => (
+          <li key={label} className="flex items-center gap-2">
+            <span
+              aria-hidden
+              className="h-1.5 w-6 shrink-0 rounded-full ring-1 ring-black/15 dark:ring-white/25"
+              style={{ background: color }}
+            />
+            <span className="text-nowrap text-xs font-medium text-black dark:text-white md:text-sm">
+              {label}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </aside>
   );
 }
 
@@ -426,10 +486,10 @@ export default function MetroMap() {
             <Skeleton className="h-3 w-20 rounded" />
           </div>
         ) : (
-          <div className="w-full flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-wrap items-center gap-3">
             {distanceInfo}
             {stationPicker}
-            <div className="w-full md:min-w-4/12 ">
+            <div className="w-full md:min-w-4/12">
               <TodayCalendarCard
                 data={dataCalandarToday}
                 isLoading={isLoadingClandarToday}
@@ -439,13 +499,13 @@ export default function MetroMap() {
         )}
       </div>
 
+      {!loading && <GuideLines />}
+
       <div className="w-full -z-10 absolute h-screen">
         <MapContainer
           center={SHIRAZ_CENTER}
-          zoom={isMobile ? 13 : 11}
+          zoom={isMobile ? 13 : 14}
           className="h-full w-full"
-          minZoom={11}
-          maxZoom={18}
           zoomAnimation
           doubleClickZoom
           zoomControl={false}
