@@ -102,7 +102,7 @@ function Glass({
 
       {hideScroll ? (
         <Box
-          component={'div'}
+          component={"div"}
           sx={{
             flex: 1,
             overflowY: "auto",
@@ -111,7 +111,7 @@ function Glass({
             msOverflowStyle: "none",
             "&::-webkit-scrollbar": {
               display: "none",
-            },            
+            },
           }}
         >
           {children}
