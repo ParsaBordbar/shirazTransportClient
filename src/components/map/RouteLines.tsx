@@ -10,7 +10,7 @@ import type { ScheduleResponse } from "../../types/type";
 import type { Transfer } from "../../hooks/useMetroRoute";
 
 const WEIGHTS = {
-  normal: 6,
+  normal: 10,
   highContrast: 10,
 } as const;
 
