@@ -53,6 +53,16 @@ interface SectionItem {
   icon: typeof Palette;
 }
 
+const ThemeList: Theme[] = [
+  "light",
+  "dark",
+  "watchdogs",
+  "cyberpunk",
+  "gta",
+  "gta-vi",
+  // "leonida-coastal",
+];
+
 // Defaults used when the user hits "Reset".
 const DEFAULT_THEME: Theme = "light";
 const DEFAULT_TEXT_SCALE = TEXT_SCALES[0];
@@ -85,16 +95,6 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
     React.useState<MobileSection | null>(null);
 
   const [confirmingReset, setConfirmingReset] = React.useState(false);
-
-  const themes: Theme[] = [
-    "light",
-    "dark",
-    "watchdogs",
-    "cyberpunk",
-    "gta",
-    "gta-vi",
-    // "leonida-coastal",
-  ];
 
   const sections: SectionItem[] = [
     {
@@ -198,7 +198,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                 isMobile ? "p-2.5! gap-2.5" : "grid-cols-2 gap-2 p-4"
               }`}
             >
-              {themes.map((themeId) => {
+              {ThemeList.map((themeId) => {
                 const value = THEMES[themeId];
 
                 return (
@@ -410,7 +410,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                   type="button"
                   onClick={() => setMobileSection(null)}
                   aria-label="بازگشت"
-                  className="flex p-4 shrink-0 items-center justify-center rounded-full glass-surface"
+                  className="flex p-4 shrink-0 items-center justify-center rounded-full glass-surface shadow-none!"
                 >
                   <ArrowLeft size={16} className="text-black dark:text-white" />
                 </button>
@@ -439,7 +439,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                     type="button"
                     dir="rtl"
                     onClick={() => setMobileSection(section.id)}
-                    className="group glass-surface flex w-full items-center gap-3 rounded-2xl border border-black/10 bg-black/[0.025] min-[600px]:p-4 p-2.5 text-right transition active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.03]"
+                    className="group glass-surface shadow-none! flex w-full items-center gap-3 rounded-2xl border border-black/10 bg-black/[0.025] min-[600px]:p-4 p-2.5 text-right transition active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.03]"
                   >
                     <div className="flex size-10 shrink-0 items-center justify-center rounded-xl glass-surface">
                       <Icon size={20} className="dark:text-white text-black" />
@@ -490,7 +490,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
             icon={Palette}
           >
             <div className="grid grid-cols-2 gap-2 p-4">
-              {themes.map((themeId) => {
+              {ThemeList.map((themeId) => {
                 const value = THEMES[themeId];
 
                 return (

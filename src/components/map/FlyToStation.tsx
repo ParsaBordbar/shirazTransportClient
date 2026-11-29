@@ -5,10 +5,23 @@ import type { LatLngExpression } from "leaflet";
 interface FlyToStationProps {
   position: LatLngExpression | null;
   zoom?: number;
+  minZoom?: number;
+  maxZoom?: number;
 }
 
-function FlyToStation({ position, zoom }: FlyToStationProps) {
+function FlyToStation({
+  position,
+  zoom,
+  minZoom = 13,
+  maxZoom = 15,
+}: FlyToStationProps) {
   const map = useMap();
+
+  useEffect(() => {
+    if (!map) return;
+    map.setMinZoom(minZoom);
+    map.setMaxZoom(maxZoom);
+  }, [map, minZoom, maxZoom]);
 
   useEffect(() => {
     if (!map || !position) return;
@@ -17,11 +30,16 @@ function FlyToStation({ position, zoom }: FlyToStationProps) {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    map.flyTo(position, zoom, {
+    const targetZoom =
+      zoom === undefined
+        ? undefined
+        : Math.min(Math.max(zoom, minZoom), maxZoom);
+
+    map.flyTo(position, targetZoom, {
       animate: !prefersReducedMotion,
       duration: 1.2,
     });
-  }, [map, position, zoom]);
+  }, [map, position, zoom, minZoom, maxZoom]);
 
   return null;
 }

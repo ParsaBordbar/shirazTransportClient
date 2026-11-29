@@ -8,8 +8,8 @@
     "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
     "filter": {
       "type": "duotone",
-      "from": "#0a1628",
-      "to": "#5c7fa8",
+      "from": "#051538",
+      "to": "#0D358C",
       "slope": 8,
       "intercept": -0.25
     }
@@ -20,9 +20,9 @@
     "version": "1.0.0"
   },
   "colors": {
-    "appBg": "#0a1628",
-    "accent": "#7aa2f7",
-    "accentSoft": "#a5c0fa",
+    "appBg": "#051538",
+    "accent": "#1555E0",
+    "accentSoft": "#5C8BEF",
     "text": {
       "primary": "#eef2f8",
       "secondary": "#9fb3cc"
@@ -47,14 +47,14 @@
   },
   "mui": {
     "primary": {
-      "main": "#7aa2f7",
-      "light": "#a5c0fa",
+      "main": "#1555E0",
+      "light": "#5C8BEF",
       "dark": "#4d78c8",
-      "contrastText": "#0a1628"
+      "contrastText": "#051538"
     },
     "secondary": {
       "main": "#6ee7c8",
-      "contrastText": "#0a1628"
+      "contrastText": "#051538"
     },
     "divider": "rgba(122,162,247,0.18)"
   }

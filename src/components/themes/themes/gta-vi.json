@@ -8,56 +8,56 @@
     "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
     "filter": {
       "type": "duotone",
-      "from": "#160b2e",
-      "to": "#ff4da6",
-      "slope": 1.6,
+      "from": "#3C127A",
+      "to": "#F955AA",
+      "slope": 2,
       "intercept": -0.1
     }
   },
   "meta": {
     "description": "غروب نئونیِ وایس‌سیتی",
     "author": "Shiraz Transport",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "colors": {
-    "appBg": "#140926",
-    "accent": "#00f0ff",
-    "accentSoft": "#ff4da6",
+    "appBg": "#3C127A",
+    "accent": "#C32D98",
+    "accentSoft": "#FC6760",
     "text": {
-      "primary": "#fff0f6",
-      "secondary": "#d8b4e2"
+      "primary": "#FFF0F7",
+      "secondary": "#B9C0F0"
     },
     "surface": {
-      "background": "rgba(26, 11, 46, 0.82)",
-      "backgroundHover": "rgba(48, 18, 74, 0.92)",
-      "border": "rgba(255, 77, 166, 0.35)",
-      "shadow": "0 12px 32px rgba(8, 2, 18, 0.72)"
+      "background": "rgba(19, 21, 53,0.6)",
+      "backgroundHover": "rgba(30, 39, 102, 0.92)",
+      "border": "rgba(255, 45, 149, 0.35)",
+      "shadow": "0 12px 32px rgba(5, 7, 26, 0.32)"
     },
     "chip": {
-      "background": "rgba(255, 77, 166, 0.18)"
+      "background": "rgba(255, 45, 149, 0.18)"
     },
-    "background": "rgba(140, 108, 255, 0.12)",
+    "background": "rgba(124, 140, 255, 0.12)",
     "route": {
-      "start": "#00f0ff",
-      "end": "#ff9e44",
-      "full": "#ff4da6",
-      "segment": "#9d6cff",
-      "line2": "#ffd166"
+      "start": "#C32D98",
+      "end": "#FF9E44",
+      "full": "#01E3F2",
+      "segment": "#B94EF6",
+      "line2": "#F9B443"
     }
   },
   "mui": {
     "primary": {
-      "main": "#00f0ff",
-      "light": "#7cf6ff",
-      "dark": "#00a8b5",
-      "contrastText": "#140926"
+      "main": "#C32D98",
+      "light": "#FF73B9",
+      "dark": "#C4166F",
+      "contrastText": "#3C127A"
     },
     "secondary": {
-      "main": "#ff4da6",
-      "light": "#ff85c2",
-      "dark": "#c22574",
-      "contrastText": "#140926"
+      "main": "#FC6760",
+      "light": "#4DD6CF",
+      "dark": "#007F7A",
+      "contrastText": "#3C127A"
     },
-    "divider": "rgba(255, 77, 166, 0.28)"
+    "divider": "rgba(255, 45, 149, 0.28)"
   }
 }

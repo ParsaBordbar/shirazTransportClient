@@ -1,24 +1,17 @@
 {
   "id": "gta",
   "name": "جی‌تی‌ای",
-  "mode": "light",
+  "mode": "dark",
   "map": {
+    "style": "dark-matter",
     "tiles": "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
     "attribution": "© <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap</a> contributors",
     "filter": {
-      "type": "lut",
-      "pairs": [
-        ["#f2efe9", "#d8dfd0"],
-        ["#e0dfdd", "#c9d0c4"],
-        ["#c8d7ab", "#96b065"],
-        ["#aad3df", "#79b4d2"],
-        ["#f9b29c", "#eddba6"],
-        ["#fbd6a5", "#f3e7b8"],
-        ["#f7f9be", "#faf8d4"],
-        ["#d4d4d3", "#b8beb5"],
-        ["#ffffff", "#f7f8f4"],
-        ["#000000", "#262b21"]
-      ]
+      "type": "duotone",
+      "from": "#475F33",
+      "to": "#FDC564",
+      "slope": 2,
+      "intercept": -0.1
     }
   },
   "meta": {
@@ -27,16 +20,16 @@
     "version": "1.0.0"
   },
   "colors": {
-    "appBg": "#d8dfd0",
+    "appBg": "#FDC564",
     "accent": "#e09426",
-    "accentSoft": "#f2be6b",
+    "accentSoft": "#1E384E",
     "text": {
       "primary": "#22261d",
       "secondary": "#555e4c"
     },
     "surface": {
-      "background": "rgba(245, 247, 239, 0.84)",
-      "backgroundHover": "rgba(245, 247, 239, 0.96)",
+      "background": "rgba(253, 197, 102,0.2)",
+      "backgroundHover": "rgba(253, 197, 102,0.3)",
       "border": "rgba(43, 47, 36, 0.22)",
       "shadow": "0 8px 24px rgba(34, 38, 29, 0.14)"
     },
@@ -45,17 +38,17 @@
     },
     "background": "rgba(150, 176, 101, 0.08)",
     "route": {
-      "start": "#e09426",
+      "start": "#FDC564",
       "end": "#2e9e5b",
-      "full": "#7c4dff",
-      "segment": "#9e77ff",
-      "line2": "#2b95d6"
+      "full": "#1E384E",
+      "segment": "#FDC564",
+      "line2": "#A9A598"
     }
   },
   "mui": {
     "primary": {
-      "main": "#e09426",
-      "light": "#f2be6b",
+      "main": "#FDC564",
+      "light": "#1E384E",
       "dark": "#b57214",
       "contrastText": "#22261d"
     },

@@ -11,16 +11,14 @@ const btnClass =
 const items = [
   {
     label: "نقشه",
-    icon: (
-      <Map className=" min-[600px]:size-6 size-5 text-black dark:text-white" />
-    ),
+    icon: <Map className=" min-md:size-6 size-5 text-black dark:text-white" />,
     path: "/",
     tour: "map",
   },
   {
     label: "ایستگاه‌ها",
     icon: (
-      <SquareM className=" min-[600px]:size-6 size-5 text-black dark:text-white" />
+      <SquareM className=" min-md:size-6 size-5 text-black dark:text-white" />
     ),
     path: "/stations",
     tour: "stations",
@@ -45,7 +43,7 @@ const BottomPanel = () => {
         >
           <Typography
             variant="body2"
-            className="text-black hidden min-[600px]:inline-block dark:text-white"
+            className="text-black hidden min-md:inline-block dark:text-white"
           >
             {label}
           </Typography>
@@ -71,11 +69,11 @@ function SettingsButton() {
       >
         <Typography
           variant="body2"
-          className="text-black hidden min-[600px]:inline-block dark:text-white"
+          className="text-black hidden min-md:inline-block dark:text-white"
         >
           تنظیمات
         </Typography>
-        <Settings className="min-[600px]:size-6 size-5 text-black dark:text-white" />
+        <Settings className="min-md:size-6 size-5 text-black dark:text-white" />
       </button>
 
       <SettingsModal open={open} onClose={() => setOpen(false)} />
@@ -96,11 +94,11 @@ function HistoryButton() {
       >
         <Typography
           variant="body2"
-          className="text-black hidden min-[600px]:inline-block dark:text-white"
+          className="text-black hidden min-md:inline-block dark:text-white"
         >
           تاریخچه
         </Typography>
-        <History className="min-[600px]:size-6 size-5 text-black dark:text-white" />
+        <History className="min-md:size-6 size-5 text-black dark:text-white" />
       </button>
 
       <HistoryModal open={open} onClose={() => setOpen(false)} />

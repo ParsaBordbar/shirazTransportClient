@@ -6,7 +6,7 @@ import { stationToLatLng } from "../../utils/station";
 import type { Station } from "../../types/type";
 
 const WEIGHTS = {
-  normal: 4,
+  normal: 10,
   highContrast: 7,
 } as const;
 

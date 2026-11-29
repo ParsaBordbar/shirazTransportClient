@@ -9,18 +9,87 @@ const rtlTextPluginUrl = () =>
     window.location.origin,
   ).toString();
 
+/* ---------- road tuning ---------- */
+/* ---------- road tuning ---------- */
+const ROAD_COLOR = "#6b6b6b"; // goes through your duotone filter, tune by eye
+const CASING_COLOR = "#2a2a2a"; // outline, only used when HIDE_ROAD_OUTLINES = false
+const HIDE_ROAD_OUTLINES = true;
+
+// width multiplier per road class
+const FACTORS: Record<string, number> = {
+  road_minor: 0.1,
+  road_service: 0.1,
+  road_secondary: 0.8,
+  road_primary: 0.8,
+  road_trunk: 0.1,
+  road_primary_trunk: 0.8,
+  road_motorway: 0.8,
+  road_ramp: 0.1,
+  road_path: 0.1,
+};
+
+const factorFor = (id: string) => {
+  const key = id.replace(/_(case|fill)$/, "");
+  return FACTORS[key] ?? 1;
+};
+
+const widthExpr = (k: number) => [
+  "interpolate",
+  ["exponential", 1.5],
+  ["zoom"],
+  11,
+  0.8 * k,
+  14,
+  4 * k,
+  16,
+  9 * k,
+  18,
+  26 * k,
+];
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function styleRoads(mgl: any) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  mgl.getStyle().layers.forEach((layer: any) => {
+    const { id, type } = layer;
+    if (type !== "line" || !id.startsWith("road_")) return;
+
+    const k = factorFor(id);
+
+    if (id.endsWith("_case")) {
+      if (HIDE_ROAD_OUTLINES) {
+        mgl.setPaintProperty(id, "line-opacity", 0);
+      } else {
+        mgl.setPaintProperty(id, "line-color", CASING_COLOR);
+        mgl.setPaintProperty(id, "line-opacity", 1);
+        mgl.setPaintProperty(id, "line-width", widthExpr(k * 1.35));
+        mgl.setLayoutProperty(id, "line-cap", "round");
+        mgl.setLayoutProperty(id, "line-join", "round");
+      }
+      return;
+    }
+
+    mgl.setPaintProperty(id, "line-color", ROAD_COLOR);
+    mgl.setPaintProperty(id, "line-opacity", 1);
+    mgl.setPaintProperty(id, "line-width", widthExpr(k));
+    mgl.setLayoutProperty(id, "line-cap", "round");
+    mgl.setLayoutProperty(id, "line-join", "round");
+  });
+
+  // Optional extras, uncomment as needed:
+  // mgl.setPaintProperty("background", "background-color", "#0b0b0b");
+  // mgl.setPaintProperty("building", "fill-color", "#1a1a1a");
+  // mgl.setPaintProperty("building_outline", "line-opacity", 0);
+  // mgl.setPaintProperty("water", "fill-color", "#101820");
+  // mgl.setPaintProperty("roadname_minor", "text-color", "#bbbbbb");
+  // mgl.setPaintProperty("roadname_minor", "text-halo-width", 1.5);
+  // mgl.setLayoutProperty("rail_dash", "visibility", "none");
+}
+
 interface VectorBaseLayerProps {
   styleId: VectorStyleId;
 }
 
-/**
- * Renders a bundled MapLibre style as the Leaflet basemap. Everything the map
- * needs to look the way it does — the style, the sprite, the label shaping —
- * ships with the app; only raw OpenStreetMap vector data is fetched.
- *
- * MapLibre (~250 kB gzipped) is loaded on demand so the raster themes never
- * pay for it.
- */
 export default function VectorBaseLayer({ styleId }: VectorBaseLayerProps) {
   const map = useMap();
 
@@ -34,9 +103,6 @@ export default function VectorBaseLayer({ styleId }: VectorBaseLayerProps) {
           import("maplibre-gl"),
           import("@maplibre/maplibre-gl-leaflet"),
           import("../../map/vectorStyles"),
-          // MapLibre resolves its worker relative to its own module URL, which
-          // does not survive bundling; Vite builds the worker as its own asset
-          // and hands back the URL.
           import("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url").then(
             (m) => m.default,
           ),
@@ -49,21 +115,20 @@ export default function VectorBaseLayer({ styleId }: VectorBaseLayerProps) {
         maplibregl.setWorkerUrl(workerUrl);
       }
 
-      // Persian labels need bidi shaping. The plugin (mapbox-gl-rtl-text,
-      // BSD) is served from /public rather than a CDN. `lazy` defers loading
-      // it until the first RTL label.
       if (maplibregl.getRTLTextPluginStatus() === "unavailable") {
         maplibregl.setRTLTextPlugin(rtlTextPluginUrl(), true).catch(() => {});
       }
 
-      // The plugin mounts its canvas in Leaflet's tile pane, so the theme's
-      // CSS filter applies to it exactly as it did to raster tiles.
-      layer = maplibreGL({
+      const glLayer = maplibreGL({
         style: getVectorStyle(styleId),
         interactive: false,
       });
+      layer = glLayer;
+      glLayer.addTo(map);
 
-      layer.addTo(map);
+      const mgl = glLayer.getMaplibreMap();
+      if (mgl.isStyleLoaded()) styleRoads(mgl);
+      else mgl.once("load", () => styleRoads(mgl));
     })();
 
     return () => {
