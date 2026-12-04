@@ -186,6 +186,18 @@
     justify-content: flex-start;
   }
 
+  [data-one-hand="left"] .guide-lines {
+    right: 1.2rem;
+    left: auto;
+    justify-content: flex-start;
+  }
+
+  [data-one-hand="right"] .guide-lines {
+    left: 1.2rem;
+    right: auto;
+    justify-content: flex-start;
+  }
+
   .leaflet-top.leaflet-left {
     top: auto;
     bottom: calc(11rem + env(safe-area-inset-bottom));
