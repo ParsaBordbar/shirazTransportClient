@@ -1,22 +1,27 @@
-import { useRegisterSW } from "virtual:pwa-register/react";
+import { useState } from "react";
+import { usePwaUpdate } from "../pwa/usePwaUpdate";
 
 export default function PwaPrompt() {
-  const {
-    needRefresh: [needRefresh, setNeedRefresh],
-    updateServiceWorker,
-  } = useRegisterSW();
+  const { needRefresh, applyUpdate } = usePwaUpdate();
+  const [dismissed, setDismissed] = useState(false);
+  const [busy, setBusy] = useState(false);
 
-  if (!needRefresh) return null;
+  if (!needRefresh || dismissed) return null;
+
+  const handleUpdate = async () => {
+    setBusy(true);
+    await applyUpdate();
+  };
 
   return (
     <div
+      className="glass"
       style={{
         position: "fixed",
-        bottom: 16,
+        bottom: 80,
         left: "50%",
         transform: "translateX(-50%)",
         background: "#0f172a",
-        color: "#fff",
         padding: "12px 20px",
         borderRadius: 12,
         display: "flex",
@@ -25,25 +30,29 @@ export default function PwaPrompt() {
         zIndex: 9999,
         boxShadow: "0 4px 20px rgba(0,0,0,0.3)",
         fontSize: 14,
+        width: "52%",
+        justifyContent: "space-between",
       }}
     >
-      <span>نسخه جدید موجود است</span>
+      <span className="dark:text-white text-black">نسخه جدید موجود است</span>
       <button
-        onClick={() => updateServiceWorker(true)}
+        onClick={handleUpdate}
+        disabled={busy}
         style={{
-          background: "#3b82f6",
+          background: "var(--accent)",
           color: "#fff",
           border: "none",
           borderRadius: 8,
           padding: "6px 14px",
           cursor: "pointer",
           fontFamily: "inherit",
+          opacity: busy ? 0.6 : 1,
         }}
       >
-        بروزرسانی
+        {busy ? "در حال بروزرسانی…" : "بروزرسانی"}
       </button>
       <button
-        onClick={() => setNeedRefresh(false)}
+        onClick={() => setDismissed(true)}
         style={{
           background: "transparent",
           color: "#94a3b8",
