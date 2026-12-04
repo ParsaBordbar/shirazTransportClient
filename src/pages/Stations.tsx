@@ -74,6 +74,7 @@ export default function StationsPage() {
 
   return (
     <Box
+      component="div"
       dir="rtl"
       sx={{
         minHeight: "100vh",
@@ -89,10 +90,10 @@ export default function StationsPage() {
           sm: 3,
           md: 4,
         },
+        background:
+          "linear-gradient(90deg, var(--accent) 0%, var(--app-bg) 100%)",
       }}
     >
-      <ShirazBackground />
-
       <Container
         maxWidth="lg"
         sx={{
