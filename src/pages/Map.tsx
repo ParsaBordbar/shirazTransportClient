@@ -351,7 +351,28 @@ export default function MetroMap() {
 
   const requestedStationId = searchParams.get("station");
 
-  // Under-construction stations are shown but can never be part of a trip.
+  useEffect(() => {
+    if (!requestedStationId || stations.length === 0) {
+      return;
+    }
+
+    const station = stations.find(
+      (candidate) => String(candidate.id) === requestedStationId,
+    );
+
+    if (!station) {
+      return;
+    }
+
+    setFocusPosition(stationToLatLng(station));
+
+    if (isStationOpen(station)) {
+      setStartId(station.id);
+    }
+
+    setSearchParams({}, { replace: true });
+  }, [requestedStationId, stations, setStartId, setSearchParams]);
+
   const isSelectable = useCallback(
     (id: string) => {
       const station = stations.find((candidate) => candidate.id === id);
