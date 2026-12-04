@@ -34,7 +34,7 @@ import VectorBaseLayer from "../components/map/VectorBaseLayer";
 import { supportsWebGL } from "../map/webgl";
 import type { LineId, ScheduleResponse, Station } from "../types/type";
 import { createLineDot } from "../constants/mapIcons";
-
+import type { VectorStyleId } from "../components/themes/theme.types";
 import { isStationOpen, stationToLatLng } from "../utils/station";
 import { useTodayCalendar } from "../hooks/useTodayCalendar";
 import TodayCalendarCard from "../components/map/TodayCalendarCard";
@@ -79,7 +79,7 @@ function DragPerf() {
 interface ThemeMapContentProps {
   themeVersion: number;
   currentTheme: string;
-  mapStyle?: string;
+  mapStyle?: VectorStyleId;
   mapTiles?: string;
   mapAttribution?: string;
   primaryStations: Station[];
@@ -205,11 +205,7 @@ const ThemeMapContent = memo(function ThemeMapContent({
 
 type MapViewProps = Omit<
   ThemeMapContentProps,
-  | "themeVersion"
-  | "currentTheme"
-  | "mapStyle"
-  | "mapTiles"
-  | "mapAttribution"
+  "themeVersion" | "currentTheme" | "mapStyle" | "mapTiles" | "mapAttribution"
 >;
 
 /**
