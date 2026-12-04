@@ -5,6 +5,7 @@ import {
   Hand,
   History as HistoryIcon,
   Palette,
+  RefreshCw,
   RotateCcw,
   Type,
   Users,
@@ -15,6 +16,7 @@ import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
 import SettingsSection, { OptionButton, ToggleRow } from "./SettingsSection";
 
 import Contributors from "./Contributors";
+import UpdateSection from "./UpdateSection";
 import ModalTheme from "../Modal";
 
 import {
@@ -32,6 +34,7 @@ import {
 } from "../themes/accessibilityState";
 import React from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { usePwaUpdate } from "../../pwa/usePwaUpdate";
 
 interface SettingsModalProps {
   open: boolean;
@@ -45,6 +48,7 @@ type MobileSection =
   | "colorVision"
   | "contrast"
   | "oneHand"
+  | "update"
   | "contributors";
 
 interface SectionItem {
@@ -75,6 +79,7 @@ const DEFAULT_ONE_HAND = ONE_HAND_MODES[0];
 export default function SettingsModal({ open, onClose }: SettingsModalProps) {
   const { theme, setTheme } = useThemeApp();
   const isMobile = useIsMobile();
+  const { needRefresh } = usePwaUpdate();
 
   const {
     textScale,
@@ -126,6 +131,11 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
       id: "oneHand",
       title: "استفاده با یک دست",
       icon: Hand,
+    },
+    {
+      id: "update",
+      title: "به‌روزرسانی برنامه",
+      icon: RefreshCw,
     },
     {
       id: "contributors",
@@ -363,6 +373,9 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
           </SettingsSection>
         );
 
+      case "update":
+        return <UpdateSection />;
+
       case "contributors":
         return (
           <SettingsSection title="مشارکت‌کنندگان" icon={Users}>
@@ -441,8 +454,12 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
                     onClick={() => setMobileSection(section.id)}
                     className="group glass-surface shadow-none! flex w-full items-center gap-3 rounded-2xl border border-black/10 bg-black/[0.025] min-[600px]:p-4 p-2.5 text-right transition active:scale-[0.98] dark:border-white/10 dark:bg-white/[0.03]"
                   >
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl glass-surface">
+                    <div className="relative flex size-10 shrink-0 items-center justify-center rounded-xl glass-surface">
                       <Icon size={20} className="dark:text-white text-black" />
+
+                      {section.id === "update" && needRefresh && (
+                        <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-red-500 ring-2 ring-white dark:ring-black" />
+                      )}
                     </div>
 
                     <div className="min-w-0 flex-1">
@@ -614,6 +631,8 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
               شست قرار می‌گیرند و دکمه‌ها بزرگ‌تر می‌شوند
             </p>
           </SettingsSection>
+
+          <UpdateSection />
 
           <SettingsSection title="مشارکت‌کنندگان" icon={Users}>
             <Contributors />
