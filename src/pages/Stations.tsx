@@ -1,14 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Box, Container } from "@mui/material";
 import { useSearchParams } from "react-router-dom";
-
-import ShirazBackground from "../components/ShirazBackground";
 import StationSearchBar from "../components/stations/StationSearchBar";
 import StationsPageHeader from "../components/stations/StationsPageHeader";
 import StationsGrid from "../components/stations/StationsGrid";
 import StationsEmptyState from "../components/stations/StationsEmptyState";
 import { StationsGridSkeleton } from "../components/Skeleton";
-
 import useGetStations from "../hooks/useGetStations";
 import useSearchStations from "../hooks/useSearchStations";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
