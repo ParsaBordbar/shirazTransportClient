@@ -23,7 +23,7 @@ export const getSnapshot = () => state;
 let registration: ServiceWorkerRegistration | undefined;
 let updateSW: ((reloadPage?: boolean) => Promise<void>) | undefined;
 
-const CHECK_INTERVAL = 60 * 60 * 1000; // hourly background check
+const CHECK_INTERVAL = 60 * 60 * 1000;
 
 if (typeof window !== "undefined" && "serviceWorker" in navigator) {
   updateSW = registerSW({
@@ -36,7 +36,6 @@ if (typeof window !== "undefined" && "serviceWorker" in navigator) {
 
       setInterval(() => reg.update().catch(() => {}), CHECK_INTERVAL);
 
-      // already waiting from a previous visit
       if (reg.waiting) setState({ needRefresh: true });
     },
   });
@@ -48,7 +47,6 @@ if (typeof window !== "undefined" && "serviceWorker" in navigator) {
   });
 }
 
-/** Look for a new service worker. Resolves true if an update is ready. */
 export async function checkForUpdate(): Promise<boolean> {
   if (!registration) return state.needRefresh;
 
@@ -75,7 +73,6 @@ export async function checkForUpdate(): Promise<boolean> {
 
     if (registration.waiting) setState({ needRefresh: true });
   } catch {
-    // offline or fetch failed: keep the current state
   } finally {
     setState({ checking: false });
   }
@@ -83,13 +80,11 @@ export async function checkForUpdate(): Promise<boolean> {
   return state.needRefresh;
 }
 
-/** Activate the waiting service worker and reload. */
 export async function applyUpdate() {
   if (updateSW) await updateSW(true);
   else window.location.reload();
 }
 
-/** Unregister service workers, clear all caches, reload from network. */
 export async function hardRefresh() {
   try {
     if ("serviceWorker" in navigator) {
