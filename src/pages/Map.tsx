@@ -255,7 +255,7 @@ const GuideLines = memo(function GuideLines() {
     <aside
       dir="rtl"
       aria-label="راهنمای رنگ خطوط"
-      className="glass pointer-events-none fixed z-20 select-none rounded-2xl px-3 py-2 shadow-lg
+      className="glass guide-lines pointer-events-none fixed z-20 select-none rounded-2xl px-3 py-2 shadow-lg
         max-[600px]:top-3 max-[600px]:right-3
         min-[600px]:bottom-4 min-[600px]:left-4 md:px-4 md:py-3"
     >
