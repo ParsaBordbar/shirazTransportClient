@@ -4,6 +4,7 @@ import { NavLink } from "react-router-dom";
 import SettingsModal from "./settings/SettingsModal";
 import HistoryModal from "./modal/history/HistoryModal";
 import { Typography } from "@mui/material";
+import { usePwaUpdate } from "../pwa/usePwaUpdate";
 
 const btnClass =
   "glass border-none! tab-link flex cursor-pointer items-center gap-2 !rounded-2xl px-4 py-2 w-full !justify-end text-xs sm:text-sm md:text-base dark:text-white text-black";
@@ -58,13 +59,14 @@ export default BottomPanel;
 
 function SettingsButton() {
   const [open, setOpen] = useState(false);
+  const { needRefresh } = usePwaUpdate();
 
   return (
     <>
       <button
-        className={btnClass}
+        className={`${btnClass} relative`}
         onClick={() => setOpen(true)}
-        aria-label="تنظیمات"
+        aria-label={needRefresh ? "تنظیمات (به‌روزرسانی موجود است)" : "تنظیمات"}
         data-tour="tab-settings"
       >
         <Typography
@@ -74,6 +76,13 @@ function SettingsButton() {
           تنظیمات
         </Typography>
         <Settings className="min-md:size-6 size-5 text-black dark:text-white" />
+
+        {needRefresh && (
+          <span
+            aria-hidden
+            className="absolute right-1 top-1 size-2.5 rounded-full bg-[var(--accent)] ring-2 ring-white dark:ring-black"
+          />
+        )}
       </button>
 
       <SettingsModal open={open} onClose={() => setOpen(false)} />
