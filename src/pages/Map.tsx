@@ -1,5 +1,6 @@
 import {
   Fragment,
+  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -7,11 +8,10 @@ import {
   useState,
 } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { MapContainer, TileLayer } from "react-leaflet";
+import { MapContainer, TileLayer, useMapEvents } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "../fix-leaflet-icon";
 import type { LatLngExpression } from "leaflet";
-import { useMediaQuery } from "@mui/material";
 
 import useGetStations from "../hooks/useGetStations";
 import useGetLines from "../hooks/useGetLines";
@@ -32,7 +32,6 @@ import MarkerScale from "../components/map/MarkerScale";
 import FlyToStation from "../components/map/FlyToStation";
 import VectorBaseLayer from "../components/map/VectorBaseLayer";
 import { supportsWebGL } from "../map/webgl";
-import type { AppThemeMap } from "../components/themes/createAppTheme";
 import type { LineId, ScheduleResponse, Station } from "../types/type";
 import { createLineDot } from "../constants/mapIcons";
 
@@ -50,18 +49,43 @@ const DEFAULT_FOCUS_POSITION: LatLngExpression = [29.6248, 52.5397];
 const PRIMARY_LINE: LineId = "line1";
 const SECONDARY_LINE: LineId = "line2";
 
+const FALLBACK_PRIMARY_COLOR = "#1e88e5";
+const FALLBACK_SECONDARY_COLOR = "#e53935";
+
 const tripPath = (start: string, end: string) =>
   `/trip/${encodeURIComponent(start)}/${encodeURIComponent(end)}`;
+
+/**
+ * Toggles a class on <html> while the map is being dragged / zoomed.
+ * No React state involved -> zero re-renders. Pair it with the CSS below
+ * to switch off the expensive backdrop-filter blur during interaction.
+ */
+function DragPerf() {
+  useMapEvents({
+    dragstart: () => document.documentElement.classList.add("map-moving"),
+    dragend: () => document.documentElement.classList.remove("map-moving"),
+    zoomstart: () => document.documentElement.classList.add("map-moving"),
+    zoomend: () => document.documentElement.classList.remove("map-moving"),
+  });
+
+  useEffect(
+    () => () => document.documentElement.classList.remove("map-moving"),
+    [],
+  );
+
+  return null;
+}
 
 interface ThemeMapContentProps {
   themeVersion: number;
   currentTheme: string;
-  mapConfig: AppThemeMap;
+  mapStyle?: string;
+  mapTiles?: string;
+  mapAttribution?: string;
   primaryStations: Station[];
   secondaryStations: Station[];
   startId: string | null;
   endId: string | null;
-  isOverMd: boolean;
   onSetStart: (id: string) => void;
   onSetEnd: (id: string) => void;
   focusPosition: LatLngExpression | null;
@@ -71,10 +95,12 @@ interface ThemeMapContentProps {
   scheduleData: ScheduleResponse | null;
 }
 
-function ThemeMapContent({
+const ThemeMapContent = memo(function ThemeMapContent({
   themeVersion,
   currentTheme,
-  mapConfig,
+  mapStyle,
+  mapTiles,
+  mapAttribution,
   primaryStations,
   secondaryStations,
   startId,
@@ -87,12 +113,9 @@ function ThemeMapContent({
   transfer,
   scheduleData,
 }: ThemeMapContentProps) {
-  const isMobile = useIsMobile();
   const { theme } = useThemeApp();
   const { route } = THEMES[theme].colors;
 
-  const FALLBACK_PRIMARY_COLOR = "#1e88e5";
-  const FALLBACK_SECONDARY_COLOR = "#e53935";
   const primaryColor = route.full ?? FALLBACK_PRIMARY_COLOR;
   const secondaryColor = route.line2 ?? FALLBACK_SECONDARY_COLOR;
 
@@ -112,27 +135,29 @@ function ThemeMapContent({
 
   return (
     <Fragment key={themeVersion}>
-      {mapConfig.style && supportsWebGL() ? (
+      {mapStyle && supportsWebGL() ? (
         <VectorBaseLayer
-          key={`${currentTheme}-${mapConfig.style}-${themeVersion}`}
-          styleId={mapConfig.style}
+          key={`${currentTheme}-${mapStyle}-${themeVersion}`}
+          styleId={mapStyle}
         />
       ) : (
         <TileLayer
-          key={`${currentTheme}-${mapConfig.tiles}-${themeVersion}`}
-          url={mapConfig.tiles}
-          attribution={mapConfig.attribution}
+          key={`${currentTheme}-${mapTiles}-${themeVersion}`}
+          url={mapTiles ?? ""}
+          attribution={mapAttribution}
         />
       )}
+
+      <DragPerf />
 
       <BoundaryRestrictor />
 
       <MarkerScale />
 
       <FlyToStation
-        minZoom={isMobile ? 13 : 13}
-        maxZoom={isMobile ? 15 : 15}
-        zoom={isMobile ? 14 : 15}
+        minZoom={13}
+        maxZoom={15}
+        zoom={15}
         position={focusPosition}
       />
 
@@ -176,9 +201,51 @@ function ThemeMapContent({
       />
     </Fragment>
   );
-}
+});
 
-function GuideLines() {
+type MapViewProps = Omit<
+  ThemeMapContentProps,
+  | "themeVersion"
+  | "currentTheme"
+  | "mapStyle"
+  | "mapTiles"
+  | "mapAttribution"
+>;
+
+/**
+ * Isolated + memoized: HUD updates (calendar refetch, loading skeletons,
+ * picker changes...) no longer re-render the map subtree.
+ */
+const MapView = memo(function MapView(props: MapViewProps) {
+  const isMobile = useIsMobile();
+  const { theme: currentTheme, appTheme, themeVersion } = useThemeApp();
+
+  return (
+    <div className="w-full -z-10 absolute h-screen">
+      <MapContainer
+        center={SHIRAZ_CENTER}
+        zoom={isMobile ? 13 : 14}
+        className="h-full w-full"
+        zoomAnimation
+        doubleClickZoom
+        zoomControl={false}
+        markerZoomAnimation
+      >
+        <ThemeMapContent
+          key={themeVersion}
+          themeVersion={themeVersion}
+          currentTheme={currentTheme}
+          mapStyle={appTheme.map.style}
+          mapTiles={appTheme.map.tiles}
+          mapAttribution={appTheme.map.attribution}
+          {...props}
+        />
+      </MapContainer>
+    </div>
+  );
+});
+
+const GuideLines = memo(function GuideLines() {
   const { theme } = useThemeApp();
   const { route } = THEMES[theme].colors;
 
@@ -216,11 +283,9 @@ function GuideLines() {
       </ul>
     </aside>
   );
-}
+});
 
 export default function MetroMap() {
-  const isMobile = useIsMobile();
-  const { theme: currentTheme, appTheme, themeVersion } = useThemeApp();
   const { createHistoryToken } = useCreateHistoryToken();
   const { addHistory } = useAddHistory();
 
@@ -289,8 +354,6 @@ export default function MetroMap() {
   const recordedTripRef = useRef<string | null>(null);
 
   const requestedStationId = searchParams.get("station");
-
-  const isOverMd = useMediaQuery("(min-width:600px)");
 
   // Under-construction stations are shown but can never be part of a trip.
   const isSelectable = useCallback(
@@ -501,36 +564,19 @@ export default function MetroMap() {
 
       {!loading && <GuideLines />}
 
-      <div className="w-full -z-10 absolute h-screen">
-        <MapContainer
-          center={SHIRAZ_CENTER}
-          zoom={isMobile ? 13 : 14}
-          className="h-full w-full"
-          zoomAnimation
-          doubleClickZoom
-          zoomControl={false}
-          markerZoomAnimation
-        >
-          <ThemeMapContent
-            key={themeVersion}
-            themeVersion={themeVersion}
-            currentTheme={currentTheme}
-            mapConfig={appTheme.map}
-            primaryStations={primaryStations}
-            secondaryStations={secondaryStations}
-            startId={startId}
-            endId={endId}
-            isOverMd={isOverMd}
-            onSetStart={handleSetStart}
-            onSetEnd={handleSetEnd}
-            focusPosition={focusPosition}
-            legs={legs}
-            busPath={busPath}
-            transfer={transfer}
-            scheduleData={scheduleData}
-          />
-        </MapContainer>
-      </div>
+      <MapView
+        primaryStations={primaryStations}
+        secondaryStations={secondaryStations}
+        startId={startId}
+        endId={endId}
+        onSetStart={handleSetStart}
+        onSetEnd={handleSetEnd}
+        focusPosition={focusPosition}
+        legs={legs}
+        busPath={busPath}
+        transfer={transfer}
+        scheduleData={scheduleData}
+      />
     </>
   );
 }
