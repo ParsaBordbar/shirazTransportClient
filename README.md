@@ -2,18 +2,43 @@
 
 This is the official repo for the Shiraz Transport client app(s), formerly Shiraz Metro.
 
-|                       |                                                                                                   |
-| --------------------- | ------------------------------------------------------------------------------------------------- |
-| Live app              | **https://shiraz-transport.ir**                                                                   |
-| Mirror (GitHub Pages) | https://gh.shiraz-transport.ir                                                                    |
-| API                   | https://api.shiraz-transport.ir/api/v2 · [Swagger docs](https://api.shiraz-transport.ir/swagger/) |
-| API source            | [ParsaBordbar/shirazMetroBackend](https://github.com/ParsaBordbar/shirazMetroBackend)             |
+| Resource | Link |
+| --- | --- |
+| **Live app** | [shiraz-transport.ir](https://shiraz-transport.ir) |
+| GitHub Pages mirror | [gh.shiraz-transport.ir](https://gh.shiraz-transport.ir) |
+| **Free backend API** | [api.shiraz-transport.ir/api/v2](https://api.shiraz-transport.ir/api/v2) |
+| API documentation | [Swagger UI](https://api.shiraz-transport.ir/swagger/) |
+| API source code | [ParsaBordbar/shirazMetroBackend](https://github.com/ParsaBordbar/shirazMetroBackend) |
 
 > **Using this code?** You're welcome to — it's GPL-3.0. In return, the licence asks you to
 > credit the team: keep a visible "Built on Shiraz Transport" attribution naming the people
 > below and linking back here. See [Licence](#licence).
 
+<a id="team"></a>
+
+## Contributors
+
+Shiraz Transport is built by volunteers.
+
+| Contributor | Role |
+| --- | --- |
+| [Parsa Bordbar](https://github.com/ParsaBordbar) | Backend & frontend |
+| [Seyed Mohammad Amin Mosavat](https://github.com/MohammadMosavat) | Frontend |
+| [Soroush Bagherieh](https://github.com/SorooshBa) | Deployment & CI/CD |
+| [Alireza Saadatmand](https://github.com/AlirezaSaadatmand) | Testing & ideas |
+| [Sadegh Ghasemi](https://github.com/Sadesm) | Testing & ideas |
+
+See also the [GitHub contributors page](https://github.com/ParsaBordbar/shirazMetroClient/graphs/contributors).
+
 ## Devs Guide
+
+### Backend API
+
+For local development with the free hosted API, copy [`.env.example`](.env.example) to `.env`. It sets the base URL used by the Vite client.
+
+```dotenv
+VITE_API_BASE_URL=https://api.shiraz-transport.ir/api/v2
+```
 
 ### Structure
 
@@ -93,20 +118,6 @@ One-time setup:
 Optional repo variables (**Settings → Secrets and variables → Actions → Variables**):
 `VITE_API_BASE_URL` (default `https://api.shiraz-transport.ir/api/v2`) and
 `PAGES_DOMAIN` (default `gh.shiraz-transport.ir`).
-
-## Team
-
-Shiraz Transport is built by volunteers in their spare time:
-
-|                                                                   | Role               |
-| ----------------------------------------------------------------- | ------------------ |
-| [Parsa Bordbar](https://github.com/ParsaBordbar)                  | Backend & frontend |
-| [Seyed Mohammad Amin Mosavat](https://github.com/MohammadMosavat) | Frontend           |
-| [Soroush Bagherieh](https://github.com/SorooshBa)                 | Deployment & CI/CD |
-| [Alireza Saadatmand](https://github.com/AlirezaSaadatmand)        | Testing & ideas    |
-| [Sadegh Ghasemi](https://github.com/Sadesm)                       | Testing & ideas    |
-
-And everyone on the [contributors page](https://github.com/ParsaBordbar/shirazMetroClient/graphs/contributors).
 
 ## Licence
 
