@@ -43,10 +43,6 @@ For local development with the free hosted API, copy [`.env.example`](.env.examp
 VITE_API_BASE_URL=https://api.shiraz-transport.ir/api/v2
 ```
 
-### Structure
-
-<img width="772" height="2056" alt="metroClient" src="https://github.com/user-attachments/assets/c4cd2b5e-8f51-4355-8471-20fd949431f3" />
-
 ## Deployment
 
 Production: **https://shiraz-transport.ir** — static Vite build served by nginx.
