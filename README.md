@@ -54,7 +54,7 @@ Same flow as bt-mvp: `.githooks/post-merge` runs `deploy/deploy-client.sh` after
 `/var/www/shiraz-transport` (previous hashed `assets/` kept 7 days so open PWAs
 don't 404 on their precache).
 
-**Prerequisite:** DNS `A` record `shiraz-transport.ir` → server IP.
+**Prerequisite:** DNS `A` records `shiraz-transport.ir` and `metro.fsfp.ir` → server IP.
 
 ### First time (server bootstrap)
 
@@ -72,6 +72,18 @@ sudo CERTBOT_EMAIL=you@example.com ./deploy/deploy.sh
 Options (env vars): `DOMAIN=...`, `BRANCH=main`, `API_BASE_URL=...` (only used to seed a
 missing `.env`), `PULL=0` (deploy working tree as-is), `FORCE_NGINX=1` (overwrite installed
 nginx config).
+
+The HTTPS certificate must cover both `shiraz-transport.ir` and `metro.fsfp.ir`.
+The bootstrap requests both names on a fresh install. On an existing server, after
+pointing both DNS records at the server, expand the certificate and install the updated
+site config:
+
+```bash
+sudo certbot certonly --webroot -w /var/www/certbot --cert-name shiraz-transport.ir \
+  -d shiraz-transport.ir -d metro.fsfp.ir
+sudo cp deploy/nginx/shiraz-transport.ir.conf /etc/nginx/sites-available/shiraz-transport.ir.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
 
 ### Every deploy after
 
