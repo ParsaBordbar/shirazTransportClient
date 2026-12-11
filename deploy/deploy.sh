@@ -103,14 +103,14 @@ else
   cat > "$NGINX_DST" <<HTTP
 server {
     listen 80;
-    server_name $DOMAIN;
+    server_name $DOMAIN metro.fsfp.ir;
     location ^~ /.well-known/acme-challenge/ { root /var/www/certbot; }
     location / { return 503; }
 }
 HTTP
   nginx -t && systemctl restart nginx
-  certbot certonly --webroot -w /var/www/certbot -d "$DOMAIN" --non-interactive --agree-tos "${email_args[@]}" \
-    || die "certbot failed — is DNS for $DOMAIN pointing here?"
+  certbot certonly --webroot -w /var/www/certbot -d "$DOMAIN" -d metro.fsfp.ir --non-interactive --agree-tos "${email_args[@]}" \
+    || die "certbot failed — are DNS records for $DOMAIN and metro.fsfp.ir pointing here?"
   cp "$NGINX_SRC" "$NGINX_DST"
 fi
 nginx -t
