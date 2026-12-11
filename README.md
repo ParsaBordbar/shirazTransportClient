@@ -130,6 +130,32 @@ Optional repo variables (**Settings → Secrets and variables → Actions → Va
 `VITE_API_BASE_URL` (default `https://api.shiraz-transport.ir/api/v2`) and
 `PAGES_DOMAIN` (default `gh.shiraz-transport.ir`).
 
+## Android store packaging (Trusted Web Activity)
+
+The web client is a Vite PWA; this repository does not contain an Android project or a
+prebuilt APK/AAB. Its generated `manifest.webmanifest` is served from the production
+site, and `https://shiraz-transport.ir/` is the canonical app origin. To distribute it
+through Google Play as a Trusted Web Activity (TWA):
+
+1. Choose a permanent Android application ID and versioning, then initialize the
+   Android wrapper from the deployed manifest using [Bubblewrap](https://developer.chrome.com/docs/android/trusted-web-activity/).
+   Generate an APK for local/sideload testing and a signed Android App Bundle (AAB) for
+   Google Play submission using the Android SDK/JDK.
+2. Publish `/.well-known/assetlinks.json` on `https://shiraz-transport.ir/` with the
+   chosen application ID and the SHA-256 fingerprint of the **Play App Signing
+   certificate**. The domain association must match the key used for the Play-distributed
+   app; the upload-key fingerprint is not a substitute when Play App Signing is enabled.
+   See [Digital Asset Links setup](https://developers.google.com/digital-asset-links/v1/getting-started).
+3. Verify the association and TWA launch against the production origin, then complete
+   the Play Console listing, policy/data-safety declarations, and store graphics. Do not
+   add `assetlinks.json` until the final application ID and signing certificate are known.
+
+The manifest intentionally has no `screenshots`, shortcuts, file/protocol handlers,
+share target, widgets, related native-app declarations, or rating ID: the repository
+does not provide dedicated, verified UI screenshots for the manifest or implement those
+features. Store listing graphics and Android metadata are prepared separately from the
+web manifest.
+
 ## Licence
 
 Code: [GNU GPL v3](LICENSE) with one additional term under GPL section 7(b).

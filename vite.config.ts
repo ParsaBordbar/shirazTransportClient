@@ -17,12 +17,15 @@ export default defineConfig({
         name: "Shiraz Transport",
         short_name: "ShirazTransport",
         description: "Shiraz metro and bus map, routes and timetables",
+        id: "/",
         theme_color: "#0b1f4d",
         background_color: "#0b1f4d",
         display: "standalone",
         orientation: "portrait",
         scope: "/",
         start_url: "/",
+        lang: "fa",
+        dir: "rtl",
 
         icons: [
           {
