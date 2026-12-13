@@ -1,17 +1,16 @@
 <img width="1470" height="801" alt="image" src="https://github.com/user-attachments/assets/cf032abd-b83c-471e-a044-4ac3cd95a22c" />
 
-
 # Shiraz Transport Client
 
 This is the official repo for the Shiraz Transport client app(s), formerly Shiraz Metro.
 
-| Resource | Link |
-| --- | --- |
-| **Live app** | [shiraz-transport.ir](https://shiraz-transport.ir) |
-| GitHub Pages mirror | [gh.shiraz-transport.ir](https://gh.shiraz-transport.ir) |
-| **Free backend API** | [api.shiraz-transport.ir/api/v2](https://api.shiraz-transport.ir/api/v2) |
-| API documentation | [Swagger UI](https://api.shiraz-transport.ir/swagger/) |
-| API source code | [ParsaBordbar/shirazMetroBackend](https://github.com/ParsaBordbar/shirazMetroBackend) |
+| Resource             | Link                                                                                  |
+| -------------------- | ------------------------------------------------------------------------------------- |
+| **Live app**         | [shiraz-transport.ir](https://shiraz-transport.ir)                                    |
+| GitHub Pages mirror  | [gh.shiraz-transport.ir](https://gh.shiraz-transport.ir)                              |
+| **Free backend API** | [api.shiraz-transport.ir/api/v2](https://api.shiraz-transport.ir/api/v2)              |
+| API documentation    | [Swagger UI](https://api.shiraz-transport.ir/swagger/)                                |
+| API source code      | [ParsaBordbar/shirazMetroBackend](https://github.com/ParsaBordbar/shirazMetroBackend) |
 
 > **Using this code?** You're welcome to — it's GPL-3.0. In return, the licence asks you to
 > credit the team: keep a visible "Built on Shiraz Transport" attribution naming the people
@@ -23,13 +22,13 @@ This is the official repo for the Shiraz Transport client app(s), formerly Shira
 
 Shiraz Transport is built by volunteers.
 
-| Contributor | Role |
-| --- | --- |
-| [Parsa Bordbar](https://github.com/ParsaBordbar) | Backend & frontend |
-| [Seyed Mohammad Amin Mosavat](https://github.com/MohammadMosavat) | Frontend |
-| [Soroush Bagherieh](https://github.com/SorooshBa) | Deployment & CI/CD |
-| [Alireza Saadatmand](https://github.com/AlirezaSaadatmand) | Testing & ideas |
-| [Sadegh Ghasemi](https://github.com/Sadesm) | Testing & ideas |
+| Contributor                                                       | Role               |
+| ----------------------------------------------------------------- | ------------------ |
+| [Parsa Bordbar](https://github.com/ParsaBordbar)                  | Backend & frontend |
+| [Seyed Mohammad Amin Mosavat](https://github.com/MohammadMosavat) | Frontend           |
+| [Soroush Bagherieh](https://github.com/SorooshBa)                 | Deployment & CI/CD |
+| [Alireza Saadatmand](https://github.com/AlirezaSaadatmand)        | Testing & ideas    |
+| [Sadegh Ghasemi](https://github.com/Sadesm)                       | Testing & ideas    |
 
 See also the [GitHub contributors page](https://github.com/ParsaBordbar/shirazMetroClient/graphs/contributors).
 
