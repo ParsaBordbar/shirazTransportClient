@@ -9,6 +9,7 @@ import {
   RotateCcw,
   Type,
   Users,
+  Link
 } from "lucide-react";
 
 import { THEMES, useThemeApp, type Theme } from "../themes/ThemeContext";
@@ -35,6 +36,7 @@ import {
 import React from "react";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { usePwaUpdate } from "../../pwa/usePwaUpdate";
+import SocialMedia from "./SocialMedia";
 
 interface SettingsModalProps {
   open: boolean;
@@ -636,6 +638,10 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
 
           <SettingsSection title="مشارکت‌کنندگان" icon={Users}>
             <Contributors />
+          </SettingsSection>
+
+          <SettingsSection title="لینک" icon={Link}>
+            <SocialMedia />
           </SettingsSection>
         </div>
       )}
