@@ -1,3 +1,4 @@
+
 import { memo, useMemo } from "react";
 import PathLine from "./PathLine";
 import { useAccessibility } from "../themes/accessibilityState";
@@ -27,21 +28,26 @@ function LinePath({
 }: LinePathProps) {
   const { contrast, colorVision } = useAccessibility();
 
-  const path = useMemo(
-    () =>
-      stations.length > 0
-        ? smoothPath(
-            [...stations]
-              .sort((a, b) => a.order - b.order)
-              .map(stationToLatLng),
-          )
-        : [],
-    [stations],
-  );
+  // Include operational, under-construction, and planned stations.
+  // Never filter stations based on their status.
+  const path = useMemo(() => {
+    const sortedStations = [...stations].sort(
+      (a, b) => a.order - b.order,
+    );
 
-  if (path.length === 0) return null;
+    if (sortedStations.length < 2) return [];
 
-  const weight = contrast === "high" ? WEIGHTS.highContrast : WEIGHTS.normal;
+    return smoothPath(
+      sortedStations.map(stationToLatLng),
+    );
+  }, [stations]);
+
+  if (path.length < 2) return null;
+
+  const weight =
+    contrast === "high"
+      ? WEIGHTS.highContrast
+      : WEIGHTS.normal;
 
   return (
     <>
@@ -53,6 +59,7 @@ function LinePath({
           opacity={0.28}
         />
       )}
+
       <PathLine
         coords={path}
         color={color}

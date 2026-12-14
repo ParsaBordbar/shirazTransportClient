@@ -1,23 +1,26 @@
 import { memo } from "react";
 import { Marker } from "react-leaflet";
 import type { LatLngExpression } from "leaflet";
+
 import PathLine from "./PathLine";
 import BusOnRoute from "./BusOnRoute";
+
 import { transferIcon } from "../../constants/mapIcons";
 import { stationToLatLng } from "../../utils/station";
+
 import { useAccessibility } from "../themes/accessibilityState";
+import { THEMES, useThemeApp } from "../themes/ThemeContext";
+
 import type { ScheduleResponse } from "../../types/type";
-import type { Transfer } from "../../hooks/useMetroRoute";
+import type { RouteLeg, Transfer } from "../../hooks/useMetroRoute";
 
 const WEIGHTS = {
   normal: 10,
-  highContrast: 10,
+  highContrast: 12,
 } as const;
 
-const SEGMENT_DASH = "2 14";
-
 interface RouteLinesProps {
-  legs: LatLngExpression[][];
+  legs: RouteLeg[];
   busPath: LatLngExpression[] | null;
   scheduleData: ScheduleResponse | null;
   transfer: Transfer | null;
@@ -29,23 +32,37 @@ function RouteLines({
   scheduleData,
   transfer,
 }: RouteLinesProps) {
-  const { contrast, colorVision } = useAccessibility();
+  const { contrast } = useAccessibility();
+  const { theme } = useThemeApp();
+
+  const routeColors = THEMES[theme].colors.route;
 
   const weight = contrast === "high" ? WEIGHTS.highContrast : WEIGHTS.normal;
 
-  const patterned = colorVision !== "none";
+  const getLineColor = () => {
+    return routeColors.segment;
+  };
+
   return (
     <>
-      {legs.map((coords, i) => (
-        <PathLine
-          key={`leg-${i}`}
-          coords={coords}
-          color="var(--route-segment)"
-          weight={weight}
-          dashArray={patterned ? SEGMENT_DASH : undefined}
-        />
-      ))}
+      {/* Highlight every station-to-station segment individually */}
+      {legs.map((leg, legIndex) => {
+        const color = getLineColor();
 
+        return leg.coords
+          .slice(1)
+          .map((to, segmentIndex) => (
+            <PathLine
+              key={`route-${leg.lineId}-${legIndex}-${segmentIndex}`}
+              coords={[leg.coords[segmentIndex], to]}
+              color={color}
+              weight={weight}
+              opacity={1}
+            />
+          ));
+      })}
+
+      {/* Bus animation */}
       {busPath &&
         busPath.length > 1 &&
         scheduleData &&
@@ -53,6 +70,7 @@ function RouteLines({
           <BusOnRoute path={busPath} schedule={scheduleData.schedule} />
         )}
 
+      {/* Transfer station */}
       {transfer && (
         <Marker
           position={stationToLatLng(transfer.station)}

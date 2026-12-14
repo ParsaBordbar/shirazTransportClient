@@ -16,7 +16,11 @@ import type { LatLngExpression } from "leaflet";
 import useGetStations from "../hooks/useGetStations";
 import useGetLines from "../hooks/useGetLines";
 import useGetSchedule from "../hooks/useGetSchedule";
-import { useMetroRoute, type Transfer } from "../hooks/useMetroRoute";
+import {
+  useMetroRoute,
+  type RouteLeg,
+  type Transfer,
+} from "../hooks/useMetroRoute";
 
 import { THEMES, useThemeApp } from "../components/themes/ThemeContext";
 
@@ -89,7 +93,7 @@ interface ThemeMapContentProps {
   onSetStart: (id: string) => void;
   onSetEnd: (id: string) => void;
   focusPosition: LatLngExpression | null;
-  legs: LatLngExpression[][];
+  legs: RouteLeg[];
   busPath: LatLngExpression[] | null;
   transfer: Transfer | null;
   scheduleData: ScheduleResponse | null;
@@ -161,18 +165,13 @@ const ThemeMapContent = memo(function ThemeMapContent({
         position={focusPosition}
       />
 
+      <LinePath stations={primaryStations} color={primaryColor} />
+
       <LinePath
-        key={`line2-${secondaryColor}`}
         stations={secondaryStations}
         color={secondaryColor}
         halo
         patternWhenColorBlind
-      />
-
-      <LinePath
-        key={`line1-${primaryColor}`}
-        stations={primaryStations}
-        color={primaryColor}
       />
 
       <RouteLines
@@ -297,15 +296,15 @@ export default function MetroMap() {
 
   const { fetchLines } = useGetLines();
 
-  const stations = useMemo(
-    () => [
-      ...primaryStations,
-      ...secondaryStations.filter(
-        (station) => !station.interchange_with?.includes(PRIMARY_LINE),
-      ),
-    ],
+  // Complete station dataset for routing.
+  // Do not remove interchange stations from either line.
+  const allStations = useMemo(
+    () => [...primaryStations, ...secondaryStations],
     [primaryStations, secondaryStations],
   );
+
+  // Unique/display station list for the picker and selection UI.
+  const stations = allStations;
 
   const {
     data: scheduleData,
@@ -332,7 +331,7 @@ export default function MetroMap() {
     trip,
     tripLoading,
   } = useMetroRoute(
-    stations,
+    allStations,
     fetchSchedule,
     dataCalandarToday?.holiday ?? false,
   );
