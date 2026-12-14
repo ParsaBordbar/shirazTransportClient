@@ -1,4 +1,3 @@
-
 import { memo, useMemo } from "react";
 import PathLine from "./PathLine";
 import { useAccessibility } from "../themes/accessibilityState";
@@ -31,23 +30,16 @@ function LinePath({
   // Include operational, under-construction, and planned stations.
   // Never filter stations based on their status.
   const path = useMemo(() => {
-    const sortedStations = [...stations].sort(
-      (a, b) => a.order - b.order,
-    );
+    const sortedStations = [...stations].sort((a, b) => a.order - b.order);
 
     if (sortedStations.length < 2) return [];
 
-    return smoothPath(
-      sortedStations.map(stationToLatLng),
-    );
+    return smoothPath(sortedStations.map(stationToLatLng));
   }, [stations]);
 
   if (path.length < 2) return null;
 
-  const weight =
-    contrast === "high"
-      ? WEIGHTS.highContrast
-      : WEIGHTS.normal;
+  const weight = contrast === "high" ? WEIGHTS.highContrast : WEIGHTS.normal;
 
   return (
     <>

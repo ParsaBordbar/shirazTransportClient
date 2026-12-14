@@ -3,7 +3,9 @@ import { useEffect, useMemo, useState } from "react";
 import type { LatLngExpression } from "leaflet";
 import type { LineId, Station, TripStep } from "../types/type";
 import {
+  belongsToLine,
   groupByLine,
+  resolveStationOnLine,
   stationsBetween,
   stationToLatLng,
 } from "../utils/station";
@@ -26,10 +28,6 @@ const NO_LEGS: RouteLeg[] = [];
 const rideSteps = (steps: TripStep[]) =>
   steps.filter((step) => step.kind === "ride");
 
-const belongsToLine = (station: Station, lineId: LineId) =>
-  station.line_id === lineId ||
-  Boolean(station.interchange_with?.includes(lineId));
-
 export function useMetroRoute(
   stations: Station[],
   fetchSchedule: (fromId: string, toId: string, holiday: boolean) => void,
@@ -45,21 +43,11 @@ export function useMetroRoute(
     loading: tripLoading,
   } = useGetTrip();
 
-  // Keep the first station representation.
-  // MetroMap provides Line 1 stations first, followed by Line 2.
-  const byId = useMemo(() => {
-    const result = new Map<string, Station>();
+  const byId = useMemo(
+    () => new Map(stations.map((station) => [station.id, station])),
+    [stations],
+  );
 
-    for (const station of stations) {
-      if (!result.has(station.id)) {
-        result.set(station.id, station);
-      }
-    }
-
-    return result;
-  }, [stations]);
-
-  // IMPORTANT: This map must contain stations from BOTH complete lines.
   const byLine = useMemo(() => groupByLine(stations), [stations]);
 
   const start = startId ? byId.get(startId) : undefined;
@@ -67,8 +55,8 @@ export function useMetroRoute(
 
   const hasSelection = Boolean(start && end && start.id !== end.id);
 
-  // An interchange station can belong to either line.
-  // Find a common line instead of comparing line_id directly.
+  // Find a line shared by both endpoints.
+  // Interchange stations can belong to two lines.
   const sameLineId = useMemo<LineId | null>(() => {
     if (!hasSelection || !start || !end) return null;
 
@@ -85,6 +73,7 @@ export function useMetroRoute(
 
   const sameLine = sameLineId !== null;
 
+  // Fetch trip or timetable.
   useEffect(() => {
     if (!hasSelection || !start || !end) {
       resetTrip();
@@ -92,8 +81,32 @@ export function useMetroRoute(
     }
 
     if (sameLine && sameLineId) {
+      const lineStations = byLine.get(sameLineId);
+
+      if (!lineStations) {
+        resetTrip();
+        return;
+      }
+
+      const from = resolveStationOnLine(
+        start,
+        sameLineId,
+        lineStations,
+      );
+
+      const to = resolveStationOnLine(
+        end,
+        sameLineId,
+        lineStations,
+      );
+
+      if (!from || !to) {
+        resetTrip();
+        return;
+      }
+
       resetTrip();
-      fetchSchedule(start.id, end.id, isHoliday);
+      fetchSchedule(from.id, to.id, isHoliday);
       return;
     }
 
@@ -110,9 +123,10 @@ export function useMetroRoute(
     fetchSchedule,
     fetchTrip,
     resetTrip,
+    byLine,
   ]);
 
-  // Fetch the timetable for the first metro ride in a cross-line journey.
+  // Fetch timetable for the first ride of a cross-line journey.
   useEffect(() => {
     if (!trip || sameLine) return;
 
@@ -123,24 +137,32 @@ export function useMetroRoute(
     }
   }, [trip, sameLine, isHoliday, fetchSchedule]);
 
+  // Build selected route.
   const legs = useMemo<RouteLeg[]>(() => {
     if (!hasSelection || !start || !end) {
       return NO_LEGS;
     }
 
+    // ==========================================
     // SAME-LINE JOURNEY
+    // ==========================================
     if (sameLine && sameLineId) {
       const lineStations = byLine.get(sameLineId);
 
       if (!lineStations) return NO_LEGS;
 
-      // Resolve both stations using the selected line's own records.
-      const from = lineStations.find(
-        (station) => station.id === start.id,
+      // Convert interchange IDs to the corresponding
+      // station IDs belonging to the selected line.
+      const from = resolveStationOnLine(
+        start,
+        sameLineId,
+        lineStations,
       );
 
-      const to = lineStations.find(
-        (station) => station.id === end.id,
+      const to = resolveStationOnLine(
+        end,
+        sameLineId,
+        lineStations,
       );
 
       if (!from || !to) return NO_LEGS;
@@ -162,7 +184,9 @@ export function useMetroRoute(
       ];
     }
 
-    // DIFFERENT-LINE JOURNEY
+    // ==========================================
+    // CROSS-LINE JOURNEY
+    // ==========================================
     if (!trip) return NO_LEGS;
 
     return rideSteps(trip.steps).flatMap((step) => {
@@ -170,14 +194,24 @@ export function useMetroRoute(
 
       if (!lineStations) return [];
 
-      // Find endpoints INSIDE the current line.
-      // Never resolve an interchange through the global byId map here.
-      const from = lineStations.find(
-        (station) => station.id === step.from,
+      // First resolve the original API endpoint.
+      const fromSource = byId.get(step.from);
+      const toSource = byId.get(step.to);
+
+      if (!fromSource || !toSource) return [];
+
+      // Resolve each endpoint against this ride's line.
+      // This handles different IDs for interchange stations.
+      const from = resolveStationOnLine(
+        fromSource,
+        step.line,
+        lineStations,
       );
 
-      const to = lineStations.find(
-        (station) => station.id === step.to,
+      const to = resolveStationOnLine(
+        toSource,
+        step.line,
+        lineStations,
       );
 
       if (!from || !to) return [];
@@ -205,10 +239,11 @@ export function useMetroRoute(
     start,
     end,
     byLine,
+    byId,
     trip,
   ]);
 
-  // Find the interchange between consecutive metro rides.
+  // Find transfer between consecutive rides.
   const transfer = useMemo<Transfer | null>(() => {
     if (sameLine || !trip) return null;
 
