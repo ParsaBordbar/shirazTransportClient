@@ -4,12 +4,12 @@ On-device speech recognition for voice trip input.
 
 ## What lives here
 
-| File | Size | In git? | Source |
-|---|---|---|---|
-| `tinyasr.wasm` | 886 KB | yes | `dkaraush/tinyasr` `web/tinyasr.wasm` (single-thread, SIMD128) |
-| `tinyasr-relaxed.wasm` | 881 KB | yes | same repo, `web/tinyasr-relaxed.wasm` (SIMD128 + Relaxed SIMD; preferred when the browser supports it) |
-| `silero_vad.onnx.gz` | 1.9 MB | **no** (fetched) | `TelegramMessenger/TinyASR` `models/silero_vad.onnx.gz` — Silero VAD, MIT |
-| `en-fa.tzf.gz` | 30 MB | **no** (fetched) | `TelegramMessenger/TinyASR` `models/en-fa.tzf.gz` — bilingual English/Persian pack |
+| File                   | Size   | In git?          | Source                                                                                                 |
+| ---------------------- | ------ | ---------------- | ------------------------------------------------------------------------------------------------------ |
+| `tinyasr.wasm`         | 886 KB | yes              | `dkaraush/tinyasr` `web/tinyasr.wasm` (single-thread, SIMD128)                                         |
+| `tinyasr-relaxed.wasm` | 881 KB | yes              | same repo, `web/tinyasr-relaxed.wasm` (SIMD128 + Relaxed SIMD; preferred when the browser supports it) |
+| `silero_vad.onnx.gz`   | 1.9 MB | **no** (fetched) | `TelegramMessenger/TinyASR` `models/silero_vad.onnx.gz` — Silero VAD, MIT                              |
+| `en-fa.tzf.gz`         | 30 MB  | **no** (fetched) | `TelegramMessenger/TinyASR` `models/en-fa.tzf.gz` — bilingual English/Persian pack                     |
 
 ## Pins (sha256)
 

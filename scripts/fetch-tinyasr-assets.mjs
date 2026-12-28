@@ -34,7 +34,11 @@ const ASSETS = [
 
 const force = process.argv.includes("--force");
 
-const exists = (p) => access(p).then(() => true, () => false);
+const exists = (p) =>
+  access(p).then(
+    () => true,
+    () => false,
+  );
 
 async function sha256(path) {
   const { createReadStream } = await import("node:fs");
