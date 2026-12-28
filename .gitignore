@@ -19,3 +19,6 @@
 # (the .wasm binaries ARE committed — see public/vendor/tinyasr/README.md)
 public/vendor/tinyasr/*.gz
 .spike/
+
+# Local Android store build (contains the signing keystore — never commit it)
+myket-android/
