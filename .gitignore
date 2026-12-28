@@ -14,3 +14,8 @@
 **.env.development
 **.env.production
 **.env.test
+
+# TinyASR model assets: fetched + hash-verified by scripts/fetch-tinyasr-assets.mjs
+# (the .wasm binaries ARE committed — see public/vendor/tinyasr/README.md)
+public/vendor/tinyasr/*.gz
+.spike/
