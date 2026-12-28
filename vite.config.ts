@@ -51,6 +51,21 @@ export default defineConfig({
 
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,jpg,woff2}"],
+        // The ~32 MB TinyASR model + wasm stay out of the precache (first
+        // paint stays small) but are runtime-cached, so the on-device voice
+        // input works offline after its first download.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin && url.pathname.startsWith("/vendor/tinyasr/"),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "tinyasr-assets-v1",
+              expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 180 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+        ],
       },
     }),
   ],
