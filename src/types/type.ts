@@ -112,6 +112,34 @@ export interface StationSearchResponse {
   results: StationSearchResult[];
 }
 
+// --- Bus ---------------------------------------------------------------
+// Mirrors the backend's BusStopInfo (see /bus/stops in the API docs): a
+// BusStopRecord plus the route numbers calling there. lat/lon are present
+// only when the stop has been matched to OpenStreetMap (~60% of them);
+// unlocated stops are still listed, just never shown on a map.
+
+export interface BusStop {
+  id: string;
+  name: string;
+  aliases?: string[];
+  lat?: number;
+  lon?: number;
+  coord_match?: string;
+  osm_node_id?: number;
+  /** The metro station this stop stands at, when it does (station ID). */
+  metro_station_id?: string;
+  /** Route numbers (strings: "1", "27b", …) serving this stop. */
+  routes?: string[];
+}
+
+export interface BusStopsResponse {
+  query?: string;
+  count: number;
+  stops: BusStop[];
+}
+
+export type TransportMode = "metro" | "bus";
+
 export type Point = [number, number];
 export interface SelectorProps {
   label?: string;

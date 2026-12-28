@@ -4,16 +4,30 @@ import { useSearchParams } from "react-router-dom";
 import StationSearchBar from "../components/stations/StationSearchBar";
 import StationsPageHeader from "../components/stations/StationsPageHeader";
 import StationsGrid from "../components/stations/StationsGrid";
+import BusStopsGrid from "../components/stations/BusStopsGrid";
 import StationsEmptyState from "../components/stations/StationsEmptyState";
+import TransportModeTabs from "../components/stations/TransportModeTabs";
 import { StationsGridSkeleton } from "../components/Skeleton";
 import useGetStations from "../hooks/useGetStations";
 import useSearchStations from "../hooks/useSearchStations";
+import useGetBusStops from "../hooks/useGetBusStops";
+import useSearchBusStops from "../hooks/useSearchBusStops";
 import { useDebouncedValue } from "../hooks/useDebouncedValue";
+import type { TransportMode } from "../types/type";
+
+const SEARCH_PLACEHOLDER = {
+  metro: "جستجوی ایستگاه، مسیر و محله‌های اطراف...",
+  bus: "جستجوی ایستگاه اتوبوس...",
+} as const;
 
 export default function StationsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const query = searchParams.get("q") ?? "";
+  // The URL is the single source of truth for the mode too, so a bus link
+  // (?mode=bus) lands straight on the bus list.
+  const mode: TransportMode =
+    searchParams.get("mode") === "bus" ? "bus" : "metro";
 
   const [search, setSearch] = useState(query);
 
@@ -31,9 +45,27 @@ export default function StationsPage() {
     fetchSearchStation,
   } = useSearchStations();
 
+  const {
+    data: busStops = [],
+    loading: busStopsLoading,
+    fetchBusStops,
+  } = useGetBusStops();
+
+  const {
+    data: busSearchResults = [],
+    loading: busSearchLoading,
+    fetchSearchBusStop,
+  } = useSearchBusStops();
+
   useEffect(() => {
     fetchStations();
   }, [fetchStations]);
+
+  // Bus data is bigger and metro stays the default, so it is only fetched
+  // once the tab is actually opened (cached afterwards, like stations).
+  useEffect(() => {
+    if (mode === "bus") fetchBusStops();
+  }, [mode, fetchBusStops]);
 
   useEffect(() => {
     const trimmed = debouncedSearch.trim();
@@ -42,7 +74,17 @@ export default function StationsPage() {
 
     if (trimmed === currentQuery) return;
 
-    setSearchParams(trimmed ? { q: trimmed } : {}, { replace: true });
+    setSearchParams(
+      (prev) => {
+        const params = new URLSearchParams(prev);
+
+        if (trimmed) params.set("q", trimmed);
+        else params.delete("q");
+
+        return params;
+      },
+      { replace: true },
+    );
   }, [debouncedSearch, searchParams, setSearchParams]);
 
   useEffect(() => {
@@ -56,18 +98,48 @@ export default function StationsPage() {
 
     if (!trimmed) return;
 
-    fetchSearchStation(trimmed);
-  }, [debouncedSearch, fetchSearchStation]);
+    if (mode === "bus") fetchSearchBusStop(trimmed);
+    else fetchSearchStation(trimmed);
+  }, [debouncedSearch, mode, fetchSearchStation, fetchSearchBusStop]);
 
   const handleSearchChange = useCallback((value: string) => {
     setSearch(value);
   }, []);
 
+  const handleModeChange = useCallback(
+    (next: TransportMode) => {
+      if (next === mode) return;
+
+      setSearchParams(
+        (prev) => {
+          const params = new URLSearchParams(prev);
+
+          if (next === "bus") params.set("mode", "bus");
+          else params.delete("mode");
+
+          return params;
+        },
+        { replace: true },
+      );
+    },
+    [mode, setSearchParams],
+  );
+
   const isSearching = Boolean(debouncedSearch.trim());
 
-  const displayedStations = isSearching ? searchResults : stations;
+  const metroList = isSearching ? searchResults : stations;
+  const busList = isSearching ? busSearchResults : busStops;
 
-  const loading = isSearching ? searchLoading : stationsLoading;
+  const displayed = mode === "bus" ? busList : metroList;
+
+  const loading =
+    mode === "bus"
+      ? isSearching
+        ? busSearchLoading
+        : busStopsLoading
+      : isSearching
+        ? searchLoading
+        : stationsLoading;
 
   return (
     <Box
@@ -107,18 +179,25 @@ export default function StationsPage() {
           },
         }}
       >
-        <StationsPageHeader />
+        <StationsPageHeader mode={mode} />
+
+        <TransportModeTabs mode={mode} onChange={handleModeChange} />
 
         <StationSearchBar
           value={search}
           onChange={handleSearchChange}
           loading={loading}
+          placeholder={SEARCH_PLACEHOLDER[mode]}
         />
 
-        {loading && displayedStations.length === 0 ? (
+        {loading && displayed.length === 0 ? (
           <StationsGridSkeleton />
-        ) : displayedStations.length > 0 ? (
-          <StationsGrid stations={displayedStations} />
+        ) : displayed.length > 0 ? (
+          mode === "bus" ? (
+            <BusStopsGrid stops={busList} />
+          ) : (
+            <StationsGrid stations={metroList} />
+          )
         ) : (
           <StationsEmptyState />
         )}

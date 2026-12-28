@@ -7,17 +7,19 @@ interface StationSearchBarProps {
   value: string;
   onChange: (value: string) => void;
   loading?: boolean;
+  placeholder?: string;
 }
 
 export default function StationSearchBar({
   value,
   onChange,
   loading = false,
+  placeholder = "جستجوی ایستگاه، مسیر و محله‌های اطراف...",
 }: StationSearchBarProps) {
   return (
     <TextField
       fullWidth
-      placeholder="جستجوی ایستگاه، مسیر و محله‌های اطراف..."
+      placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.target.value)}
       slotProps={{
