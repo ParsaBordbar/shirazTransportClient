@@ -1,6 +1,8 @@
 import { memo } from "react";
-import { Bus, LocateFixed, Loader2, SquareM } from "lucide-react";
+import { Bus, LocateFixed, Loader2, SquareM, X } from "lucide-react";
 import Tooltips from "../Tooltips";
+import { busRouteColor } from "../../constants/busRouteColors";
+import { toPersianDigits } from "../../utils/toPersianDigits";
 import type { GeolocationStatus } from "../../hooks/useGeolocation";
 import type { MapNetworkLayer } from "../../types/type";
 
@@ -84,18 +86,22 @@ interface MapCornerControlsProps {
   onLayerChange: (layer: MapNetworkLayer) => void;
   geolocationStatus: GeolocationStatus;
   onLocate: () => void;
+  selectedRouteId: string | null;
+  onClearRoute: () => void;
 }
 
 /**
- * Fixed bottom-right map corner: the network layer switch and the locate
- * button. The HUD stays metro-first; these swap the base network layer and
- * answer "what is near me".
+ * Fixed bottom-right map corner: the network layer switch, the isolated
+ * route chip and the locate button. The HUD stays metro-first; these swap
+ * the base network layer and answer "what is near me".
  */
 function MapCornerControls({
   layer,
   onLayerChange,
   geolocationStatus,
   onLocate,
+  selectedRouteId,
+  onClearRoute,
 }: MapCornerControlsProps) {
   return (
     <div
@@ -103,6 +109,22 @@ function MapCornerControls({
         bottom-4 right-4
         max-[600px]:bottom-7 max-[600px]:right-3"
     >
+      {selectedRouteId && (
+        <button
+          type="button"
+          onClick={onClearRoute}
+          aria-label={`نمایش همه خطوط اتوبوس (خط ${selectedRouteId} انتخاب شده)`}
+          className="glass flex cursor-pointer items-center gap-1.5 rounded-full border-none! px-3 py-1.5 text-xs font-semibold text-black transition-all dark:text-white hover:!bg-black/5 dark:hover:!bg-white/10 active:scale-95"
+        >
+          <span
+            aria-hidden="true"
+            className="size-2.5 rounded-full"
+            style={{ background: busRouteColor(selectedRouteId) }}
+          />
+          {`خط ${toPersianDigits(selectedRouteId)}`}
+          <X className="size-3" />
+        </button>
+      )}
       <LocateButton status={geolocationStatus} onClick={onLocate} />
       <MapLayerToggle value={layer} onChange={onLayerChange} />
     </div>

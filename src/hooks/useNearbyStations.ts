@@ -13,7 +13,10 @@ import type {
 // Walking reach for the bus list: stops further out are pointless when the
 // point is "what can I catch from here".
 const BUS_RADIUS_METERS = 1200;
-const RESULT_LIMIT = 4;
+// The nearby view replaces the full network on the map, so the lists feed
+// both the HUD card and the markers — a few more than the card alone needs.
+const METRO_LIMIT = 5;
+const BUS_LIMIT = 6;
 
 // Metro stations and bus stops nearest to a point, in parallel — both ranked
 // nearest-first by the backend with walking minutes at 80 m/min.
@@ -35,7 +38,7 @@ const useNearbyStations = () => {
       try {
         const [metroRes, busRes] = await Promise.all([
           apiClient.get<NearbyStationsResponse>("/stations/nearby", {
-            params: { lat: loc.lat, lon: loc.lon, limit: RESULT_LIMIT },
+            params: { lat: loc.lat, lon: loc.lon, limit: METRO_LIMIT },
             signal,
           }),
           apiClient.get<NearbyBusStopsResponse>("/bus/stops/nearby", {
@@ -43,7 +46,7 @@ const useNearbyStations = () => {
               lat: loc.lat,
               lon: loc.lon,
               radius: BUS_RADIUS_METERS,
-              limit: RESULT_LIMIT,
+              limit: BUS_LIMIT,
             },
             signal,
           }),

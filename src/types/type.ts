@@ -138,6 +138,30 @@ export interface BusStopsResponse {
   stops: BusStop[];
 }
 
+// One bus route: its ordered stop list. lat/lon only on stops OpenStreetMap
+// has located (~60%); unlocated stops are still listed, just never mapped.
+export interface BusRouteStop {
+  order: number;
+  stop_id: string;
+  name: string;
+  lat?: number;
+  lon?: number;
+  metro_station_id?: string;
+}
+
+export interface BusRoute {
+  id: string;
+  code: string;
+  name: string;
+  name_en: string;
+  from: string;
+  to: string;
+  source?: string;
+  stop_count: number;
+  stops: BusRouteStop[];
+  metro_stations?: string[];
+}
+
 export type TransportMode = "metro" | "bus";
 
 // --- Map network layer + geolocation ------------------------------------
