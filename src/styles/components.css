@@ -210,6 +210,52 @@
   transform: scale(calc(var(--marker-scale) * 1.2));
 }
 
+.user-location-wrapper {
+  background: none;
+  border: none;
+}
+
+.user-location-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3b82f6;
+  border: 3px solid #ffffff;
+  box-shadow:
+    0 0 0 2px rgba(59, 130, 246, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.4);
+  box-sizing: border-box;
+  animation: user-location-pulse 2s ease-out infinite;
+}
+
+@keyframes user-location-pulse {
+  0% {
+    box-shadow:
+      0 0 0 2px rgba(59, 130, 246, 0.35),
+      0 2px 6px rgba(0, 0, 0, 0.4),
+      0 0 0 0 rgba(59, 130, 246, 0.5);
+  }
+  70% {
+    box-shadow:
+      0 0 0 2px rgba(59, 130, 246, 0.35),
+      0 2px 6px rgba(0, 0, 0, 0.4),
+      0 0 0 14px rgba(59, 130, 246, 0);
+  }
+  100% {
+    box-shadow:
+      0 0 0 2px rgba(59, 130, 246, 0.35),
+      0 2px 6px rgba(0, 0, 0, 0.4),
+      0 0 0 0 rgba(59, 130, 246, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-location-dot {
+    animation: none;
+  }
+}
+
 .hud-marker {
   position: relative;
   width: 40px;

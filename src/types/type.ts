@@ -140,6 +140,64 @@ export interface BusStopsResponse {
 
 export type TransportMode = "metro" | "bus";
 
+// --- Map network layer + geolocation ------------------------------------
+
+export type MapNetworkLayer = "metro" | "bus";
+
+/** Loosely typed GeoJSON: the backend controls the feature properties. */
+export interface GeoJSONFeature {
+  type: "Feature";
+  id?: string | number;
+  geometry: { type: string; coordinates: unknown };
+  properties?: Record<string, unknown>;
+}
+
+export interface GeoJSONFeatureCollection {
+  type: "FeatureCollection";
+  features: GeoJSONFeature[];
+}
+
+export interface UserLocation {
+  lat: number;
+  lon: number;
+  /** Accuracy radius in metres from the Geolocation API. */
+  accuracy: number;
+}
+
+// Mirrors the backend's NearbyStation / BusNearbyStop: distance, walking
+// time (80 m/min), bearing and compass point from the query coordinates.
+export interface NearbyStationResult {
+  station: Station;
+  distance_meters: number;
+  walking_minutes: number;
+  bearing_degrees: number;
+  compass_direction: string;
+}
+
+export interface NearbyStationsResponse {
+  lat: number;
+  lon: number;
+  radius_meters: number;
+  count: number;
+  stations: NearbyStationResult[];
+}
+
+export interface NearbyBusStopResult {
+  stop: BusStop;
+  distance_meters: number;
+  walking_minutes: number;
+  bearing_degrees: number;
+  compass_direction: string;
+}
+
+export interface NearbyBusStopsResponse {
+  lat: number;
+  lon: number;
+  radius_meters: number;
+  count: number;
+  stops: NearbyBusStopResult[];
+}
+
 export type Point = [number, number];
 export interface SelectorProps {
   label?: string;

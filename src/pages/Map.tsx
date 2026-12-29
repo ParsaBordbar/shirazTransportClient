@@ -38,10 +38,22 @@ import type { VectorStyleId } from "../components/themes/theme.types";
 import { isStationOpen, stationToLatLng } from "../utils/station";
 import { useTodayCalendar } from "../hooks/useTodayCalendar";
 import TodayCalendarCard from "../components/map/TodayCalendarCard";
+import useGetBusGeoJSON from "../hooks/useGetBusGeoJSON";
+import { useGeolocation } from "../hooks/useGeolocation";
+import useNearbyStations from "../hooks/useNearbyStations";
+import MapCornerControls from "../components/map/MapCornerControls";
+import BusNetworkLayer from "../components/map/BusNetworkLayer";
+import UserLocationMarker from "../components/map/UserLocationMarker";
+import NearbyStationsCard from "../components/map/NearbyStationsCard";
 import useAddHistory from "../hooks/useAddHistory";
 import { getCookie, HISTORY_TOKEN_COOKIE } from "../utils/cookie";
 import useCreateHistoryToken from "../hooks/useCreateHistoryToken";
 import { useIsMobile } from "../hooks/useIsMobile";
+import type {
+  GeoJSONFeatureCollection,
+  MapNetworkLayer,
+  UserLocation,
+} from "../types/type";
 
 const SHIRAZ_CENTER: LatLngExpression = [29.5918, 52.5837];
 const DEFAULT_FOCUS_POSITION: LatLngExpression = [29.6248, 52.5397];
@@ -93,6 +105,9 @@ interface ThemeMapContentProps {
   busPath: LatLngExpression[] | null;
   transfer: Transfer | null;
   scheduleData: ScheduleResponse | null;
+  networkLayer: MapNetworkLayer;
+  busGeo: GeoJSONFeatureCollection | null;
+  userLocation: UserLocation | null;
 }
 
 const ThemeMapContent = memo(function ThemeMapContent({
@@ -112,6 +127,9 @@ const ThemeMapContent = memo(function ThemeMapContent({
   busPath,
   transfer,
   scheduleData,
+  networkLayer,
+  busGeo,
+  userLocation,
 }: ThemeMapContentProps) {
   const { theme } = useThemeApp();
   const { route } = THEMES[theme].colors;
@@ -131,6 +149,16 @@ const ThemeMapContent = memo(function ThemeMapContent({
         (station) => !station.interchange_with?.includes(PRIMARY_LINE),
       ),
     [secondaryStations],
+  );
+
+  // In bus mode the metro network lines and the all-station markers make way
+  // for the bus network — except the trip's own anchors, which stay put.
+  const tripAnchors = useMemo(
+    () =>
+      [...primaryStations, ...secondaryStations].filter(
+        (station) => station.id === startId || station.id === endId,
+      ),
+    [primaryStations, secondaryStations, startId, endId],
   );
 
   return (
@@ -161,19 +189,25 @@ const ThemeMapContent = memo(function ThemeMapContent({
         position={focusPosition}
       />
 
-      <LinePath
-        key={`line2-${secondaryColor}`}
-        stations={secondaryStations}
-        color={secondaryColor}
-        halo
-        patternWhenColorBlind
-      />
+      {networkLayer === "metro" ? (
+        <>
+          <LinePath
+            key={`line2-${secondaryColor}`}
+            stations={secondaryStations}
+            color={secondaryColor}
+            halo
+            patternWhenColorBlind
+          />
 
-      <LinePath
-        key={`line1-${primaryColor}`}
-        stations={primaryStations}
-        color={primaryColor}
-      />
+          <LinePath
+            key={`line1-${primaryColor}`}
+            stations={primaryStations}
+            color={primaryColor}
+          />
+        </>
+      ) : (
+        busGeo && <BusNetworkLayer data={busGeo} />
+      )}
 
       <RouteLines
         legs={legs}
@@ -182,23 +216,38 @@ const ThemeMapContent = memo(function ThemeMapContent({
         transfer={transfer}
       />
 
-      <StationMarkers
-        stations={secondaryMarkers}
-        startId={startId}
-        endId={endId}
-        onSetStart={onSetStart}
-        onSetEnd={onSetEnd}
-        defaultIcon={secondaryIcon}
-        showLine
-      />
+      {networkLayer === "metro" ? (
+        <>
+          <StationMarkers
+            stations={secondaryMarkers}
+            startId={startId}
+            endId={endId}
+            onSetStart={onSetStart}
+            onSetEnd={onSetEnd}
+            defaultIcon={secondaryIcon}
+            showLine
+          />
 
-      <StationMarkers
-        stations={primaryStations}
-        startId={startId}
-        endId={endId}
-        onSetStart={onSetStart}
-        onSetEnd={onSetEnd}
-      />
+          <StationMarkers
+            stations={primaryStations}
+            startId={startId}
+            endId={endId}
+            onSetStart={onSetStart}
+            onSetEnd={onSetEnd}
+          />
+        </>
+      ) : (
+        <StationMarkers
+          stations={tripAnchors}
+          startId={startId}
+          endId={endId}
+          onSetStart={onSetStart}
+          onSetEnd={onSetEnd}
+          showLine
+        />
+      )}
+
+      {userLocation && <UserLocationMarker location={userLocation} />}
     </Fragment>
   );
 });
@@ -341,6 +390,68 @@ export default function MetroMap() {
 
   const [focusPosition, setFocusPosition] = useState<LatLngExpression>(
     DEFAULT_FOCUS_POSITION,
+  );
+
+  // --- Map corner controls: network layer + "what is near me" ------------
+  const [networkLayer, setNetworkLayer] = useState<MapNetworkLayer>("metro");
+  const [nearbyOpen, setNearbyOpen] = useState(false);
+
+  const { fetchBusGeoJSON, data: busGeo } = useGetBusGeoJSON();
+  const {
+    status: geoStatus,
+    location: userLocation,
+    locate,
+  } = useGeolocation();
+  const {
+    metro: nearbyMetro,
+    bus: nearbyBus,
+    loading: nearbyLoading,
+    fetchNearby,
+    clear: clearNearby,
+  } = useNearbyStations();
+
+  // The bus network is big and metro stays the default: fetch it on the
+  // first switch only (cached afterwards, like the station data).
+  useEffect(() => {
+    if (networkLayer === "bus") void fetchBusGeoJSON();
+  }, [networkLayer, fetchBusGeoJSON]);
+
+  const handleLocate = useCallback(async () => {
+    const loc = await locate();
+
+    if (!loc) return;
+
+    setNearbyOpen(true);
+    void fetchNearby(loc);
+  }, [locate, fetchNearby]);
+
+  const handleLocateStation = useCallback(
+    (station: Station) => setFocusPosition(stationToLatLng(station)),
+    [],
+  );
+
+  const handleNearbyClose = useCallback(() => {
+    setNearbyOpen(false);
+    clearNearby();
+  }, [clearNearby]);
+
+  const nearbyCard = useMemo(
+    () => (
+      <NearbyStationsCard
+        metro={nearbyMetro}
+        bus={nearbyBus}
+        loading={nearbyLoading}
+        onClose={handleNearbyClose}
+        onLocateStation={handleLocateStation}
+      />
+    ),
+    [
+      nearbyMetro,
+      nearbyBus,
+      nearbyLoading,
+      handleNearbyClose,
+      handleLocateStation,
+    ],
   );
 
   const navigate = useNavigate();
@@ -575,9 +686,19 @@ export default function MetroMap() {
                 isLoading={isLoadingClandarToday}
               />
             </div>
+            {nearbyOpen && <div className="w-full">{nearbyCard}</div>}
           </div>
         )}
       </div>
+
+      {!loading && (
+        <MapCornerControls
+          layer={networkLayer}
+          onLayerChange={setNetworkLayer}
+          geolocationStatus={geoStatus}
+          onLocate={handleLocate}
+        />
+      )}
 
       {!loading && <GuideLines />}
 
@@ -593,6 +714,9 @@ export default function MetroMap() {
         busPath={busPath}
         transfer={transfer}
         scheduleData={scheduleData}
+        networkLayer={networkLayer}
+        busGeo={busGeo}
+        userLocation={userLocation}
       />
     </>
   );
