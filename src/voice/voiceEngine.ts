@@ -14,7 +14,7 @@ const humanizeError = (message: string): string => {
   if (m.includes("notallowed") || m.includes("permission"))
     return "دسترسی به میکروفون داده نشد؛ از تنظیمات مرورگر اجازه دهید و دوباره تلاش کنید.";
   if (m.includes("notfound")) return "میکروفونی روی این دستگاه پیدا نشد.";
-  if (m.includes("http 404"))
+  if (m.includes("http 404") || m.includes("unexpected html"))
     return "فایل مدل صوتی روی سرور یافت نشد؛ بعداً دوباره تلاش کنید.";
   if (m.includes("network") || m.includes("failed to fetch"))
     return "دانلود مدل صوتی ناموفق بود؛ اتصال اینترنت را بررسی کنید.";

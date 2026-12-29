@@ -107,7 +107,15 @@ async function fetchAsset(
   name: string,
   onProgress?: (done: number, total: number) => void,
 ): Promise<ArrayBuffer> {
-  const res = await fetch(BASE + name);
+  // Older deployments returned the SPA shell for missing binaries. Use a
+  // separate cache key only on affected devices to preserve offline use.
+  const isHtml = (response: Response) =>
+    response.headers.get("content-type")?.includes("text/html");
+  let res = await fetch(BASE + name);
+  if (res.ok && isHtml(res)) {
+    res = await fetch(BASE + name + "?recovery=1");
+    if (res.ok && isHtml(res)) throw new Error(`${name}: unexpected HTML`);
+  }
   if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
   if (!res.body || !onProgress) return res.arrayBuffer();
 
