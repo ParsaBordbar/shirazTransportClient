@@ -3,18 +3,25 @@ import type { UserLocation } from "../types/type";
 
 export type GeolocationStatus = "idle" | "locating" | "ready" | "error";
 
+// enableHighAccuracy wants GPS; desktop Safari has been seen timing out
+// waiting for it (no GPS there), so a timeout retries without it.
 const GEO_OPTIONS: PositionOptions = {
   enableHighAccuracy: true,
-  timeout: 10_000,
+  timeout: 15_000,
+  maximumAge: 30_000,
+};
+const GEO_OPTIONS_LOW_ACCURACY: PositionOptions = {
+  enableHighAccuracy: false,
+  timeout: 20_000,
   maximumAge: 30_000,
 };
 
 const messageFor = (err: GeolocationPositionError): string => {
   switch (err.code) {
     case err.PERMISSION_DENIED:
-      return "دسترسی به موقعیت داده نشد؛ از تنظیمات مرورگر اجازه دهید.";
+      return "دسترسی به موقعیت داده نشد. روی مک، از «تنظیمات سیستم ← حریم خصوصی و امنیت ← خدمات مکانی» مرورگر را روشن کنید و برای این سایت اجازه دهید.";
     case err.POSITION_UNAVAILABLE:
-      return "موقعیت شما در دسترس نیست.";
+      return "موقعیت شما در دسترس نیست؛ ممکن است خدمات مکانی مک روشن نباشد.";
     case err.TIMEOUT:
       return "یافتن موقعیت بیش از حد طول کشید؛ دوباره تلاش کنید.";
     default:
@@ -22,9 +29,6 @@ const messageFor = (err: GeolocationPositionError): string => {
   }
 };
 
-// One-shot geolocation: resolves with the position or null after surfacing a
-// Persian error. The app is an HTTPS PWA, so the API is available; it just
-// needs the user's permission.
 export const useGeolocation = () => {
   const [status, setStatus] = useState<GeolocationStatus>("idle");
   const [location, setLocation] = useState<UserLocation | null>(null);
@@ -37,29 +41,52 @@ export const useGeolocation = () => {
       return Promise.resolve(null);
     }
 
+    // Opening the dev server over the LAN (http://192.168.x.x) is not a
+    // secure context: the browsers deny geolocation there with the same
+    // "permission denied" error as a real refusal — say so plainly.
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      setError(
+        "موقعیت‌یابی فقط روی HTTPS یا localhost کار می‌کند؛ آدرس امن را باز کنید.",
+      );
+      setStatus("error");
+      return Promise.resolve(null);
+    }
+
     setStatus("locating");
     setError(null);
 
     return new Promise((resolve) => {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const loc: UserLocation = {
-            lat: pos.coords.latitude,
-            lon: pos.coords.longitude,
-            accuracy: pos.coords.accuracy,
-          };
+      let retried = false;
 
-          setLocation(loc);
-          setStatus("ready");
-          resolve(loc);
-        },
-        (err) => {
-          setError(messageFor(err));
-          setStatus("error");
-          resolve(null);
-        },
-        GEO_OPTIONS,
-      );
+      const run = (options: PositionOptions) => {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const loc: UserLocation = {
+              lat: pos.coords.latitude,
+              lon: pos.coords.longitude,
+              accuracy: pos.coords.accuracy,
+            };
+
+            setLocation(loc);
+            setStatus("ready");
+            resolve(loc);
+          },
+          (err) => {
+            if (err.code === err.TIMEOUT && !retried) {
+              retried = true;
+              run(GEO_OPTIONS_LOW_ACCURACY);
+              return;
+            }
+
+            setError(messageFor(err));
+            setStatus("error");
+            resolve(null);
+          },
+          options,
+        );
+      };
+
+      run(GEO_OPTIONS);
     });
   }, []);
 

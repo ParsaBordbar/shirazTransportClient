@@ -438,12 +438,14 @@ export default function MetroMap() {
   const {
     status: geoStatus,
     location: userLocation,
+    error: geoError,
     locate,
   } = useGeolocation();
   const {
     metro: nearbyMetro,
     bus: nearbyBus,
     loading: nearbyLoading,
+    error: nearbyError,
     fetchNearby,
     clear: clearNearby,
   } = useNearbyStations();
@@ -508,16 +510,22 @@ export default function MetroMap() {
         metro={nearbyMetro}
         bus={nearbyBus}
         loading={nearbyLoading}
+        geoError={geoError}
+        nearbyError={nearbyError}
         onClose={handleNearbyClose}
         onLocateStation={handleLocateStation}
+        onRetry={handleLocate}
       />
     ),
     [
       nearbyMetro,
       nearbyBus,
       nearbyLoading,
+      geoError,
+      nearbyError,
       handleNearbyClose,
       handleLocateStation,
+      handleLocate,
     ],
   );
 
@@ -753,7 +761,9 @@ export default function MetroMap() {
                 isLoading={isLoadingClandarToday}
               />
             </div>
-            {nearbyOpen && <div className="w-full">{nearbyCard}</div>}
+            {((nearbyOpen && userLocation) || geoError) && (
+              <div className="w-full">{nearbyCard}</div>
+            )}
           </div>
         )}
       </div>
