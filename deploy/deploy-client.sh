@@ -41,6 +41,11 @@ echo "├── Using $(grep '^VITE_API_BASE_URL=' .env || echo 'VITE_API_BASE_U
 echo "├── Installing deps ($INSTALL_CMD)..."
 HUSKY=0 $INSTALL_CMD
 
+# The voice model + VAD are not in git (gitignored, ~32 MB); fetch and
+# sha256-verify them or the built app's voice download 404s in production.
+echo "├── Fetching TinyASR voice assets..."
+node scripts/fetch-tinyasr-assets.mjs
+
 echo "├── Building..."
 $RUN_CMD build
 [ -f dist/index.html ] || { echo "└── ❌ build produced no dist/index.html"; exit 1; }

@@ -44,6 +44,11 @@ jobs:
         env:
           HUSKY: "0"
 
+      # TinyASR voice model + VAD are not in git (gitignored, ~32 MB);
+      # fetch and sha256-verify before the build, or the Pages mirror's
+      # voice download 404s.
+      - run: node scripts/fetch-tinyasr-assets.mjs
+
       - run: npm run build
 
       # GitHub Pages has no SPA fallback: unknown paths serve 404.html, so make
