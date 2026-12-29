@@ -3,6 +3,9 @@
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "target": "ES2023",
     "lib": ["ES2023"],
+    // vite.config.ts runs in Node; workbox/esbuild d.ts reference the global
+    // URL, which needs @types/node (esbuild declares an empty URL interface).
+    "types": ["node"],
     "module": "ESNext",
     "skipLibCheck": true,
     "resolveJsonModule": true,
