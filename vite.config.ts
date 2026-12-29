@@ -63,7 +63,10 @@ export default defineConfig({
               sameOrigin && url.pathname.startsWith("/vendor/tinyasr/"),
             handler: "CacheFirst",
             options: {
-              cacheName: "tinyasr-assets-v1",
+              // v2: v1 got poisoned on devices that downloaded before the
+              // model files existed on the server (SPA-fallback HTML 200s).
+              // Bump on every model/runtime asset change.
+              cacheName: "tinyasr-assets-v2",
               expiration: { maxEntries: 8, maxAgeSeconds: 60 * 60 * 24 * 180 },
               cacheableResponse: { statuses: [200] },
             },
