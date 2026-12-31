@@ -8,12 +8,18 @@ const StationsPage = lazy(() => import("./pages/Stations"));
 
 function App() {
   const location = useLocation();
+  // Keep the map mounted while its /trip/... URL changes so selecting stops
+  // doesn't reload the map and drop partially picked points.
+  const pageKey = location.pathname.startsWith("/stations")
+    ? "stations"
+    : "map";
 
   return (
     <Suspense fallback={<RouteFallback />}>
-      <div key={location.pathname} className="page-transition">
+      <div key={pageKey} className="page-transition">
         <Routes location={location}>
           <Route path="/" element={<Map />} />
+          <Route path="/trip/bus/:startId/:endId" element={<Map />} />
           <Route path="/trip/:startId/:endId" element={<Map />} />
           <Route path="/stations" element={<StationsPage />} />
           {/* <Route path="/settings" element={<SettingsPage />} /> */}

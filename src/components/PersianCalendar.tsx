@@ -250,7 +250,7 @@ export default function PersianCalendar({
           type="button"
           onClick={goPrevYear}
           aria-label="سال قبل"
-          className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
+          className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
         >
           <DoubleChevron direction="right" />
         </button>
@@ -258,7 +258,7 @@ export default function PersianCalendar({
           type="button"
           onClick={goPrevMonth}
           aria-label="ماه قبل"
-          className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
+          className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
         >
           <Chevron direction="right" />
         </button>
@@ -277,7 +277,7 @@ export default function PersianCalendar({
           type="button"
           onClick={goNextMonth}
           aria-label="ماه بعد"
-          className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
+          className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
         >
           <Chevron direction="left" />
         </button>
@@ -285,7 +285,7 @@ export default function PersianCalendar({
           type="button"
           onClick={goNextYear}
           aria-label="سال بعد"
-          className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
+          className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 active:scale-95 dark:text-gray-400 glass-surface"
         >
           <DoubleChevron direction="left" />
         </button>
@@ -382,7 +382,7 @@ export default function PersianCalendar({
         <button
           type="button"
           onClick={handleGoToToday}
-          className="rounded-md cursor-pointer px-2 py-1 hover:bg-gray-100 glass-surface"
+          className="rounded-md cursor-pointer px-3 py-2 hover:bg-gray-100 glass-surface"
         >
           بازگشت به امروز
         </button>

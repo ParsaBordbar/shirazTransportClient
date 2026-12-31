@@ -28,17 +28,29 @@ export const createLineDot = (color: string) =>
     iconAnchor: [11, 11],
   });
 
-export const transferIcon = new DivIcon({
-  className: "transfer-marker-wrapper",
-  html: `<span class="transfer-marker" aria-hidden="true">
-           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-             <path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-             <path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
-           </svg>
-         </span>`,
-  iconSize: [30, 30],
-  iconAnchor: [15, 15],
-});
+export const createTransferIcon = (fromColor?: string, toColor?: string) => {
+  const colors =
+    fromColor && toColor
+      ? ` style="--transfer-from:${fromColor};--transfer-to:${toColor}"`
+      : "";
+
+  return new DivIcon({
+    className: "transfer-marker-wrapper",
+    html: `<span class="transfer-marker" aria-hidden="true"${colors}>
+             <span class="transfer-marker__halo"></span>
+             <span class="transfer-marker__badge">
+               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                 <path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                 <path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+               </svg>
+             </span>
+           </span>`,
+    iconSize: [38, 38],
+    iconAnchor: [19, 19],
+  });
+};
+
+export const transferIcon = createTransferIcon();
 
 export const icons = {
   default: stationDot,

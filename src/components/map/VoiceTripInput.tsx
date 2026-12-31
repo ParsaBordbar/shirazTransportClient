@@ -35,7 +35,7 @@ function VoiceTripButton({ status, supported, onClick }: VoiceTripButtonProps) {
         disabled={!supported || (busy && !listening)}
         aria-label={listening ? STOP_LABEL : START_LABEL}
         aria-pressed={listening}
-        className={`rounded-full border-none! glass-surface p-2 transition-all ${
+        className={`rounded-full border-none! glass-surface p-1 transition-all ${
           listening
             ? "cursor-pointer !bg-red-500/25 animate-pulse"
             : busy
@@ -99,10 +99,10 @@ function VoiceStatusStrip({ state, message, onCancel }: VoiceStatusStripProps) {
       role="status"
       aria-live="polite"
       dir="rtl"
-      className="glass w-full rounded-2xl px-3 py-2 flex flex-row-reverse items-center justify-between gap-2"
+      className="glass-surface w-full rounded-xl px-2.5 py-1.5 flex flex-row-reverse items-center justify-between gap-2"
     >
       <div className="flex-1 min-w-0">
-        <p className="text-xs sm:text-sm font-semibold text-black dark:text-white text-right">
+        <p className="text-xs font-semibold text-black dark:text-white text-right">
           {headline}
         </p>
         {listening && (
@@ -119,7 +119,7 @@ function VoiceStatusStrip({ state, message, onCancel }: VoiceStatusStripProps) {
           type="button"
           onClick={onCancel}
           aria-label="انصراف از ورود صوتی"
-          className="shrink-0 cursor-pointer rounded-full glass-surface border-none! p-1.5"
+          className="shrink-0 cursor-pointer rounded-full glass-surface border-none! p-1"
         >
           <X className="size-3.5 dark:!text-white !text-black" />
         </button>

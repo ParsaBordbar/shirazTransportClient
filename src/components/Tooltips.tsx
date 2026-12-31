@@ -1,11 +1,15 @@
 import { type ReactElement } from "react";
-import Tooltip from "@mui/material/Tooltip";
+import Tooltip, { type TooltipProps } from "@mui/material/Tooltip";
+
+type GlassProps = Omit<TooltipProps, "children" | "slotProps" | "arrow"> & {
+  children: ReactElement;
+};
 
 const Tooltips = {
-  Glass: ({ title, children }: { title: string; children: ReactElement }) => {
+  Glass: ({ children, ...props }: GlassProps) => {
     return (
       <Tooltip
-        title={title}
+        {...props}
         arrow
         slotProps={{
           tooltip: {

@@ -92,6 +92,7 @@
 
 [data-contrast="high"] .glass,
 [data-contrast="high"] .glass-surface,
+[data-contrast="high"] .glass,
 [data-contrast="high"] .station-popup .leaflet-popup-content-wrapper,
 [data-contrast="high"] .leaflet-tooltip.station-tooltip,
 [data-contrast="high"] .MuiPaper-root {
@@ -174,6 +175,10 @@
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
   }
 
+  [data-one-hand]:not([data-one-hand="off"]) .utility-dock {
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
   [data-one-hand="right"] .bottom-nav {
     left: auto;
     right: 1.2rem;
@@ -184,6 +189,16 @@
     left: 1.2rem;
     right: auto;
     justify-content: flex-start;
+  }
+
+  [data-one-hand="right"] .utility-dock {
+    left: 1.2rem;
+    right: auto;
+  }
+
+  [data-one-hand="left"] .utility-dock {
+    left: auto;
+    right: 1.2rem;
   }
 
   [data-one-hand="left"] .guide-lines {

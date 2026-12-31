@@ -18,12 +18,6 @@ function FlyToStation({
   const map = useMap();
 
   useEffect(() => {
-    if (!map) return;
-    map.setMinZoom(minZoom);
-    map.setMaxZoom(maxZoom);
-  }, [map, minZoom, maxZoom]);
-
-  useEffect(() => {
     if (!map || !position) return;
 
     const prefersReducedMotion = window.matchMedia(
