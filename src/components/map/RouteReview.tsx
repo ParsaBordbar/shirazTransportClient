@@ -21,9 +21,9 @@ export default function RouteReview({ data, trip }: RouteReviewProps) {
       <Tooltips.Glass title="برنامه ی زمانی ایستگاه ها">
         <div
           onClick={handleOpen}
-          className="glass cursor-pointer p-3 rounded-lg"
+          className="glass-surface cursor-pointer p-2 rounded-xl"
         >
-          <Navigation2 className="dark:text-white text-black max-md:size-4" />
+          <Navigation2 className="size-4 dark:text-white text-black" />
         </div>
       </Tooltips.Glass>
       <ModalTheme.Glass

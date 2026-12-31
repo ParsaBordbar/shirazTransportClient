@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import type { LatLngExpression } from "leaflet";
 import type { LineId, Station, TripStep } from "../types/type";
@@ -64,9 +63,7 @@ export function useMetroRoute(
 
     return (
       candidates.find(
-        (lineId) =>
-          belongsToLine(start, lineId) &&
-          belongsToLine(end, lineId),
+        (lineId) => belongsToLine(start, lineId) && belongsToLine(end, lineId),
       ) ?? null
     );
   }, [hasSelection, start, end]);
@@ -88,17 +85,9 @@ export function useMetroRoute(
         return;
       }
 
-      const from = resolveStationOnLine(
-        start,
-        sameLineId,
-        lineStations,
-      );
+      const from = resolveStationOnLine(start, sameLineId, lineStations);
 
-      const to = resolveStationOnLine(
-        end,
-        sameLineId,
-        lineStations,
-      );
+      const to = resolveStationOnLine(end, sameLineId, lineStations);
 
       if (!from || !to) {
         resetTrip();
@@ -153,25 +142,13 @@ export function useMetroRoute(
 
       // Convert interchange IDs to the corresponding
       // station IDs belonging to the selected line.
-      const from = resolveStationOnLine(
-        start,
-        sameLineId,
-        lineStations,
-      );
+      const from = resolveStationOnLine(start, sameLineId, lineStations);
 
-      const to = resolveStationOnLine(
-        end,
-        sameLineId,
-        lineStations,
-      );
+      const to = resolveStationOnLine(end, sameLineId, lineStations);
 
       if (!from || !to) return NO_LEGS;
 
-      const routeStations = stationsBetween(
-        lineStations,
-        from,
-        to,
-      );
+      const routeStations = stationsBetween(lineStations, from, to);
 
       if (routeStations.length < 2) return NO_LEGS;
 
@@ -202,25 +179,13 @@ export function useMetroRoute(
 
       // Resolve each endpoint against this ride's line.
       // This handles different IDs for interchange stations.
-      const from = resolveStationOnLine(
-        fromSource,
-        step.line,
-        lineStations,
-      );
+      const from = resolveStationOnLine(fromSource, step.line, lineStations);
 
-      const to = resolveStationOnLine(
-        toSource,
-        step.line,
-        lineStations,
-      );
+      const to = resolveStationOnLine(toSource, step.line, lineStations);
 
       if (!from || !to) return [];
 
-      const routeStations = stationsBetween(
-        lineStations,
-        from,
-        to,
-      );
+      const routeStations = stationsBetween(lineStations, from, to);
 
       if (routeStations.length < 2) return [];
 
@@ -232,16 +197,7 @@ export function useMetroRoute(
         },
       ];
     });
-  }, [
-    hasSelection,
-    sameLine,
-    sameLineId,
-    start,
-    end,
-    byLine,
-    byId,
-    trip,
-  ]);
+  }, [hasSelection, sameLine, sameLineId, start, end, byLine, byId, trip]);
 
   // Find transfer between consecutive rides.
   const transfer = useMemo<Transfer | null>(() => {
@@ -255,8 +211,7 @@ export function useMetroRoute(
 
       if (current.line === next.line) continue;
 
-      const station =
-        byId.get(current.to) ?? byId.get(next.from);
+      const station = byId.get(current.to) ?? byId.get(next.from);
 
       if (station) {
         return {

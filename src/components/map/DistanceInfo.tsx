@@ -29,10 +29,10 @@ function DistanceInfo({
   // first made this skeleton unreachable.
   if (scheduleLoading || tripLoading || !scheduleData) {
     return (
-      <div className="glass flex h-12 w-full items-center justify-between gap-3 rounded-xl px-3">
-        <Skeleton className="h-3 w-24 rounded" />
-        <Skeleton className="h-3 w-16 rounded" />
-        <Skeleton className="h-3 w-20 rounded" />
+      <div className="glass-surface flex h-8 w-full items-center justify-between gap-2 rounded-xl px-2.5">
+        <Skeleton className="h-2.5 w-20 rounded" />
+        <Skeleton className="h-2.5 w-14 rounded" />
+        <Skeleton className="h-2.5 w-16 rounded" />
       </div>
     );
   }
@@ -44,9 +44,9 @@ function DistanceInfo({
 
   return (
     <div className="flex items-center gap-2 w-full">
-      <ul className="p-3 flex justify-between items-center mx-auto gap-4 w-full rounded-xl glass border-none!">
-        <li className="flex items-center flex-row gap-1.5">
-          <p className="font-semibold text-black dark:text-white md:text-base text-sm flex items-center gap-1.5">
+      <ul className="p-2 flex justify-between items-center mx-auto gap-2 sm:gap-3 w-full rounded-xl glass-surface">
+        <li className="flex items-center flex-row gap-1">
+          <p className="font-semibold text-black dark:text-white md:text-sm text-xs flex items-center gap-1">
             {activeSchedule ? (
               <>
                 {toPersianDigits(activeSchedule.departure)}
@@ -63,15 +63,15 @@ function DistanceInfo({
               "امروز حرکت دیگری نیست"
             )}
           </p>
-          <Clock className="max-md:size-4 dark:text-white text-black" />
+          <Clock className="size-3.5 dark:text-white text-black" />
         </li>
 
         {trip && trip.transfers > 0 && (
-          <li className="flex items-center flex-row gap-1.5">
-            <p className="font-semibold dark:text-white text-black md:text-base text-sm whitespace-nowrap flex items-center gap-1.5">
+          <li className="flex items-center flex-row gap-1">
+            <p className="font-semibold dark:text-white text-black md:text-sm text-xs whitespace-nowrap flex items-center gap-1">
               {trip.lines_used.map((line, i) => (
-                <span key={line} className="flex items-center gap-1.5">
-                  {i > 0 && <ArrowRight size={16} className="shrink-0" />}
+                <span key={line} className="flex items-center gap-1">
+                  {i > 0 && <ArrowRight size={14} className="shrink-0" />}
                   {lineLabel(line)}
                 </span>
               ))}
@@ -79,16 +79,16 @@ function DistanceInfo({
           </li>
         )}
 
-        <li className="flex items-center flex-row gap-1.5">
-          <section className="flex items-center gap-1">
-            <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-base text-sm">
+        <li className="flex items-center flex-row gap-1">
+          <section className="flex items-center gap-0.5">
+            <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-sm text-xs">
               دقیقه
             </p>
-            <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-base text-sm">
+            <p className="font-semibold flex flex-row-reverse dark:text-white text-black md:text-sm text-xs">
               {toPersianDigits(minutes)}
             </p>
           </section>
-          <TrainFront className="dark:text-white text-black max-md:size-4" />
+          <TrainFront className="size-3.5 dark:text-white text-black" />
         </li>
       </ul>
 

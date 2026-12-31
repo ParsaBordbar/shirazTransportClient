@@ -1,6 +1,6 @@
 import Masonry from "@mui/lab/Masonry";
 import BusStopCard from "./BusStopCard";
-import type { BusStop } from "../../types/type";
+import type { BusStop } from "../../types/bus";
 
 export default function BusStopsGrid({ stops }: { stops: BusStop[] }) {
   return (

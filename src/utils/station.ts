@@ -1,4 +1,3 @@
-
 import type { LatLngExpression } from "leaflet";
 import type { Station } from "../types/type";
 
@@ -43,10 +42,7 @@ export const groupByLine = (stations: Station[]) => {
 };
 
 // Check whether a station belongs to a particular line.
-export const belongsToLine = (
-  station: Station,
-  lineId: string,
-) =>
+export const belongsToLine = (station: Station, lineId: string) =>
   station.line_id === lineId ||
   Boolean(station.interchange_with?.includes(lineId));
 

@@ -196,10 +196,10 @@ function StationPicker({
   );
 
   return (
-    <div className="w-full flex flex-col gap-2">
+    <div dir="rtl" className="w-full flex flex-col gap-1">
       <Box
         component={"div"}
-        className="w-full glass p-2 md:p-3 border-none! rounded-2xl flex flex-row-reverse items-center gap-1 sm:gap-4"
+        className="w-full glass-surface p-1 rounded-xl flex flex-row-reverse items-center gap-1 sm:gap-2"
       >
         <Selector.Stations
           stations={startStations}
@@ -209,14 +209,14 @@ function StationPicker({
           onChange={handleStartSelect}
         />
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex items-center gap-1">
           <Tooltips.Glass title="تعویض مبدا و مقصد">
             <button
               type="button"
               onClick={handleSwap}
               aria-disabled={!canSwap}
               aria-label="تعویض مبدا و مقصد"
-              className={`rounded-full border-none! glass-surface p-2 transition-opacity ${
+              className={`rounded-full border-none! glass-surface p-1 transition-opacity ${
                 canSwap ? "cursor-pointer" : "cursor-not-allowed opacity-40"
               }`}
             >

@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import apiClient from "../lib/apiClient";
 import { getErrorMessage, isAbortError } from "../utils/error";
 import { useAbortable } from "./useAbortable";
-import type { BusStop } from "../types/type";
+import type { BusStop } from "../types/bus";
 
 // Bump when the BusStop shape changes so old persisted data is discarded.
 const CACHE_VERSION = 1;

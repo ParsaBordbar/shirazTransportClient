@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import apiClient from "../lib/apiClient";
 import { getErrorMessage, isAbortError } from "../utils/error";
 import { useAbortable } from "./useAbortable";
-import type { BusStopsResponse, BusStop } from "../types/type";
+import type { BusStopsResponse, BusStop } from "../types/bus";
 
 const useSearchBusStops = () => {
   const [data, setData] = useState<BusStop[]>([]);

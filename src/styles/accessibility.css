@@ -54,7 +54,8 @@
     flex-wrap: wrap;
   }
 
-  .bottom-nav > * {
+  .bottom-nav > a,
+  .bottom-nav > button {
     flex: 1 1 auto;
     width: auto;
   }
@@ -92,6 +93,7 @@
 
 [data-contrast="high"] .glass,
 [data-contrast="high"] .glass-surface,
+[data-contrast="high"] .glass,
 [data-contrast="high"] .station-popup .leaflet-popup-content-wrapper,
 [data-contrast="high"] .leaflet-tooltip.station-tooltip,
 [data-contrast="high"] .MuiPaper-root {

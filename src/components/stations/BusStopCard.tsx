@@ -1,7 +1,7 @@
 import { Card, CardContent, Chip, Stack, Typography } from "@mui/material";
 import { Bus, MapPin } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import type { BusStop } from "../../types/type";
+import type { BusStop } from "../../types/bus";
 
 // A bus stop in the stations grid: its ID, the route numbers calling there
 // and, when the stop stands at a metro station, a link over to it. Stops

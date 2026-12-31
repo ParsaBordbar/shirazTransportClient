@@ -20,7 +20,7 @@ function ResetStationsButton({
         onClick={onReset}
         aria-disabled={!hasSelection}
         aria-label={title}
-        className={`rounded-full border-none! glass-surface p-2 transition-all ${
+        className={`rounded-full border-none! glass-surface p-1 transition-all ${
           hasSelection
             ? "cursor-pointer hover:!bg-red-500/20 active:scale-95"
             : "cursor-not-allowed opacity-40"

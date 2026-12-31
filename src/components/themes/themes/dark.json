@@ -50,11 +50,11 @@
       "main": "#1555E0",
       "light": "#5C8BEF",
       "dark": "#4d78c8",
-      "contrastText": "#051538"
+      "contrastText": "#ffffff"
     },
     "secondary": {
       "main": "#6ee7c8",
-      "contrastText": "#051538"
+      "contrastText": "#ffffff"
     },
     "divider": "rgba(122,162,247,0.18)"
   }

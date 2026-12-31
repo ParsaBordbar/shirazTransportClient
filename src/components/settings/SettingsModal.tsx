@@ -188,7 +188,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
         <button
           type="button"
           onClick={() => setConfirmingReset(true)}
-          className="flex items-center cursor-pointer gap-1.5 rounded-lg glass-surface px-3 py-1.5 text-xs font-semibold text-black transition active:scale-95 dark:text-white"
+          className="flex items-center cursor-pointer gap-2 rounded-lg glass-surface px-3 py-1.5 text-xs font-semibold text-black transition active:scale-95 dark:text-white"
         >
           بازنشانی تنظیمات
           <RotateCcw size={14} />
