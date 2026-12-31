@@ -13,7 +13,6 @@ import { AccessibilityProvider } from "./components/themes/AccessibilityContext"
 import ColorVisionFilters from "./components/themes/ColorVisionFilters";
 import MapFilters from "./components/map/MapFilters";
 import BottomPanel from "./components/BottomPanel";
-import UtilityDock from "./components/UtilityDock";
 import TourGuide from "./components/TourGuide";
 
 function MuiThemeProvider({ children }: { children: React.ReactNode }) {
@@ -49,7 +48,6 @@ export default function AppProviders() {
             </OverlayScrollbarsComponent>
 
             <BottomPanel />
-            <UtilityDock />
             <TourGuide />
           </BrowserRouter>
         </MuiThemeProvider>

@@ -118,7 +118,6 @@ export interface StationSearchResponse {
 // only when the stop has been matched to OpenStreetMap (~60% of them);
 // unlocated stops are still listed, just never shown on a map.
 
-
 export type TransportMode = "metro" | "bus";
 
 export type Point = [number, number];

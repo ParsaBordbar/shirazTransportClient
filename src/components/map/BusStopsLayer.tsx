@@ -10,7 +10,6 @@ import useGetBusRouteGeoJson from "../../hooks/useGetBusRouteGeoJson";
 import type { BusStop } from "../../types/bus";
 import Tooltips from "../Tooltips";
 
-export const BUS_STOP_COLOR = "#f59e0b";
 const BUS_LINE_COLOR = "#ea580c";
 
 const PANE = "bus-stops";
@@ -30,9 +29,14 @@ interface SelectedStop {
 interface BusStopsLayerProps {
   routeId: string | null;
   onSelectRoute: (routeId: string) => void;
+  stopColor: string;
 }
 
-function BusStopsLayer({ routeId, onSelectRoute }: BusStopsLayerProps) {
+function BusStopsLayer({
+  routeId,
+  onSelectRoute,
+  stopColor,
+}: BusStopsLayerProps) {
   const map = useMap();
   const [selected, setSelected] = useState<SelectedStop | null>(null);
   const { data: allStops, fetchBusStops } = useGetBusStops();
@@ -160,7 +164,7 @@ function BusStopsLayer({ routeId, onSelectRoute }: BusStopsLayerProps) {
         radius: radiusFor(map.getZoom()),
         color: "#ffffff",
         weight: 1.5,
-        fillColor: BUS_STOP_COLOR,
+        fillColor: stopColor,
         fillOpacity: 1,
       })
         .on("click", () => setSelected({ key: performance.now(), stop }))
@@ -204,7 +208,7 @@ function BusStopsLayer({ routeId, onSelectRoute }: BusStopsLayerProps) {
       group.remove();
       renderer.remove();
     };
-  }, [map, stops, geojson, geoError, route, routeId]);
+  }, [map, stops, geojson, geoError, route, routeId, stopColor]);
 
   if (!selected) return null;
 

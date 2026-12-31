@@ -11,33 +11,29 @@ const useGetBusRoutes = () => {
 
   const { nextSignal, isCurrent } = useAbortable();
 
-  const fetchBusRoutes = useCallback(
-    async () => {
-      const signal = nextSignal();
+  const fetchBusRoutes = useCallback(async () => {
+    const signal = nextSignal();
 
-      setData([]);
-      setLoading(true);
-      setError(null);
+    setData([]);
+    setLoading(true);
+    setError(null);
 
-      try {
-        const res = await apiClient.get<BusRoutesResponse>(
-          "/bus/routes",
-          { signal },
-        );
+    try {
+      const res = await apiClient.get<BusRoutesResponse>("/bus/routes", {
+        signal,
+      });
 
-        if (!isCurrent(signal)) return;
+      if (!isCurrent(signal)) return;
 
-        setData(res.data?.routes ?? []);
-      } catch (err) {
-        if (isAbortError(err) || !isCurrent(signal)) return;
+      setData(res.data?.routes ?? []);
+    } catch (err) {
+      if (isAbortError(err) || !isCurrent(signal)) return;
 
-        setError(getErrorMessage(err));
-      } finally {
-        if (isCurrent(signal)) setLoading(false);
-      }
-    },
-    [nextSignal, isCurrent],
-  );
+      setError(getErrorMessage(err));
+    } finally {
+      if (isCurrent(signal)) setLoading(false);
+    }
+  }, [nextSignal, isCurrent]);
 
   return { data, fetchBusRoutes, loading, error };
 };

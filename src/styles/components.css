@@ -725,19 +725,6 @@
   }
 }
 
-.utility-dock {
-  right: 0.75rem;
-  bottom: calc(1rem + env(safe-area-inset-bottom));
-}
-
-@media (min-width: 900px) {
-  .utility-dock {
-    top: 0.75rem;
-    right: 1rem;
-    bottom: auto;
-  }
-}
-
 .tab-link {
   position: relative;
   transition:

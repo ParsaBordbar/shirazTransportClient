@@ -40,7 +40,7 @@ import BoundaryRestrictor from "../components/map/BoundaryRestrictor";
 import MarkerScale from "../components/map/MarkerScale";
 import FlyToStation from "../components/map/FlyToStation";
 import VectorBaseLayer from "../components/map/VectorBaseLayer";
-import BusStopsLayer, { BUS_STOP_COLOR } from "../components/map/BusStopsLayer";
+import BusStopsLayer from "../components/map/BusStopsLayer";
 import ModeSwitch, { type MapMode } from "../components/map/ModeSwitch";
 import BusRoutePicker from "../components/map/BusRoutePicker";
 import BusTripPlanner from "../components/map/BusTripPlanner";
@@ -210,6 +210,7 @@ const ThemeMapContent = memo(function ThemeMapContent({
           <BusStopsLayer
             routeId={busRouteId}
             onSelectRoute={onSelectBusRoute}
+            stopColor={primaryColor}
           />
         )
       ) : (
@@ -304,7 +305,12 @@ const GuideLines = memo(function GuideLines({ mode }: { mode: MapMode }) {
 
   const items =
     mode === "bus"
-      ? [{ label: "ایستگاه اتوبوس", color: BUS_STOP_COLOR }]
+      ? [
+          {
+            label: "ایستگاه اتوبوس",
+            color: route.full ?? FALLBACK_PRIMARY_COLOR,
+          },
+        ]
       : [
           { label: "خط ۱", color: route.full },
           { label: "خط ۲", color: route.line2 },
